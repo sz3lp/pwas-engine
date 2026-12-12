@@ -1,0 +1,9 @@
+component_id,part_number,component_name,supplier,svhc_detected,cas_number,substance_name,article_33_notification_threshold,reach_status,statutory_basis
+8d0ad6a21dc5f828,EV-201,Cold Plate Extruded Channelling,Brazeway Extrusions,True,,fluoropolymer,> 0.1% w/w,unknown,Regulation (EC) No 1907/2006 (REACH)
+855c8a77bad7111b,EV-202,Thermal Interface Gap Pad,Bergquist Henkel,True,9002-84-0,PTFE,> 0.1% w/w,unknown,Regulation (EC) No 1907/2006 (REACH)
+6fd87ef4454b3d5a,EV-203,Dielectric Coolant Fluid,3M Engineered Fluids,True,163702-07-6,Methyl nonafluorobutyl ether,> 0.1% w/w,unknown,Regulation (EC) No 1907/2006 (REACH)
+ff5a7e14158c5769,EV-204,Module Compression Pad,Rogers Corporation,False,13674-84-5,Tris(2-chloro-1-methylethyl) phosphate,> 0.1% w/w,unknown,Regulation (EC) No 1907/2006 (REACH)
+afd002bef42a24c3,EV-205,Thermal Runaway Aerogel Barrier,Aspen Aerogels,True,9002-84-0,PTFE,> 0.1% w/w,unknown,Regulation (EC) No 1907/2006 (REACH)
+72c6806cb889e096,EV-206,High-Voltage Busbar Insulation,TE Connectivity,True,25038-71-5,ETFE,> 0.1% w/w,unknown,Regulation (EC) No 1907/2006 (REACH)
+2dccaa97a13c5749,EV-207,Coolant Quick-Disconnect Coupling,CPC Colder Products,True,9011-17-0,FKM,> 0.1% w/w,unknown,Regulation (EC) No 1907/2006 (REACH)
+3ae443dc78919c01,EV-208,Battery Enclosure Perimeter Seal,Parker Chomerics,True,26655-00-5,PFA,> 0.1% w/w,unknown,Regulation (EC) No 1907/2006 (REACH)

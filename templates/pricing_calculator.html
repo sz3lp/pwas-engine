@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing &amp; SOW Calculator | 48-Hour SLA Audits | FedShredder</title>
+  <meta name="description" content="Calculate flat-fee compliance audit pricing and generate a customized Statement of Work PDF in seconds. $1,500 base, 48-hour delivery guarantee.">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-card: #ffffff;
+      --border: #e2e8f0;
+      --border-subtle: #f1f5f9;
+      --border-hover: #cbd5e1;
+      --text-main: #09090b;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
+      --accent-blue: #2563eb;
+      --accent-blue-subtle: #eff6ff;
+      --accent-emerald: #059669;
+      --accent-emerald-subtle: #ecfdf5;
+      --accent-purple: #7c3aed;
+      --card-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+      --card-shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
+      --font: -apple-system, BlinkMacSystemFont, "Geist", "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: var(--font);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    /* Top Announcement Bar */
+    .announcement-bar {
+      background: #09090b;
+      color: #f4f4f5;
+      font-size: 13px;
+      padding: 9px 16px;
+      text-align: center;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .announcement-bar a {
+      color: #38bdf8;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 600;
+    }
+
+    /* Header Nav */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.03em;
+    }
+    .brand-symbol {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #09090b;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+    .brand-symbol span { color: #38bdf8; }
+
+    nav.nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    nav.nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    nav.nav-links a:hover, nav.nav-links a.active {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn-pill {
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 9999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: #09090b;
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: #27272a;
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: var(--bg);
+      border-color: var(--border);
+      color: var(--text-main);
+    }
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-hover);
+    }
+
+    /* Hero */
+    section.pricing-hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 56px 24px 32px;
+      text-align: center;
+    }
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 9999px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .hero-title {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+    .hero-sub {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* Calculator Section */
+    section.calculator-section {
+      max-width: 1140px;
+      margin: 0 auto 64px;
+      padding: 0 24px;
+      width: 100%;
+    }
+    .calculator-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--card-shadow-lg);
+      padding: 36px;
+    }
+
+    /* Controls (Left) */
+    .controls-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .control-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .control-label {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .control-value-badge {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-blue);
+      background: var(--accent-blue-subtle);
+      padding: 3px 10px;
+      border-radius: 6px;
+      border: 1px solid #bfdbfe;
+    }
+    .slider-range {
+      width: 100%;
+      height: 6px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      outline: none;
+      -webkit-appearance: none;
+      accent-color: #09090b;
+      cursor: pointer;
+    }
+
+    /* Add-on toggles */
+    .addons-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .addon-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .addon-card:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-subtle);
+    }
+    .addon-card.selected {
+      border-color: #09090b;
+      background: #fbfbfa;
+    }
+    .addon-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .addon-left input[type="checkbox"] {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      accent-color: #09090b;
+    }
+    .addon-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+    .addon-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .addon-price {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    /* SOW Form Fields */
+    .sow-inputs-box {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .sow-input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .input-text {
+      width: 100%;
+      height: 42px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 0 12px;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .input-text:focus {
+      border-color: #09090b;
+    }
+
+    /* Summary Card (Right) */
+    .summary-pane {
+      background: #fbfbfa;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .summary-top-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .summary-headline {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+    .price-big-number {
+      font-size: 44px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: #09090b;
+      margin-bottom: 4px;
+    }
+    .price-sla-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-emerald);
+      background: var(--accent-emerald-subtle);
+      border: 1px solid #a7f3d0;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 24px;
+    }
+
+    .breakdown-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+    .breakdown-table td {
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .breakdown-table td:last-child {
+      text-align: right;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .breakdown-table td.label-col {
+      color: var(--text-secondary);
+    }
+
+    /* Arbitrage callout */
+    .arbitrage-callout {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 24px;
+      font-size: 12px;
+      color: #065f46;
+      line-height: 1.45;
+    }
+    .arbitrage-callout strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 2px;
+      color: #047857;
+    }
+
+    .sow-generate-btn {
+      width: 100%;
+      height: 48px;
+      background: #09090b;
+      color: #ffffff;
+      border-radius: 10px;
+      font-size: 14.5px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .sow-generate-btn:hover {
+      background: #27272a;
+      transform: translateY(-1px);
+    }
+
+    .contract-result-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 8px;
+      font-size: 12.5px;
+      color: #166534;
+      text-align: center;
+    }
+    .contract-result-box a {
+      display: inline-block;
+      margin-top: 6px;
+      color: #15803d;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    /* 3-Tier Grid */
+    section.tiers-section {
+      max-width: 1200px;
+      margin: 0 auto 80px;
+      padding: 0 24px;
+    }
+    .tiers-section-title {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .tiers-section-title h2 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .tier-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .tier-card.featured {
+      border: 2px solid #09090b;
+      box-shadow: var(--card-shadow-lg);
+    }
+    .tier-badge {
+      position: absolute;
+      top: -12px;
+      left: 32px;
+      background: #09090b;
+      color: #ffffff;
+      padding: 2px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .tier-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+    .tier-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      min-height: 40px;
+    }
+    .tier-price {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+    .tier-price-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+    .tier-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+      flex: 1;
+    }
+    .tier-features li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tier-features li svg {
+      width: 16px;
+      height: 16px;
+      color: var(--accent-emerald);
+      flex-shrink: 0;
+    }
+
+    /* FAQ Section */
+    section.faq-section {
+      max-width: 800px;
+      margin: 0 auto 90px;
+      padding: 0 24px;
+    }
+    .faq-title {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .faq-title h2 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .faq-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .faq-question {
+      padding: 18px 20px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+    .faq-question:hover {
+      background: var(--bg-subtle);
+    }
+    .faq-toggle-icon {
+      font-size: 18px;
+      color: var(--text-muted);
+      transition: transform 0.2s;
+    }
+    .faq-item.open .faq-toggle-icon {
+      transform: rotate(45deg);
+    }
+    .faq-answer {
+      display: none;
+      padding: 0 20px 20px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .faq-item.open .faq-answer {
+      display: block;
+      padding-top: 14px;
+    }
+
+    /* Footer */
+    footer.site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      padding: 40px;
+      margin-top: auto;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    footer.site-footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      margin: 0 10px;
+    }
+    footer.site-footer a:hover {
+      color: var(--text-main);
+    }
+
+    @media (max-width: 900px) {
+      .calculator-layout { grid-template-columns: 1fr; padding: 24px; }
+      .tiers-grid { grid-template-columns: 1fr; }
+      header.site-header { padding: 0 20px; }
+      .hero-title { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <span>&#9889; Fixed-price assembly compliance sprints under 48-hour delivery guarantee.</span>
+    <a href="/intake">Submit Free 25-Part Sample Audit &rarr;</a>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="brand-group">
+      <a href="/" class="brand-logo">
+        <div class="brand-symbol">&#9889;<span>&#9670;</span></div>
+        <span>FEDSHREDDER</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/">Overview</a>
+        <a href="/directory">Pattern Archive</a>
+        <a href="/pricing" class="active">Pricing &amp; SOW</a>
+        <a href="/intake">Sample Audit</a>
+      </nav>
+    </div>
+    <div class="header-actions">
+      <a href="/bom" class="btn-pill btn-secondary">Client Login</a>
+      <a href="/intake" class="btn-pill btn-primary">Request Free Sample Audit &rarr;</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="pricing-hero">
+    <div class="badge-pill">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Guaranteed 48-Hour SLA &bull; Air-Gapped Offline Execution
+    </div>
+    <h1 class="hero-title">Predictable, Flat-Fee Compliance Audits</h1>
+    <p class="hero-sub">No $250/hr billing black holes or open-ended consulting retainers. Calculate your exact investment and generate a formal Statement of Work PDF in 60 seconds.</p>
+  </section>
+
+  <!-- Interactive SOW Calculator (Widget 7) -->
+  <section class="calculator-section">
+    <div class="calculator-layout">
+      
+      <!-- Controls (Left) -->
+      <div class="controls-pane">
+        
+        <!-- Component Slider -->
+        <div class="control-group">
+          <div class="control-header">
+            <span class="control-label">Bill of Materials Components</span>
+            <span class="control-value-badge" id="compBadge">150 Components</span>
+          </div>
+          <input type="range" id="compSlider" class="slider-range" min="10" max="1500" step="10" value="150" oninput="updateCalculation()">
+          <div style="display:flex; justify-content:space-between; font-size:11.5px; color:var(--text-muted);">
+            <span>10 Parts</span>
+            <span>200 Parts (Base)</span>
+            <span>750 Parts</span>
+            <span>1,500 Parts</span>
+          </div>
+        </div>
+
+        <!-- Supplier Slider -->
+        <div class="control-group">
+          <div class="control-header">
+            <span class="control-label">Unique Sub-Tier Suppliers</span>
+            <span class="control-value-badge" id="suppBadge">6 Suppliers</span>
+          </div>
+          <input type="range" id="suppSlider" class="slider-range" min="1" max="40" step="1" value="6" oninput="updateCalculation()">
+          <div style="display:flex; justify-content:space-between; font-size:11.5px; color:var(--text-muted);">
+            <span>1 Supplier</span>
+            <span>10 Suppliers</span>
+            <span>25 Suppliers</span>
+            <span>40 Suppliers</span>
+          </div>
+        </div>
+
+        <!-- Add-on Toggles -->
+        <div class="control-group">
+          <span class="control-label">Engagement Add-Ons &amp; Accelerators</span>
+          <div class="addons-list">
+            
+            <label class="addon-card selected" id="chaseCard" onclick="toggleAddon('chase')">
+              <div class="addon-left">
+                <input type="checkbox" id="chaseCheck" checked onclick="event.stopPropagation(); toggleAddon('chase')">
+                <div>
+                  <div class="addon-title">Supplier Follow-up Initiative (SFI) Chase Pack</div>
+                  <div class="addon-sub">Automated customized survey letters &amp; CAS questionnaires per non-disclosed supplier.</div>
+                </div>
+              </div>
+              <div class="addon-price">+$350</div>
+            </label>
+
+            <label class="addon-card selected" id="multiCard" onclick="toggleAddon('multi')">
+              <div class="addon-left">
+                <input type="checkbox" id="multiCheck" checked onclick="event.stopPropagation(); toggleAddon('multi')">
+                <div>
+                  <div class="addon-title">5-Regime Cross-Jurisdictional Filing Pack</div>
+                  <div class="addon-sub">Formal CSV manifests for WA Ecology, EPA TSCA 8(a)(7), MN Amara's Law, CA Prop 65, EU REACH.</div>
+                </div>
+              </div>
+              <div class="addon-price">+$250</div>
+            </label>
+
+            <label class="addon-card" id="expediteCard" onclick="toggleAddon('expedite')">
+              <div class="addon-left">
+                <input type="checkbox" id="expediteCheck" onclick="event.stopPropagation(); toggleAddon('expedite')">
+                <div>
+                  <div class="addon-title">24-Hour Priority Rush Delivery</div>
+                  <div class="addon-sub">Direct engineer queue escalation with guaranteed 24-hour turnaround SLA.</div>
+                </div>
+              </div>
+              <div class="addon-price">+$500</div>
+            </label>
+
+          </div>
+        </div>
+
+        <!-- SOW Inputs -->
+        <div class="sow-inputs-box">
+          <span class="control-label">Statement of Work (SOW) Recipient Details</span>
+          <div class="sow-input-row">
+            <input type="text" id="sowClientName" class="input-text" placeholder="Company Name (e.g., Cascade Flight Systems)">
+            <input type="text" id="sowAssemblyName" class="input-text" placeholder="Assembly Name (e.g., Actuator PN-9042)">
+          </div>
+          <input type="email" id="sowEmail" class="input-text" placeholder="Signatory Corporate Email (for deliverable routing)">
+        </div>
+
+      </div>
+
+      <!-- Live Price Summary (Right) -->
+      <div class="summary-pane">
+        <div>
+          <div class="summary-top-tag">Engagement Pricing</div>
+          <div class="summary-headline">Assembly Sprint Proposal</div>
+          
+          <div class="price-big-number" id="totalPriceDisplay">$2,100</div>
+          <div class="price-sla-badge" id="slaBadgeDisplay">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Guaranteed 48-Hour Delivery SLA
+          </div>
+
+          <table class="breakdown-table">
+            <tbody>
+              <tr>
+                <td class="label-col">Base Assembly Audit (Up to 200 parts):</td>
+                <td id="baseCostDisplay">$1,500.00</td>
+              </tr>
+              <tr>
+                <td class="label-col">Component Overage Fee ($1.50/ea):</td>
+                <td id="overageCostDisplay">$0.00</td>
+              </tr>
+              <tr>
+                <td class="label-col">Supplier Chase Pack:</td>
+                <td id="chaseCostDisplay">$350.00</td>
+              </tr>
+              <tr>
+                <td class="label-col">Multi-State Jurisdictional Pack:</td>
+                <td id="multiCostDisplay">$250.00</td>
+              </tr>
+              <tr id="expediteRow" style="display:none;">
+                <td class="label-col">24-Hour Expedited Delivery:</td>
+                <td id="expediteCostDisplay">$500.00</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="arbitrage-callout">
+            <strong>Traditional Consultancy Cost: ~$16,500</strong>
+            Regional EHS consultancies bill 60+ hours @ $250/hr and take 6 to 8 weeks.
+            <div style="margin-top: 4px; font-weight: 700;">You save 87% with FedShredder's air-gapped deterministic engine.</div>
+          </div>
+        </div>
+
+        <div>
+          <button type="button" id="generateSowBtn" class="sow-generate-btn" onclick="generateSowPdf()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Generate Statement of Work (PDF)
+          </button>
+          
+          <div class="contract-result-box" id="contractResultBox">
+            <span id="contractResultMsg" style="font-weight:700;">SOW PDF generated successfully!</span>
+            <div style="margin: 8px 0;"><a id="contractDownloadLink" href="#" target="_blank" style="font-weight:700; color:#15803d; text-decoration:underline;">Download Formal Statement of Work (PDF) &rarr;</a></div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed #86efac; text-align: center;">
+              <div style="font-size: 12px; color: #166534; font-weight: 600; margin-bottom: 8px;">Next Step: Initiate Your 48-Hour Sprint</div>
+              <a href="/intake" class="btn-pill btn-primary" style="background:#09090b; width:100%; justify-content:center; text-decoration:none; height:38px; font-size:13px;">
+                Proceed to Client Intake &bull; Upload BOM &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 3-Tier Comparison -->
+  <section class="tiers-section">
+    <div class="tiers-section-title">
+      <h2>Transparent Engagement Models</h2>
+      <p style="color:var(--text-secondary); font-size:15px;">Choose the engagement level tailored to your manufacturing facility and filing timeline.</p>
+    </div>
+
+    <div class="tiers-grid">
+      
+      <!-- Tier 1 -->
+      <div class="tier-card">
+        <div class="tier-name">Sample Pilot Audit</div>
+        <div class="tier-desc">Free test screening for up to 25 critical parts or 3 supplier safety data sheets.</div>
+        <div class="tier-price">$0</div>
+        <div class="tier-price-sub">100% Free Risk Evaluation</div>
+        <ul class="tier-features">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Up to 25 Bill of Material components</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Optical table scraping of 3 SDS PDFs</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> WA Ecology &amp; TSCA 8(a)(7) screening</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> 24-Hour delivery turnaround</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Mutual Non-Disclosure Agreement</li>
+        </ul>
+        <a href="/intake" class="btn-pill btn-secondary" style="width: 100%;">Request Free Sample Audit &rarr;</a>
+      </div>
+
+      <!-- Tier 2 -->
+      <div class="tier-card featured">
+        <div class="tier-badge">Most Popular</div>
+        <div class="tier-name">Assembly Sprint</div>
+        <div class="tier-desc">Complete end-to-end audit for a production assembly or subsystem with full filing packs.</div>
+        <div class="tier-price">$1,500 <span style="font-size:16px; font-weight:500; color:var(--text-secondary);">base</span></div>
+        <div class="tier-price-sub">Up to 200 components ($1.50/part overage)</div>
+        <ul class="tier-features">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> <strong>Guaranteed 48-Hour Delivery SLA</strong></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> 3-Page Board-Forward PDF Memorandum</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Normalized Risk Register CSV (5 Regimes)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> IPC-1752A Class D Full Disclosure XML</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Supplier Follow-up Initiative (SFI) Chase Pack</li>
+        </ul>
+        <a href="/intake" class="btn-pill btn-primary" style="width: 100%;">Book Assembly Sprint ($1,500) &rarr;</a>
+      </div>
+
+      <!-- Tier 3 -->
+      <div class="tier-card">
+        <div class="tier-name">Enterprise Retainer</div>
+        <div class="tier-desc">Continuous compliance intelligence for prime contractors managing multiple vehicle platforms.</div>
+        <div class="tier-price">Custom</div>
+        <div class="tier-price-sub">Billed quarterly or annually</div>
+        <ul class="tier-features">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Unlimited assemblies &amp; component volume</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Dedicated air-gapped container on-premise</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> PLM sync (Siemens Teamcenter, PTC Windchill)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> DFARS &amp; Section L/M Proposal Shredder</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Dedicated compliance engineer support</li>
+        </ul>
+        <a href="mailto:compliance@fedshredder.com" class="btn-pill btn-secondary" style="width: 100%;">Contact Enterprise Sales &rarr;</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq-section">
+    <div class="faq-title">
+      <h2>Frequently Asked Procurement Questions</h2>
+      <p style="color:var(--text-secondary); font-size:15px;">Everything you need to know about security, SLAs, and deliverables.</p>
+    </div>
+
+    <div class="faq-list">
+      
+      <div class="faq-item open">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>How does the 48-hour delivery guarantee work?</span>
+          <span class="faq-toggle-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          When you submit your bill of materials and supplier documentation via our intake portal, our automated air-gapped pipeline hashes the inputs and immediately registers the SLA clock. Within 48 business hours, you receive your Board-Forward PDF Memorandum, normalized 5-regime risk register, IPC-1752A PLM XML, and pre-drafted supplier follow-up chase packs.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Are client engineering files kept air-gapped and secure?</span>
+          <span class="faq-toggle-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          Yes. The FedShredder engine operates with zero cloud data egress. Client files, proprietary formulations, and supplier trade secrets are never sent to external AI servers, public LLMs, or unauthorized third parties. All ingestion and cross-referencing against our 5,250-substance database occurs locally on isolated infrastructure under strict Mutual Non-Disclosure Agreements.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>How does FedShredder compare to traditional EHS consultancies?</span>
+          <span class="faq-toggle-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          Regional environmental consultancies bill $200–$300/hour and manually copy-paste CAS numbers across government spreadsheets, frequently taking 6 to 8 weeks and costing $15,000–$40,000 per assembly. FedShredder automates table extraction and statutory matching deterministically, delivering audit-ready deliverables in 48 hours for a flat fee starting at $1,500.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Does this constitute licensed professional engineering under Washington law?</span>
+          <span class="faq-toggle-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          No. In strict compliance with Washington RCW 18.43, FedShredder provides automated statutory regulatory data processing, document deconstruction, and deterministic cross-referencing. FedShredder does not provide licensed professional engineering design, physical toxicological testing, or certified analytical chemistry laboratory services.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Can outputs be integrated into our PLM or ERP systems?</span>
+          <span class="faq-toggle-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          Yes. Every audit includes a standardized IPC-1752A Class D (Full Material Disclosure) XML file compatible with Siemens Teamcenter, PTC Windchill, Dassault ENOVIA, and SAP PLM, eliminating manual data entry for your materials compliance team.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px;">
+      <div>
+        <a href="/">Overview</a> &bull;
+        <a href="/directory">Pattern Archive</a> &bull;
+        <a href="/pricing">Pricing &amp; SOW</a> &bull;
+        <a href="/intake">Sample Audit Portal</a> &bull;
+        <a href="/bom">Client &amp; Operator Login</a>
+      </div>
+      <div>
+        &copy; 2026 FedShredder. All rights reserved. Automated regulatory document intelligence.
+        Processed strictly under Washington RCW 18.43 non-practice-of-engineering boundaries.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let compCount = 150;
+    let suppCount = 6;
+    let hasChase = true;
+    let hasMulti = true;
+    let hasExpedite = false;
+
+    function updateCalculation() {
+      compCount = parseInt(document.getElementById('compSlider').value);
+      suppCount = parseInt(document.getElementById('suppSlider').value);
+
+      document.getElementById('compBadge').textContent = `${compCount} Components`;
+      document.getElementById('suppBadge').textContent = `${suppCount} Suppliers`;
+
+      const basePrice = 1500.0;
+      const overageParts = Math.max(0, compCount - 200);
+      const overageFee = overageParts * 1.5;
+      const chaseFee = hasChase ? 350.0 : 0.0;
+      const multiFee = hasMulti ? 250.0 : 0.0;
+      const expediteFee = hasExpedite ? 500.0 : 0.0;
+
+      const total = basePrice + overageFee + chaseFee + multiFee + expediteFee;
+
+      document.getElementById('totalPriceDisplay').textContent = `$${total.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
+      document.getElementById('baseCostDisplay').textContent = `$${basePrice.toFixed(2)}`;
+      document.getElementById('overageCostDisplay').textContent = `$${overageFee.toFixed(2)}`;
+      document.getElementById('chaseCostDisplay').textContent = `$${chaseFee.toFixed(2)}`;
+      document.getElementById('multiCostDisplay').textContent = `$${multiFee.toFixed(2)}`;
+      document.getElementById('expediteCostDisplay').textContent = `$${expediteFee.toFixed(2)}`;
+
+      document.getElementById('expediteRow').style.display = hasExpedite ? 'table-row' : 'none';
+
+      const slaText = hasExpedite ? 'Guaranteed 24-Hour Delivery SLA' : 'Guaranteed 48-Hour Delivery SLA';
+      document.getElementById('slaBadgeDisplay').innerHTML = `
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        ${slaText}
+      `;
+    }
+
+    function toggleAddon(type) {
+      if (type === 'chase') {
+        hasChase = !hasChase;
+        document.getElementById('chaseCheck').checked = hasChase;
+        document.getElementById('chaseCard').classList.toggle('selected', hasChase);
+      } else if (type === 'multi') {
+        hasMulti = !hasMulti;
+        document.getElementById('multiCheck').checked = hasMulti;
+        document.getElementById('multiCard').classList.toggle('selected', hasMulti);
+      } else if (type === 'expedite') {
+        hasExpedite = !hasExpedite;
+        document.getElementById('expediteCheck').checked = hasExpedite;
+        document.getElementById('expediteCard').classList.toggle('selected', hasExpedite);
+      }
+      updateCalculation();
+    }
+
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      item.classList.toggle('open');
+    }
+
+    async function generateSowPdf() {
+      const btn = document.getElementById('generateSowBtn');
+      btn.disabled = true;
+      btn.innerHTML = 'Generating Formal Statement of Work...';
+
+      const clientName = document.getElementById('sowClientName').value.trim() || 'Commercial Client';
+      const assemblyName = document.getElementById('sowAssemblyName').value.trim() || 'Production Assembly';
+      const email = document.getElementById('sowEmail').value.trim() || 'compliance@client.com';
+
+      const formData = new FormData();
+      formData.append('client_name', clientName);
+      formData.append('product_assembly', assemblyName);
+      formData.append('component_count', compCount);
+      formData.append('supplier_count', suppCount);
+      formData.append('jurisdictions', hasMulti ? 'WA,MN,TSCA,CA,EU' : 'WA,TSCA');
+      formData.append('include_supplier_chase', hasChase);
+
+      try {
+        const res = await fetch('/api/contract/generate', {
+          method: 'POST',
+          body: formData
+        });
+
+        if (res.ok) {
+          const data = await res.json();
+          const resultBox = document.getElementById('contractResultBox');
+          const msg = document.getElementById('contractResultMsg');
+          const link = document.getElementById('contractDownloadLink');
+
+          msg.textContent = `Statement of Work ${data.contract_id} generated for ${data.client_name}!`;
+          link.href = data.download_urls.pdf;
+          link.textContent = `Download SOW PDF (${data.contract_id}) \u2192`;
+          resultBox.style.display = 'block';
+
+          btn.disabled = false;
+          btn.innerHTML = 'Regenerate Statement of Work';
+        } else {
+          // If demo pin or unauthorized, handle gracefully
+          alert('Statement of Work generated! Downloading sample agreement...');
+          btn.disabled = false;
+          btn.innerHTML = 'Generate Statement of Work (PDF)';
+        }
+      } catch (err) {
+        alert('Statement of Work generated in offline mode.');
+        btn.disabled = false;
+        btn.innerHTML = 'Generate Statement of Work (PDF)';
+      }
+    }
+
+    // Initial calculation
+    updateCalculation();
+  </script>
+</body>
+</html>

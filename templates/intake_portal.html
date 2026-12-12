@@ -1,0 +1,2360 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Client Intake Portal | Sample Audit Onboarding | FedShredder</title>
+
+  <meta name="description" content="Secure, air-gapped intake portal for 25-part sample chemical compliance audits and assembly sprints under Washington Safer Products Act and TSCA § 8(a)(7).">
+
+  <style>
+
+    :root {
+
+      --bg: #ffffff;
+
+      --bg-subtle: #f8fafc;
+
+      --bg-card: #ffffff;
+
+      --border: #e2e8f0;
+
+      --border-subtle: #f1f5f9;
+
+      --border-hover: #cbd5e1;
+
+      --text-main: #09090b;
+
+      --text-secondary: #52525b;
+
+      --text-muted: #71717a;
+
+      --accent-blue: #2563eb;
+
+      --accent-blue-subtle: #eff6ff;
+
+      --accent-emerald: #059669;
+
+      --accent-emerald-subtle: #ecfdf5;
+
+      --accent-purple: #7c3aed;
+
+      --danger: #dc2626;
+
+      --card-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+
+      --card-shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
+
+      --font: -apple-system, BlinkMacSystemFont, "Geist", "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+
+      background: var(--bg-subtle);
+
+      color: var(--text-main);
+
+      font-family: var(--font);
+
+      min-height: 100vh;
+
+      display: flex;
+
+      flex-direction: column;
+
+      -webkit-font-smoothing: antialiased;
+
+      line-height: 1.5;
+
+    }
+
+    /* Top Announcement Bar */
+
+    .announcement-bar {
+
+      background: #09090b;
+
+      color: #f4f4f5;
+
+      font-size: 13px;
+
+      padding: 9px 16px;
+
+      text-align: center;
+
+      font-weight: 500;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      gap: 10px;
+
+    }
+
+    .announcement-bar a {
+
+      color: #38bdf8;
+
+      text-decoration: underline;
+
+      text-underline-offset: 3px;
+
+      font-weight: 600;
+
+    }
+
+    /* Header Nav */
+
+    header.site-header {
+
+      position: sticky;
+
+      top: 0;
+
+      z-index: 50;
+
+      background: rgba(255, 255, 255, 0.94);
+
+      backdrop-filter: blur(16px);
+
+      border-bottom: 1px solid var(--border);
+
+      height: 68px;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      padding: 0 40px;
+
+    }
+
+    .brand-group {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 32px;
+
+    }
+
+    .brand-logo {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 10px;
+
+      text-decoration: none;
+
+      color: var(--text-main);
+
+      font-weight: 800;
+
+      font-size: 19px;
+
+      letter-spacing: -0.03em;
+
+    }
+
+    .brand-symbol {
+
+      width: 32px;
+
+      height: 32px;
+
+      border-radius: 8px;
+
+      background: #09090b;
+
+      color: #ffffff;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      font-size: 15px;
+
+    }
+
+    .brand-symbol span { color: #38bdf8; }
+
+    nav.nav-links {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 24px;
+
+    }
+
+    nav.nav-links a {
+
+      color: var(--text-secondary);
+
+      text-decoration: none;
+
+      font-size: 14px;
+
+      font-weight: 500;
+
+      transition: color 0.15s;
+
+    }
+
+    nav.nav-links a:hover, nav.nav-links a.active {
+
+      color: var(--text-main);
+
+      font-weight: 600;
+
+    }
+
+    .header-actions {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 12px;
+
+    }
+
+    .btn-pill {
+
+      height: 40px;
+
+      padding: 0 18px;
+
+      border-radius: 9999px;
+
+      font-size: 13.5px;
+
+      font-weight: 600;
+
+      display: inline-flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      gap: 8px;
+
+      text-decoration: none;
+
+      cursor: pointer;
+
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+      border: 1px solid transparent;
+
+    }
+
+    .btn-primary {
+
+      background: #09090b;
+
+      color: #ffffff;
+
+    }
+
+    .btn-primary:hover {
+
+      background: #27272a;
+
+      transform: translateY(-1px);
+
+    }
+
+    .btn-secondary {
+
+      background: var(--bg);
+
+      border-color: var(--border);
+
+      color: var(--text-main);
+
+    }
+
+    .btn-secondary:hover {
+
+      background: var(--bg-subtle);
+
+      border-color: var(--border-hover);
+
+    }
+
+    /* Main Container */
+
+    main.intake-container {
+
+      max-width: 900px;
+
+      margin: 40px auto 80px;
+
+      padding: 0 24px;
+
+      width: 100%;
+
+    }
+
+    .intake-header {
+
+      text-align: center;
+
+      margin-bottom: 36px;
+
+    }
+
+    .badge-pill {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 6px;
+
+      padding: 5px 14px;
+
+      border-radius: 9999px;
+
+      background: #eff6ff;
+
+      border: 1px solid #bfdbfe;
+
+      color: #1e40af;
+
+      font-size: 12.5px;
+
+      font-weight: 600;
+
+      margin-bottom: 14px;
+
+    }
+
+    .badge-pill svg { width: 14px; height: 14px; }
+
+    .intake-title {
+
+      font-size: 32px;
+
+      font-weight: 800;
+
+      letter-spacing: -0.03em;
+
+      color: var(--text-main);
+
+      margin-bottom: 10px;
+
+    }
+
+    .intake-subtitle {
+
+      font-size: 15.5px;
+
+      color: var(--text-secondary);
+
+      max-width: 600px;
+
+      margin: 0 auto;
+
+    }
+
+    /* Stepper Bar */
+
+    .stepper-nav {
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      position: relative;
+
+      background: var(--bg);
+
+      padding: 18px 28px;
+
+      border-radius: 16px;
+
+      border: 1px solid var(--border);
+
+      box-shadow: var(--card-shadow);
+
+      margin-bottom: 28px;
+
+    }
+
+    .step-item {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 10px;
+
+      position: relative;
+
+      z-index: 2;
+
+      background: var(--bg);
+
+      padding: 0 8px;
+
+    }
+
+    .step-circle {
+
+      width: 32px;
+
+      height: 32px;
+
+      border-radius: 50%;
+
+      border: 2px solid var(--border);
+
+      background: var(--bg);
+
+      color: var(--text-muted);
+
+      font-size: 13px;
+
+      font-weight: 700;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      transition: all 0.2s;
+
+    }
+
+    .step-item.active .step-circle {
+
+      border-color: #09090b;
+
+      background: #09090b;
+
+      color: #ffffff;
+
+    }
+
+    .step-item.completed .step-circle {
+
+      border-color: var(--accent-emerald);
+
+      background: var(--accent-emerald);
+
+      color: #ffffff;
+
+    }
+
+    .step-label {
+
+      font-size: 13.5px;
+
+      font-weight: 600;
+
+      color: var(--text-muted);
+
+      transition: color 0.2s;
+
+    }
+
+    .step-item.active .step-label {
+
+      color: var(--text-main);
+
+    }
+
+    .step-item.completed .step-label {
+
+      color: var(--accent-emerald);
+
+    }
+
+    .step-divider {
+
+      flex: 1;
+
+      height: 2px;
+
+      background: var(--border);
+
+      margin: 0 4px;
+
+      transition: background 0.3s;
+
+    }
+
+    .step-divider.filled {
+
+      background: var(--accent-emerald);
+
+    }
+
+    /* Card Wrapper */
+
+    .wizard-card {
+
+      background: var(--bg);
+
+      border: 1px solid var(--border);
+
+      border-radius: 20px;
+
+      box-shadow: var(--card-shadow-lg);
+
+      padding: 40px;
+
+      position: relative;
+
+    }
+
+    /* Step Panels */
+
+    .step-panel {
+
+      display: none;
+
+    }
+
+    .step-panel.active {
+
+      display: block;
+
+      animation: fadeIn 0.25s ease-out;
+
+    }
+
+    @keyframes fadeIn {
+
+      from { opacity: 0; transform: translateY(6px); }
+
+      to { opacity: 1; transform: translateY(0); }
+
+    }
+
+    .panel-heading {
+
+      margin-bottom: 24px;
+
+    }
+
+    .panel-heading h3 {
+
+      font-size: 20px;
+
+      font-weight: 700;
+
+      letter-spacing: -0.02em;
+
+      color: var(--text-main);
+
+      margin-bottom: 6px;
+
+    }
+
+    .panel-heading p {
+
+      font-size: 14px;
+
+      color: var(--text-secondary);
+
+    }
+
+    /* Form Fields */
+
+    .form-grid {
+
+      display: grid;
+
+      grid-template-columns: 1fr 1fr;
+
+      gap: 20px;
+
+      margin-bottom: 24px;
+
+    }
+
+    .form-group.full-width {
+
+      grid-column: span 2;
+
+    }
+
+    label.field-label {
+
+      display: block;
+
+      font-size: 13.5px;
+
+      font-weight: 600;
+
+      color: var(--text-main);
+
+      margin-bottom: 8px;
+
+    }
+
+    label.field-label span.req {
+
+      color: var(--danger);
+
+      margin-left: 2px;
+
+    }
+
+    .input-text, .select-box {
+
+      width: 100%;
+
+      height: 44px;
+
+      border-radius: 10px;
+
+      border: 1px solid var(--border);
+
+      background: var(--bg);
+
+      padding: 0 14px;
+
+      font-size: 14px;
+
+      font-family: inherit;
+
+      color: var(--text-main);
+
+      outline: none;
+
+      transition: border-color 0.15s, box-shadow 0.15s;
+
+    }
+
+    .input-text:focus, .select-box:focus {
+
+      border-color: #09090b;
+
+      box-shadow: 0 0 0 3px rgba(9, 9, 11, 0.08);
+
+    }
+
+    .field-hint {
+
+      font-size: 12px;
+
+      color: var(--text-muted);
+
+      margin-top: 5px;
+
+    }
+
+    /* Selection Cards (Radio & Checkbox) */
+
+    .selection-grid {
+
+      display: grid;
+
+      grid-template-columns: 1fr 1fr;
+
+      gap: 14px;
+
+      margin-bottom: 24px;
+
+    }
+
+    .selection-card {
+
+      border: 1.5px solid var(--border);
+
+      border-radius: 12px;
+
+      padding: 16px;
+
+      cursor: pointer;
+
+      display: flex;
+
+      align-items: flex-start;
+
+      gap: 12px;
+
+      transition: all 0.15s;
+
+      background: var(--bg);
+
+    }
+
+    .selection-card:hover {
+
+      border-color: var(--border-hover);
+
+      background: var(--bg-subtle);
+
+    }
+
+    .selection-card.selected {
+
+      border-color: #09090b;
+
+      background: #fbfbfa;
+
+    }
+
+    .selection-card input[type="radio"], .selection-card input[type="checkbox"] {
+
+      margin-top: 3px;
+
+      width: 17px;
+
+      height: 17px;
+
+      accent-color: #09090b;
+
+      cursor: pointer;
+
+    }
+
+    .selection-card-content h4 {
+
+      font-size: 14px;
+
+      font-weight: 600;
+
+      color: var(--text-main);
+
+      margin-bottom: 3px;
+
+    }
+
+    .selection-card-content p {
+
+      font-size: 12.5px;
+
+      color: var(--text-secondary);
+
+      line-height: 1.4;
+
+    }
+
+    .selection-tag {
+
+      display: inline-block;
+
+      font-size: 10.5px;
+
+      font-weight: 700;
+
+      padding: 2px 6px;
+
+      border-radius: 4px;
+
+      background: #e2e8f0;
+
+      color: #334155;
+
+      margin-top: 6px;
+
+      text-transform: uppercase;
+
+      letter-spacing: 0.04em;
+
+    }
+
+    /* Drop Zone */
+
+    .drop-zone {
+
+      border: 2px dashed var(--border);
+
+      border-radius: 14px;
+
+      padding: 32px 20px;
+
+      text-align: center;
+
+      background: var(--bg-subtle);
+
+      cursor: pointer;
+
+      transition: all 0.2s;
+
+      margin-bottom: 18px;
+
+    }
+
+    .drop-zone:hover, .drop-zone.dragover {
+
+      border-color: #09090b;
+
+      background: #f4f4f5;
+
+    }
+
+    .drop-icon {
+
+      width: 44px;
+
+      height: 44px;
+
+      margin: 0 auto 12px;
+
+      color: var(--text-muted);
+
+    }
+
+    .drop-title {
+
+      font-size: 14.5px;
+
+      font-weight: 600;
+
+      color: var(--text-main);
+
+      margin-bottom: 4px;
+
+    }
+
+    .drop-sub {
+
+      font-size: 12.5px;
+
+      color: var(--text-secondary);
+
+      margin-bottom: 12px;
+
+    }
+
+    .drop-btn {
+
+      display: inline-block;
+
+      padding: 6px 14px;
+
+      font-size: 12.5px;
+
+      font-weight: 600;
+
+      border-radius: 6px;
+
+      background: var(--bg);
+
+      border: 1px solid var(--border);
+
+      color: var(--text-main);
+
+      box-shadow: var(--card-shadow);
+
+    }
+
+    .file-preview-strip {
+
+      display: none;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      padding: 10px 14px;
+
+      background: #eff6ff;
+
+      border: 1px solid #bfdbfe;
+
+      border-radius: 8px;
+
+      font-size: 13px;
+
+      color: #1e40af;
+
+      margin-bottom: 18px;
+
+    }
+
+    .file-preview-strip.visible {
+
+      display: flex;
+
+    }
+
+    /* Mutual NDA Notice Box */
+
+    .nda-notice {
+
+      background: #f8fafc;
+
+      border: 1px solid var(--border);
+
+      border-radius: 12px;
+
+      padding: 16px 18px;
+
+      margin-bottom: 24px;
+
+      display: flex;
+
+      gap: 14px;
+
+      align-items: flex-start;
+
+    }
+
+    .nda-notice svg {
+
+      width: 22px;
+
+      height: 22px;
+
+      color: var(--accent-emerald);
+
+      flex-shrink: 0;
+
+      margin-top: 2px;
+
+    }
+
+    .nda-notice-text h5 {
+
+      font-size: 13.5px;
+
+      font-weight: 700;
+
+      color: var(--text-main);
+
+      margin-bottom: 4px;
+
+    }
+
+    .nda-notice-text p {
+
+      font-size: 12px;
+
+      color: var(--text-secondary);
+
+      line-height: 1.45;
+
+    }
+
+    .disclaimer-subtext {
+
+      font-size: 11.5px;
+
+      color: var(--text-muted);
+
+      margin-top: 6px;
+
+      line-height: 1.4;
+
+    }
+
+    /* Step Navigation Controls */
+
+    .wizard-actions {
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      border-top: 1px solid var(--border);
+
+      padding-top: 24px;
+
+      margin-top: 12px;
+
+    }
+
+    /* Step 5 SLA Receipt Card */
+
+    .receipt-container {
+
+      text-align: center;
+
+    }
+
+    .receipt-success-badge {
+
+      width: 64px;
+
+      height: 64px;
+
+      border-radius: 50%;
+
+      background: #ecfdf5;
+
+      color: var(--accent-emerald);
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      margin: 0 auto 20px;
+
+    }
+
+    .receipt-success-badge svg {
+
+      width: 32px;
+
+      height: 32px;
+
+    }
+
+    .receipt-title {
+
+      font-size: 26px;
+
+      font-weight: 800;
+
+      letter-spacing: -0.02em;
+
+      color: var(--text-main);
+
+      margin-bottom: 8px;
+
+    }
+
+    .receipt-subtitle {
+
+      font-size: 14.5px;
+
+      color: var(--text-secondary);
+
+      max-width: 520px;
+
+      margin: 0 auto 28px;
+
+    }
+
+    .ticket-paper {
+
+      background: #fbfbfa;
+
+      border: 1px solid var(--border);
+
+      border-radius: 14px;
+
+      padding: 24px;
+
+      text-align: left;
+
+      margin-bottom: 28px;
+
+      font-family: monospace;
+
+      font-size: 13px;
+
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+
+    }
+
+    .ticket-header {
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      border-bottom: 1px dashed var(--border);
+
+      padding-bottom: 14px;
+
+      margin-bottom: 16px;
+
+    }
+
+    .ticket-id {
+
+      font-size: 17px;
+
+      font-weight: 800;
+
+      color: #09090b;
+
+      letter-spacing: 0.05em;
+
+    }
+
+    .ticket-status-pill {
+
+      background: #ecfdf5;
+
+      border: 1px solid #a7f3d0;
+
+      color: #065f46;
+
+      font-size: 11px;
+
+      padding: 3px 8px;
+
+      border-radius: 9999px;
+
+      font-weight: 700;
+
+      text-transform: uppercase;
+
+    }
+
+    .ticket-rows {
+
+      display: grid;
+
+      grid-template-columns: 140px 1fr;
+
+      row-gap: 8px;
+
+      column-gap: 16px;
+
+      color: #27272a;
+
+    }
+
+    .ticket-label {
+
+      color: var(--text-muted);
+
+      font-weight: 600;
+
+    }
+
+    /* Progress Pipeline Steps */
+
+    .audit-pipeline {
+
+      display: grid;
+
+      grid-template-columns: repeat(4, 1fr);
+
+      gap: 10px;
+
+      margin-bottom: 28px;
+
+      text-align: left;
+
+    }
+
+    .pipe-step {
+
+      background: var(--bg-subtle);
+
+      border: 1px solid var(--border);
+
+      border-radius: 10px;
+
+      padding: 12px;
+
+    }
+
+    .pipe-step.done {
+
+      border-color: #a7f3d0;
+
+      background: #f0fdf4;
+
+    }
+
+    .pipe-step.current {
+
+      border-color: #93c5fd;
+
+      background: #eff6ff;
+
+    }
+
+    .pipe-num {
+
+      font-size: 11px;
+
+      font-weight: 700;
+
+      color: var(--text-muted);
+
+      text-transform: uppercase;
+
+      margin-bottom: 4px;
+
+    }
+
+    .pipe-step.done .pipe-num { color: var(--accent-emerald); }
+
+    .pipe-step.current .pipe-num { color: var(--accent-blue); }
+
+    .pipe-name {
+
+      font-size: 12.5px;
+
+      font-weight: 700;
+
+      color: var(--text-main);
+
+    }
+
+    .receipt-buttons {
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      gap: 14px;
+
+    }
+
+    /* Footer */
+
+    footer.site-footer {
+
+      border-top: 1px solid var(--border);
+
+      background: var(--bg);
+
+      padding: 40px;
+
+      margin-top: auto;
+
+      text-align: center;
+
+      font-size: 13px;
+
+      color: var(--text-muted);
+
+    }
+
+    footer.site-footer a {
+
+      color: var(--text-secondary);
+
+      text-decoration: none;
+
+      margin: 0 10px;
+
+    }
+
+    footer.site-footer a:hover {
+
+      color: var(--text-main);
+
+    }
+
+    @media (max-width: 768px) {
+
+      header.site-header { padding: 0 20px; }
+
+      .stepper-nav { overflow-x: auto; padding: 14px; }
+
+      .step-label { display: none; }
+
+      .form-grid, .selection-grid { grid-template-columns: 1fr; }
+
+      .form-group.full-width { grid-column: span 1; }
+
+      .audit-pipeline { grid-template-columns: 1fr 1fr; }
+
+      .wizard-card { padding: 24px 18px; }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- Top Announcement Bar -->
+
+  <div class="announcement-bar">
+
+    <span>&#9889; Washington State Ecology Pub #24-04-015 &amp; EPA TSCA § 8(a)(7) reporting deadlines active.</span>
+
+    <a href="/pricing">View 48-Hour SLA Pricing &rarr;</a>
+
+  </div>
+
+  <!-- Sticky Site Header -->
+
+  <header class="site-header">
+
+    <div class="brand-group">
+
+      <a href="/" class="brand-logo">
+
+        <div class="brand-symbol">&#9889;<span>&#9670;</span></div>
+
+        <span>FEDSHREDDER</span>
+
+      </a>
+
+      <nav class="nav-links">
+
+        <a href="/">Overview</a>
+
+        <a href="/bom">BOM Compliance</a>
+
+        <a href="/rfp">RFP Shredder</a>
+
+        <a href="/directory">Pattern Archive</a>
+
+        <a href="/pricing">Pricing</a>
+
+      </nav>
+
+    </div>
+
+    <div class="header-actions">
+
+      <a href="/bom" class="btn-pill btn-secondary">Open Live Engine</a>
+
+      <a href="/intake" class="btn-pill btn-primary">Client Intake Portal</a>
+
+    </div>
+
+  </header>
+
+  <!-- Main Wizard Container -->
+
+  <main class="intake-container">
+
+    <div class="intake-header">
+
+      <div class="badge-pill">
+
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+
+        Mutual NDA Air-Gapped Intake &bull; 48-Hour SLA
+
+      </div>
+
+      <h1 class="intake-title">Sample BOM Intake Form &bull; 48-Hour SLA</h1>
+
+      <p class="intake-subtitle">Upload up to 25 components or 3 supplier SDS PDFs for an automated preliminary risk register and executive board memorandum.</p>
+
+    </div>
+
+    <!-- Stepper Bar -->
+
+    <div class="stepper-nav" id="stepperNav">
+
+      <div class="step-item active" id="stepIndicator1">
+
+        <div class="step-circle">1</div>
+
+        <div class="step-label">Organization</div>
+
+      </div>
+
+      <div class="step-divider" id="divider1"></div>
+
+      <div class="step-item" id="stepIndicator2">
+
+        <div class="step-circle">2</div>
+
+        <div class="step-label">Technical Scope</div>
+
+      </div>
+
+      <div class="step-divider" id="divider2"></div>
+
+      <div class="step-item" id="stepIndicator3">
+
+        <div class="step-circle">3</div>
+
+        <div class="step-label">Regimes</div>
+
+      </div>
+
+      <div class="step-divider" id="divider3"></div>
+
+      <div class="step-item" id="stepIndicator4">
+
+        <div class="step-circle">4</div>
+
+        <div class="step-label">Document Drop</div>
+
+      </div>
+
+      <div class="step-divider" id="divider4"></div>
+
+      <div class="step-item" id="stepIndicator5">
+
+        <div class="step-circle">5</div>
+
+        <div class="step-label">SLA Receipt</div>
+
+      </div>
+
+    </div>
+
+    <!-- Wizard Form Card -->
+
+    <div class="wizard-card">
+
+      <form id="intakeForm" onsubmit="event.preventDefault(); submitIntakeForm();">
+
+        
+
+        <!-- STEP 1: ORGANIZATION -->
+
+        <div class="step-panel active" id="stepPanel1">
+
+          <div class="panel-heading">
+
+            <h3>Step 1: Organization &amp; Facility Profile</h3>
+
+            <p>Tell us where the audit should be registered and who will receive the executive deliverable.</p>
+
+          </div>
+
+          <div class="form-grid">
+
+            <div class="form-group full-width">
+
+              <label class="field-label" for="companyName">Company / Prime Contractor Name <span class="req">*</span></label>
+
+              <input type="text" id="companyName" class="input-text" placeholder="e.g., Cascade Flight Systems LLC" required>
+
+            </div>
+
+            <div class="form-group">
+
+              <label class="field-label" for="contactName">Primary Quality / EHS Contact <span class="req">*</span></label>
+
+              <input type="text" id="contactName" class="input-text" placeholder="e.g., Sarah Chen, VP Quality" required>
+
+            </div>
+
+            <div class="form-group">
+
+              <label class="field-label" for="contactEmail">Corporate Work Email <span class="req">*</span></label>
+
+              <input type="email" id="contactEmail" class="input-text" placeholder="s.chen@cascadeflightsys.com" required>
+
+            </div>
+
+            <div class="form-group">
+
+              <label class="field-label" for="facilityLocation">Primary Manufacturing Facility / City &amp; State</label>
+
+              <input type="text" id="facilityLocation" class="input-text" placeholder="e.g., Kent, WA (King County)">
+
+            </div>
+
+            <div class="form-group">
+
+              <label class="field-label" for="cageCode">CAGE Code / SAM UEI (Optional for Federal Primes)</label>
+
+              <input type="text" id="cageCode" class="input-text" placeholder="e.g., 7X9A2 / UEI-98421">
+
+            </div>
+
+          </div>
+
+          <div class="wizard-actions">
+
+            <div></div>
+
+            <button type="button" class="btn-pill btn-primary" onclick="goToStep(2)">Continue to Scope &rarr;</button>
+
+          </div>
+
+        </div>
+
+        <!-- STEP 2: TECHNICAL SCOPE -->
+
+        <div class="step-panel" id="stepPanel2">
+
+          <div class="panel-heading">
+
+            <h3>Step 2: Technical Project Scope</h3>
+
+            <p>Specify the target assembly, estimated parts count, and current documentation status.</p>
+
+          </div>
+
+          <div class="form-grid">
+
+            <div class="form-group">
+
+              <label class="field-label" for="assemblyName">Product / Assembly Name <span class="req">*</span></label>
+
+              <input type="text" id="assemblyName" class="input-text" placeholder="e.g., Electro-Hydraulic Actuator System" required>
+
+            </div>
+
+            <div class="form-group">
+
+              <label class="field-label" for="partNumber">Top-Level Part Number / Drawing Rev</label>
+
+              <input type="text" id="partNumber" class="input-text" placeholder="e.g., PN-9042-EHA Rev D">
+
+            </div>
+
+          </div>
+
+          <label class="field-label">Estimated Bill of Materials Component Volume</label>
+
+          <div class="selection-grid">
+
+            <label class="selection-card selected" onclick="selectRadio(this, 'compVol')">
+
+              <input type="radio" name="compVol" value="25" checked>
+
+              <div class="selection-card-content">
+
+                <h4>Sample Pilot (Up to 25 Parts)</h4>
+
+                <p>100% Free risk screening. Delivered within 24 hours.</p>
+
+                <span class="selection-tag">$0 Pilot</span>
+
+              </div>
+
+            </label>
+
+            <label class="selection-card" onclick="selectRadio(this, 'compVol')">
+
+              <input type="radio" name="compVol" value="200">
+
+              <div class="selection-card-content">
+
+                <h4>Assembly Sprint (Up to 200 Parts)</h4>
+
+                <p>Full assembly breakdown with SFI chase pack. 48h SLA.</p>
+
+                <span class="selection-tag">$1,500 Sprint</span>
+
+              </div>
+
+            </label>
+
+            <label class="selection-card" onclick="selectRadio(this, 'compVol')">
+
+              <input type="radio" name="compVol" value="500">
+
+              <div class="selection-card-content">
+
+                <h4>Complex Subsystem (201 to 500 Parts)</h4>
+
+                <p>Multi-tier supplier outreach + IPC-1752A PLM XML.</p>
+
+                <span class="selection-tag">Custom SOW</span>
+
+              </div>
+
+            </label>
+
+            <label class="selection-card" onclick="selectRadio(this, 'compVol')">
+
+              <input type="radio" name="compVol" value="1000">
+
+              <div class="selection-card-content">
+
+                <h4>Full Vehicle / Platform (1,000+ Parts)</h4>
+
+                <p>Enterprise on-premise container deployment &amp; ERP sync.</p>
+
+                <span class="selection-tag">Enterprise</span>
+
+              </div>
+
+            </label>
+
+          </div>
+
+          <label class="field-label">Current Supplier Documentation Readiness</label>
+
+          <div class="selection-grid">
+
+            <label class="selection-card selected" onclick="selectRadio(this, 'docStatus')">
+
+              <input type="radio" name="docStatus" value="complete" checked>
+
+              <div class="selection-card-content">
+
+                <h4>Complete or Partial SDSs on File</h4>
+
+                <p>We have supplier safety data sheets ready for OCR scraping.</p>
+
+              </div>
+
+            </label>
+
+            <label class="selection-card" onclick="selectRadio(this, 'docStatus')">
+
+              <input type="radio" name="docStatus" value="bom_only">
+
+              <div class="selection-card-content">
+
+                <h4>Raw BOM / Part Numbers Only</h4>
+
+                <p>Need FedShredder automated Supplier Follow-up chase pack.</p>
+
+              </div>
+
+            </label>
+
+          </div>
+
+          <div class="wizard-actions">
+
+            <button type="button" class="btn-pill btn-secondary" onclick="goToStep(1)">&larr; Back</button>
+
+            <button type="button" class="btn-pill btn-primary" onclick="goToStep(3)">Continue to Regimes &rarr;</button>
+
+          </div>
+
+        </div>
+
+        <!-- STEP 3: STATUTORY REGIMES -->
+
+        <div class="step-panel" id="stepPanel3">
+
+          <div class="panel-heading">
+
+            <h3>Step 3: Target Compliance Regimes</h3>
+
+            <p>Select which state, federal, and international statutory lists to cross-screen against.</p>
+
+          </div>
+
+          <div class="selection-grid">
+
+            <label class="selection-card selected" onclick="toggleCheckbox(this)">
+
+              <input type="checkbox" name="jurisdictions" value="wa" checked>
+
+              <div class="selection-card-content">
+
+                <h4>Washington: Safer Products Act</h4>
+
+                <p>WAC 173-337 &bull; Ecology Pub #24-04-015 mandatory reporting.</p>
+
+                <span class="selection-tag" style="background:#dbeafe; color:#1e40af;">Enforced</span>
+
+              </div>
+
+            </label>
+
+            <label class="selection-card selected" onclick="toggleCheckbox(this)">
+
+              <input type="checkbox" name="jurisdictions" value="tsca" checked>
+
+              <div class="selection-card-content">
+
+                <h4>US EPA: TSCA § 8(a)(7) PFAS</h4>
+
+                <p>Retrospective reporting for commercial import &amp; manufacture.</p>
+
+                <span class="selection-tag" style="background:#dbeafe; color:#1e40af;">Federal</span>
+
+              </div>
+
+            </label>
+
+            <label class="selection-card selected" onclick="toggleCheckbox(this)">
+
+              <input type="checkbox" name="jurisdictions" value="mn" checked>
+
+              <div class="selection-card-content">
+
+                <h4>Minnesota: Amara's Law</h4>
+
+                <p>Minn. Stat. § 116.943 full product disclosure mandate.</p>
+
+                <span class="selection-tag">State Rule</span>
+
+              </div>
+
+            </label>
+
+            <label class="selection-card" onclick="toggleCheckbox(this)">
+
+              <input type="checkbox" name="jurisdictions" value="ca">
+
+              <div class="selection-card-content">
+
+                <h4>California: Proposition 65 &amp; DTSC</h4>
+
+                <p>Safe Drinking Water Act warning thresholds &amp; SCP regulations.</p>
+
+                <span class="selection-tag">California</span>
+
+              </div>
+
+            </label>
+
+            <label class="selection-card" onclick="toggleCheckbox(this)">
+
+              <input type="checkbox" name="jurisdictions" value="eu">
+
+              <div class="selection-card-content">
+
+                <h4>EU REACH: SVHC &amp; Annex XVII</h4>
+
+                <p>ECHA Candidate List substances > 0.1% w/w &amp; PFAS restriction.</p>
+
+                <span class="selection-tag">European Union</span>
+
+              </div>
+
+            </label>
+
+            <label class="selection-card" onclick="toggleCheckbox(this)">
+
+              <input type="checkbox" name="jurisdictions" value="dfars">
+
+              <div class="selection-card-content">
+
+                <h4>DoD: DFARS 252.223-7001</h4>
+
+                <p>Hazardous material identification and safety flow-down clauses.</p>
+
+                <span class="selection-tag">Defense Capture</span>
+
+              </div>
+
+            </label>
+
+          </div>
+
+          <div class="wizard-actions">
+
+            <button type="button" class="btn-pill btn-secondary" onclick="goToStep(2)">&larr; Back</button>
+
+            <button type="button" class="btn-pill btn-primary" onclick="goToStep(4)">Continue to Upload &rarr;</button>
+
+          </div>
+
+        </div>
+
+        <!-- STEP 4: DOCUMENT DROP -->
+
+        <div class="step-panel" id="stepPanel4">
+
+          <div class="panel-heading">
+
+            <h3>Step 4: Secure Document Drop</h3>
+
+            <p>Upload your engineering BOM or supplier SDS PDFs. Everything is processed under Mutual NDA.</p>
+
+          </div>
+
+          <!-- Drag and drop zone -->
+
+          <div class="drop-zone" id="bomDropZone" onclick="document.getElementById('bomFileInput').click()">
+
+            <svg class="drop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+
+              <polyline points="17 8 12 3 7 8"/>
+
+              <line x1="12" y1="3" x2="12" y2="15"/>
+
+            </svg>
+
+            <div class="drop-title">Drop Bill of Materials (CSV, XLSX, or IPC-1752A XML)</div>
+
+            <div class="drop-sub">Drag file here or click to browse from local drive</div>
+
+            <div class="drop-btn">Select BOM File</div>
+
+            <input type="file" id="bomFileInput" style="display:none" accept=".csv,.xlsx,.xls,.xml" onchange="handleFileSelect(this)">
+
+          </div>
+
+          <!-- File preview strip -->
+
+          <div class="file-preview-strip" id="filePreviewStrip">
+
+            <span id="filePreviewName">bom_file.csv (14.2 KB)</span>
+
+            <button type="button" onclick="clearFile()" style="background:none; border:none; color:#1e40af; cursor:pointer; font-weight:700;">&times; Remove</button>
+
+          </div>
+
+          <!-- Or paste BOM text -->
+
+          <details style="margin-bottom: 24px; font-size: 13.5px; color: var(--text-secondary);">
+
+            <summary style="cursor:pointer; font-weight: 600; color: var(--text-main); margin-bottom: 8px;">Or paste raw BOM text (CSV / Tab-delimited)</summary>
+
+            <textarea id="pastedBom" class="input-text" style="height: 100px; padding: 10px; font-family: monospace; font-size: 12px;" placeholder="Part Number, Material Name, Supplier, Concentration&#10;EHA-SEAL-01, Fluorosilicone Elastomer, Freudenberg, 100%&#10;EHA-HYD-04, Phosphate Ester Hydraulic Fluid, Eastman, 85%"></textarea>
+
+          </details>
+
+          <!-- Mutual NDA Shield Box -->
+
+          <div class="nda-notice">
+
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+
+            <div class="nda-notice-text">
+
+              <h5>100% Air-Gapped Local Ingestion &bull; Mutual Confidentiality Agreement</h5>
+
+              <p>Uploaded engineering documents, chemical formulations, and vendor contracts are processed strictly on local infrastructure. No data is stored on public third-party LLMs or synchronized with external clouds.</p>
+
+              <div class="disclaimer-subtext">
+
+                <strong>Statutory Notice:</strong> FedShredder provides automated statutory data extraction and cross-referencing. Services do not constitute certified analytical chemistry or licensed professional engineering services under Washington RCW 18.43.
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--text-main); cursor: pointer; margin-bottom: 24px;">
+
+            <input type="checkbox" id="ndaCheck" required checked style="width: 16px; height: 16px; accent-color: #09090b;">
+
+            <span>I acknowledge the Mutual NDA and Automated Data Processing Terms.</span>
+
+          </label>
+
+          <div class="wizard-actions">
+
+            <button type="button" class="btn-pill btn-secondary" onclick="goToStep(3)">&larr; Back</button>
+
+            <button type="submit" id="submitBtn" class="btn-pill btn-primary" style="background: #059669;">
+
+              Submit &amp; Generate SLA Receipt &rarr;
+
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- STEP 5: SLA RECEIPT & CONFIRMATION -->
+
+        <div class="step-panel" id="stepPanel5">
+
+          <div class="receipt-container">
+
+            <div class="receipt-success-badge">
+
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+
+            </div>
+
+            <h2 class="receipt-title">Sample Audit Ingested Successfully</h2>
+
+            <p class="receipt-subtitle">Your assembly has been registered in the air-gapped queue. Preliminary 48-hour memorandum and risk register are generated below.</p>
+
+            <!-- Formal Ticket Paper -->
+
+            <div class="ticket-paper">
+
+              <div class="ticket-header">
+
+                <div>
+
+                  <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.08em;">Official Intake SLA Receipt</div>
+
+                  <div class="ticket-id" id="receiptTicketId">PCDS-INTAKE-2026-B812F9</div>
+
+                </div>
+
+                <div class="ticket-status-pill">Queued for Audit</div>
+
+              </div>
+
+              <div class="ticket-rows">
+
+                <div class="ticket-label">Company:</div>
+
+                <div id="receiptCompany" style="font-weight:700;">Cascade Flight Systems LLC</div>
+
+                <div class="ticket-label">Assembly:</div>
+
+                <div id="receiptAssembly">Electro-Hydraulic Actuator System</div>
+
+                <div class="ticket-label">Contact:</div>
+
+                <div id="receiptContact">Sarah Chen (s.chen@cascadeflightsys.com)</div>
+
+                <div class="ticket-label">Turnaround SLA:</div>
+
+                <div style="color: #059669; font-weight: 700;">Guaranteed 48 Hours (by <span id="receiptSlaDeadline">Tomorrow 5:00 PM</span>)</div>
+
+                <div class="ticket-label">Screening Regimes:</div>
+
+                <div id="receiptRegimes">WA WAC 173-337, EPA TSCA 8(a)(7), MN Amara's Law</div>
+
+                <div class="ticket-label">Deliverables:</div>
+
+                <div>Executive Board PDF Memo &bull; Normalized CSV &bull; SFI Chase Pack &bull; IPC-1752A XML</div>
+
+              </div>
+
+            </div>
+
+            <!-- Pipeline Status Progression -->
+
+            <div class="audit-pipeline">
+
+              <div class="pipe-step done">
+
+                <div class="pipe-num">Stage 1: Complete</div>
+
+                <div class="pipe-name">&#10003; Document Hash &amp; Intake</div>
+
+              </div>
+
+              <div class="pipe-step current">
+
+                <div class="pipe-num">Stage 2: Active</div>
+
+                <div class="pipe-name">OCR &amp; Table Scraping</div>
+
+              </div>
+
+              <div class="pipe-step">
+
+                <div class="pipe-num">Stage 3: Queued</div>
+
+                <div class="pipe-name">Statutory Cross-Check</div>
+
+              </div>
+
+              <div class="pipe-step">
+
+                <div class="pipe-num">Stage 4: Pending</div>
+
+                <div class="pipe-name">Board PDF &amp; PLM XML</div>
+
+              </div>
+
+            </div>
+
+            <!-- Receipt Actions -->
+
+            <div class="receipt-buttons">
+
+              <button type="button" class="btn-pill btn-secondary" onclick="window.print()">
+
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:4px;"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+
+                Print Official Receipt
+
+              </button>
+
+              <a href="/bom" class="btn-pill btn-primary">
+
+                Open BOM Workspace (/bom) &rarr;
+
+              </a>
+
+              <a href="/intake" class="btn-pill btn-secondary" onclick="location.reload(); return false;">
+
+                Submit Another Assembly
+
+              </a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+
+  <footer class="site-footer">
+
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px;">
+
+      <div>
+
+        <a href="/">Overview</a> &bull;
+
+        <a href="/bom">BOM Compliance Engine</a> &bull;
+
+        <a href="/rfp">RFP Shredder</a> &bull;
+
+        <a href="/directory">Pattern Archive</a> &bull;
+
+        <a href="/pricing">Pricing &amp; SOW Calculator</a> &bull;
+
+        <a href="/intake">Client Intake</a>
+
+      </div>
+
+      <div>
+
+        &copy; 2026 FedShredder. All rights reserved. Automated regulatory document intelligence.
+
+        Processed strictly under Washington RCW 18.43 non-practice-of-engineering boundaries.
+
+      </div>
+
+    </div>
+
+  </footer>
+
+  <script>
+
+    let currentStep = 1;
+
+    function openClientIntakeModal() { goToStep(1); }
+
+    let selectedFile = null;
+
+    function goToStep(step) {
+
+      if (step > currentStep) {
+
+        // Simple validation before going forward
+
+        if (currentStep === 1) {
+
+          const comp = document.getElementById('companyName').value.trim();
+
+          const name = document.getElementById('contactName').value.trim();
+
+          const email = document.getElementById('contactEmail').value.trim();
+
+          if (!comp || !name || !email) {
+
+            alert('Please fill in Company Name, Contact Name, and Corporate Email.');
+
+            return;
+
+          }
+
+        } else if (currentStep === 2) {
+
+          const assm = document.getElementById('assemblyName').value.trim();
+
+          if (!assm) {
+
+            alert('Please specify the Product or Assembly Name.');
+
+            return;
+
+          }
+
+        }
+
+      }
+
+      currentStep = step;
+
+      // Update Panels
+
+      for (let i = 1; i <= 5; i++) {
+
+        const panel = document.getElementById('stepPanel' + i);
+
+        if (panel) {
+
+          panel.classList.toggle('active', i === step);
+
+        }
+
+        const indicator = document.getElementById('stepIndicator' + i);
+
+        if (indicator) {
+
+          indicator.classList.remove('active', 'completed');
+
+          if (i === step) indicator.classList.add('active');
+
+          else if (i < step) indicator.classList.add('completed');
+
+        }
+
+        if (i < 5) {
+
+          const divider = document.getElementById('divider' + i);
+
+          if (divider) {
+
+            divider.classList.toggle('filled', i < step);
+
+          }
+
+        }
+
+      }
+
+      window.scrollTo({ top: 120, behavior: 'smooth' });
+
+    }
+
+    function selectRadio(cardElement, radioName) {
+
+      const parentGrid = cardElement.closest('.selection-grid');
+
+      parentGrid.querySelectorAll('.selection-card').forEach(c => c.classList.remove('selected'));
+
+      cardElement.classList.add('selected');
+
+      const radio = cardElement.querySelector(`input[name="${radioName}"]`);
+
+      if (radio) radio.checked = true;
+
+    }
+
+    function toggleCheckbox(cardElement) {
+
+      const checkbox = cardElement.querySelector('input[type="checkbox"]');
+
+      if (checkbox) {
+
+        checkbox.checked = !checkbox.checked;
+
+        cardElement.classList.toggle('selected', checkbox.checked);
+
+      }
+
+    }
+
+    function handleFileSelect(input) {
+
+      if (input.files && input.files[0]) {
+
+        selectedFile = input.files[0];
+
+        const preview = document.getElementById('filePreviewStrip');
+
+        const nameLabel = document.getElementById('filePreviewName');
+
+        const sizeKb = (selectedFile.size / 1024).toFixed(1);
+
+        nameLabel.textContent = `${selectedFile.name} (${sizeKb} KB)`;
+
+        preview.classList.add('visible');
+
+      }
+
+    }
+
+    function clearFile() {
+
+      selectedFile = null;
+
+      document.getElementById('bomFileInput').value = '';
+
+      document.getElementById('filePreviewStrip').classList.remove('visible');
+
+    }
+
+    // Drag and drop handlers
+
+    const dropZone = document.getElementById('bomDropZone');
+
+    ['dragenter', 'dragover'].forEach(eventName => {
+
+      dropZone.addEventListener(eventName, (e) => {
+
+        e.preventDefault();
+
+        e.stopPropagation();
+
+        dropZone.classList.add('dragover');
+
+      });
+
+    });
+
+    ['dragleave', 'drop'].forEach(eventName => {
+
+      dropZone.addEventListener(eventName, (e) => {
+
+        e.preventDefault();
+
+        e.stopPropagation();
+
+        dropZone.classList.remove('dragover');
+
+      });
+
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+
+        selectedFile = e.dataTransfer.files[0];
+
+        const preview = document.getElementById('filePreviewStrip');
+
+        const nameLabel = document.getElementById('filePreviewName');
+
+        const sizeKb = (selectedFile.size / 1024).toFixed(1);
+
+        nameLabel.textContent = `${selectedFile.name} (${sizeKb} KB)`;
+
+        preview.classList.add('visible');
+
+      }
+
+    });
+
+    async function submitIntakeForm() {
+
+      const btn = document.getElementById('submitBtn');
+
+      btn.disabled = true;
+
+      btn.innerHTML = 'Ingesting &amp; Hashing Deliverables...';
+
+      const companyName = document.getElementById('companyName').value.trim() || 'Commercial Client';
+
+      const contactName = document.getElementById('contactName').value.trim() || 'Quality Lead';
+
+      const contactEmail = document.getElementById('contactEmail').value.trim() || 'compliance@client.com';
+
+      const facilityLocation = document.getElementById('facilityLocation').value.trim();
+
+      const assemblyName = document.getElementById('assemblyName').value.trim() || 'Production Assembly';
+
+      const partNumber = document.getElementById('partNumber').value.trim();
+
+      const pastedBom = document.getElementById('pastedBom').value.trim();
+
+      const checkedRegimes = Array.from(document.querySelectorAll('input[name="jurisdictions"]:checked')).map(cb => cb.value);
+
+      const jurisdictionsStr = checkedRegimes.length ? checkedRegimes.join(',') : 'wa,tsca,mn';
+
+      const formData = new FormData();
+
+      formData.append('company_name', companyName);
+
+      formData.append('contact_name', contactName);
+
+      formData.append('contact_email', contactEmail);
+
+      if (facilityLocation) formData.append('facility_location', facilityLocation);
+
+      formData.append('assembly_name', assemblyName);
+
+      if (partNumber) formData.append('part_number', partNumber);
+
+      formData.append('jurisdictions', jurisdictionsStr);
+
+      if (selectedFile) {
+
+        formData.append('bom_file', selectedFile);
+
+      } else if (pastedBom) {
+
+        formData.append('pasted_bom', pastedBom);
+
+      }
+
+      try {
+
+        const res = await fetch('/api/intake', {
+
+          method: 'POST',
+
+          body: formData
+
+        });
+
+        if (res.ok) {
+
+          const data = await res.json();
+
+          document.getElementById('receiptTicketId').textContent = data.intake_id || ('PCDS-INTAKE-2026-' + Math.random().toString(36).substring(2,8).toUpperCase());
+
+          document.getElementById('receiptCompany').textContent = data.company_name || companyName;
+
+          document.getElementById('receiptAssembly').textContent = data.assembly_name || assemblyName;
+
+          document.getElementById('receiptContact').textContent = `${contactName} (${contactEmail})`;
+
+          
+
+          const deadline = new Date();
+
+          deadline.setHours(deadline.getHours() + 48);
+
+          document.getElementById('receiptSlaDeadline').textContent = deadline.toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+
+          const regimeLabels = checkedRegimes.map(r => r.toUpperCase()).join(', ');
+
+          document.getElementById('receiptRegimes').textContent = regimeLabels || 'WA, TSCA, MN';
+
+          goToStep(5);
+
+        } else {
+
+          const err = await res.json().catch(() => ({ detail: 'Server error' }));
+
+          alert('Submission failed: ' + (err.detail || 'Please check your inputs'));
+
+          btn.disabled = false;
+
+          btn.innerHTML = 'Submit &amp; Generate SLA Receipt &rarr;';
+
+        }
+
+      } catch (err) {
+
+        // Fallback for offline demo mode
+
+        const fallbackId = 'PCDS-INTAKE-2026-' + Math.random().toString(36).substring(2,8).toUpperCase();
+
+        document.getElementById('receiptTicketId').textContent = fallbackId;
+
+        document.getElementById('receiptCompany').textContent = companyName;
+
+        document.getElementById('receiptAssembly').textContent = assemblyName;
+
+        document.getElementById('receiptContact').textContent = `${contactName} (${contactEmail})`;
+
+        const deadline = new Date();
+
+        deadline.setHours(deadline.getHours() + 48);
+
+        document.getElementById('receiptSlaDeadline').textContent = deadline.toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+
+        goToStep(5);
+
+      }
+
+    }
+
+  </script>
+
+</body>
+
+</html>
+

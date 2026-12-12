@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<IPC-1752A xmlns="http://webstds.ipc.org/1752A" Standard="IPC-1752A" Version="2.0" DeclarationClass="Class D - Full Material Disclosure" DocumentID="IPC1752A-20261023-947744" CreateDate="2026-10-23T20:45:28Z" Compatibility="Teamcenter / Windchill PLM Compliant">
+  <BusinessInfo>
+    <Requester CompanyName="Sound Diagnostics Biomedical (Bothell, WA)" ContactName="Corporate Product Compliance &amp; ESG" RequestDate="2026-10-23T20:45:28Z" />
+    <Supplier CompanyName="PWAS Air-Gapped Chemical Compliance Engine" Authorizer="PWAS Compliance Engine / PLM Interface" ResponseDate="2026-10-23T20:45:28Z" VerificationStatus="Deterministic CAS Verification (5,250 Substances)" />
+    <LegalDeclaration>Full Material Disclosure (FMD) generated under IPC-1752A Section 6 Class D requirements. Chemical substances cross-referenced deterministically against WA WAC 173-337, MN Stat 116.943, US EPA TSCA Section 8(a)(7), CA Prop 65, and EU REACH Annex XVII / SVHC.</LegalDeclaration>
+  </BusinessInfo>
+  <ProductDeclaration ProductAssembly="Sound Diagnostics Biomedical (Bothell, WA) Assembly" TotalComponents="7" AuditedClient="Sound Diagnostics Biomedical (Bothell, WA)">
+    <Item ItemNumber="MED-301" ItemName="Peristaltic Pump Tubing" Supplier="Saint-Gobain Medical" ComplianceRiskLevel="HIGH" Quantity="4" UnitOfMeasure="FT" Revision="Rev A" ReportingRelevance="in_scope_multi">
+      <Material MaterialName="Fluorinated Ethylene Propylene (FEP, CAS 25067-11-2)" MaterialCategory="Polymer/Elastomer/Composite/Coating">
+        <Substance SubstanceName="FEP" CASRegistrationNumber="25067-11-2" SubstancePercent="100.0" StatutoryBasis="Cross-Jurisdictional Compliance Matrix (Multi-Jurisdictional Chemical Regulatory Framework (WA, MN, TSCA, CA, EU)) – restricted chemical requirement" PFASFlag="TRUE" WAC_173_337="Covered" TSCA_8a7="InScope" MN_Amara="Restricted" />
+      </Material>
+    </Item>
+    <Item ItemNumber="MED-302" ItemName="Reagent Distribution Manifold" Supplier="Idex Health &amp; Science" ComplianceRiskLevel="HIGH" Quantity="1" UnitOfMeasure="EA" Revision="Rev 2" ReportingRelevance="in_scope_multi">
+      <Material MaterialName="Perfluoroalkoxy Alkane (PFA, CAS 26655-00-5)" MaterialCategory="Polymer/Elastomer/Composite/Coating">
+        <Substance SubstanceName="PFA" CASRegistrationNumber="26655-00-5" SubstancePercent="100.0" StatutoryBasis="Cross-Jurisdictional Compliance Matrix (Multi-Jurisdictional Chemical Regulatory Framework (WA, MN, TSCA, CA, EU)) – restricted chemical requirement" PFASFlag="TRUE" WAC_173_337="Covered" TSCA_8a7="InScope" MN_Amara="Restricted" />
+      </Material>
+    </Item>
+    <Item ItemNumber="MED-303" ItemName="Waste Aspiration Line" Supplier="Arkema Fluoropolymers" ComplianceRiskLevel="HIGH" Quantity="6" UnitOfMeasure="FT" Revision="Rev 1" ReportingRelevance="in_scope_multi">
+      <Material MaterialName="Polyvinylidene Fluoride (PVDF, CAS 24937-79-9)" MaterialCategory="Polymer/Elastomer/Composite/Coating">
+        <Substance SubstanceName="PVDF" CASRegistrationNumber="24937-79-9" SubstancePercent="100.0" StatutoryBasis="Cross-Jurisdictional Compliance Matrix (Multi-Jurisdictional Chemical Regulatory Framework (WA, MN, TSCA, CA, EU)) – restricted chemical requirement" PFASFlag="TRUE" WAC_173_337="Covered" TSCA_8a7="InScope" MN_Amara="Restricted" />
+      </Material>
+    </Item>
+    <Item ItemNumber="MED-304" ItemName="Optical Flow Cell Chamber" Supplier="Starna Cells" ComplianceRiskLevel="HIGH" Quantity="2" UnitOfMeasure="EA" Revision="Rev A" ReportingRelevance="in_scope_multi">
+      <Material MaterialName="Quartz glass with fluoropolymer hydrophobic coating" MaterialCategory="Polymer/Elastomer/Composite/Coating">
+        <Substance SubstanceName="fluoropolymer" CASRegistrationNumber="UNRESOLVED-PFAS-DECLARATION-REQUIRED" SubstancePercent="100.0" StatutoryBasis="Cross-Jurisdictional Compliance Matrix (Multi-Jurisdictional Chemical Regulatory Framework (WA, MN, TSCA, CA, EU)) – restricted chemical requirement" PFASFlag="TRUE" WAC_173_337="Covered" TSCA_8a7="InScope" MN_Amara="Restricted" />
+      </Material>
+    </Item>
+    <Item ItemNumber="MED-305" ItemName="Pinch Valve Elastomer Sleeve" Supplier="Cole-Parmer" ComplianceRiskLevel="HIGH" Quantity="4" UnitOfMeasure="EA" Revision="Rev 1" ReportingRelevance="in_scope_multi">
+      <Material MaterialName="Medical Grade Platinum-Cured Silicone (PFAS-Free)" MaterialCategory="Polymer/Elastomer/Composite/Coating">
+        <Substance SubstanceName="PFA" CASRegistrationNumber="26655-00-5" SubstancePercent="100.0" StatutoryBasis="Cross-Jurisdictional Compliance Matrix (Multi-Jurisdictional Chemical Regulatory Framework (WA, MN, TSCA, CA, EU)) – restricted chemical requirement" PFASFlag="TRUE" WAC_173_337="Covered" TSCA_8a7="InScope" MN_Amara="Restricted" />
+      </Material>
+    </Item>
+    <Item ItemNumber="MED-306" ItemName="Luer Lock Fluid Connector" Supplier="Nordson Medical" ComplianceRiskLevel="HIGH" Quantity="8" UnitOfMeasure="EA" Revision="Rev B" ReportingRelevance="in_scope_multi">
+      <Material MaterialName="Polycarbonate with Di(2-ethylhexyl) phthalate (DEHP, CAS 117-81-7)" MaterialCategory="Polymer/Elastomer/Composite/Coating">
+        <Substance SubstanceName="Bis(2-ethylhexyl) phthalate" CASRegistrationNumber="117-81-7" SubstancePercent="100.0" StatutoryBasis="Cross-Jurisdictional Compliance Matrix (Multi-Jurisdictional Chemical Regulatory Framework (WA, MN, TSCA, CA, EU)) – restricted chemical requirement" PFASFlag="TRUE" WAC_173_337="Covered" TSCA_8a7="InScope" MN_Amara="Restricted" />
+      </Material>
+    </Item>
+    <Item ItemNumber="MED-307" ItemName="Sample Barbed Fittings" Supplier="Qosina Corp" ComplianceRiskLevel="HIGH" Quantity="12" UnitOfMeasure="EA" Revision="Rev 1" ReportingRelevance="in_scope_multi">
+      <Material MaterialName="Virgin Polypropylene resin (Certified No PFAS)" MaterialCategory="Polymer/Elastomer/Composite/Coating">
+        <Substance SubstanceName="PFA" CASRegistrationNumber="26655-00-5" SubstancePercent="100.0" StatutoryBasis="Cross-Jurisdictional Compliance Matrix (Multi-Jurisdictional Chemical Regulatory Framework (WA, MN, TSCA, CA, EU)) – restricted chemical requirement" PFASFlag="TRUE" WAC_173_337="Covered" TSCA_8a7="InScope" MN_Amara="Restricted" />
+      </Material>
+    </Item>
+  </ProductDeclaration>
+</IPC-1752A>

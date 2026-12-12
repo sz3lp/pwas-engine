@@ -1,0 +1,9 @@
+component_id,part_number,component_name,supplier,pfas_detected,pfas_cas_number,pfas_chemical_name,intent_status,risk_tier,reporting_portal,statutory_citation
+e602fbb2f2476876,ACT-101,Cylinder Body Housing,Alcoa Fasteners,False,,,not_provided,unknown,PRISM,Minn. Stat. § 116.943
+0bfe6b246c06e9a5,ACT-102,Actuator Piston Rod,Hytek Finishes,False,,,not_provided,unknown,PRISM,Minn. Stat. § 116.943
+3dc66443d3ad853c,ACT-103,High-Pressure Dynamic Rod Seal,Greene Tweed Aerospace,True,9002-84-0,PTFE,not_provided,high,PRISM,Minn. Stat. § 116.943
+7f8dc51f0d511ffa,ACT-104,Hydraulic Piston O-Ring,Parker Hannifin O-Ring Division,True,9011-17-0,Viton,not_provided,high,PRISM,Minn. Stat. § 116.943
+08c19b2e1ac8bdc3,ACT-105,Skydrol Hydraulic Fluid Charge,Eastman Aviation Fluids,True,375-73-5,Perfluorobutanesulfonic acid,not_provided,high,PRISM,Minn. Stat. § 116.943
+a7390c1fdb519437,ACT-106,Rod Scraper Wiper Ring,Freudenberg Sealing Tech,True,9011-17-0,FKM,not_provided,high,PRISM,Minn. Stat. § 116.943
+d7c2276392772d53,ACT-107,Hydraulic Port Fitting,Titanium Precision Machining,False,,,not_provided,unknown,PRISM,Minn. Stat. § 116.943
+e5924e973ab3b11e,ACT-108,Internal Return Spring,Associated Spring,False,,,not_provided,unknown,PRISM,Minn. Stat. § 116.943

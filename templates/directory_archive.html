@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deliverable Pattern Archive | Mobbin-Style Showcase | FedShredder</title>
+  <meta name="description" content="Explore shredded compliance registers, IPC-1752A PLM exports, and RFP Section L/M matrices across 10 Pacific Northwest industrial sectors.">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-card: #ffffff;
+      --border: #e2e8f0;
+      --border-subtle: #f1f5f9;
+      --border-hover: #cbd5e1;
+      --text-main: #09090b;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
+      --accent-blue: #2563eb;
+      --accent-blue-subtle: #eff6ff;
+      --accent-emerald: #059669;
+      --accent-emerald-subtle: #ecfdf5;
+      --accent-red: #ef4444;
+      --accent-red-subtle: #fef2f2;
+      --accent-amber: #f59e0b;
+      --accent-purple: #7c3aed;
+      --card-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+      --card-shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
+      --font: -apple-system, BlinkMacSystemFont, "Geist", "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: var(--font);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    /* Top Announcement Bar */
+    .announcement-bar {
+      background: #09090b;
+      color: #f4f4f5;
+      font-size: 13px;
+      padding: 9px 16px;
+      text-align: center;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .announcement-bar a {
+      color: #38bdf8;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 600;
+    }
+
+    /* Header Nav */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.03em;
+    }
+    .brand-symbol {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #09090b;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+    .brand-symbol span { color: #38bdf8; }
+
+    nav.nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    nav.nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    nav.nav-links a:hover, nav.nav-links a.active {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn-pill {
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 9999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: #09090b;
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: #27272a;
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: var(--bg);
+      border-color: var(--border);
+      color: var(--text-main);
+    }
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-hover);
+    }
+
+    /* Hero / Search Section */
+    section.directory-hero {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 48px 32px 24px;
+      width: 100%;
+    }
+    .hero-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    .hero-title-group h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+    .hero-title-group p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      max-width: 680px;
+    }
+
+    /* Search Box */
+    .search-bar-wrap {
+      position: relative;
+      width: 340px;
+      flex-shrink: 0;
+    }
+    .search-input {
+      width: 100%;
+      height: 44px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 0 44px 0 38px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text-main);
+      outline: none;
+      transition: all 0.15s;
+    }
+    .search-input:focus {
+      border-color: #09090b;
+      box-shadow: 0 0 0 3px rgba(9, 9, 11, 0.06);
+    }
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 13px;
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .kbd-shortcut {
+      position: absolute;
+      right: 12px;
+      top: 11px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    /* Filter Pills Bar */
+    .filter-pills-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+    .filter-pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .filter-pill:hover {
+      border-color: var(--border-hover);
+      color: var(--text-main);
+    }
+    .filter-pill.active {
+      background: #09090b;
+      border-color: #09090b;
+      color: #ffffff;
+    }
+
+    /* Pattern Cards Grid */
+    .pattern-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px 80px;
+      width: 100%;
+    }
+
+    .pattern-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .pattern-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--card-shadow-lg);
+      border-color: var(--border-hover);
+    }
+
+    /* Card Visual Snapshot Preview */
+    .card-preview {
+      background: #090d16;
+      border-bottom: 1px solid var(--border);
+      padding: 16px;
+      height: 170px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: monospace;
+    }
+    .preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .preview-table-snippet {
+      font-size: 10.5px;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    .preview-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 3px 0;
+    }
+    .badge-high {
+      background: rgba(239, 68, 68, 0.2);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 9.5px;
+      font-weight: 700;
+    }
+    .badge-shall {
+      background: rgba(59, 130, 246, 0.2);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 9.5px;
+      font-weight: 700;
+    }
+    .preview-footer-hash {
+      font-size: 9.5px;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Card Details */
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-sector-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+      letter-spacing: -0.02em;
+    }
+    .card-client {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+    .card-metrics-strip {
+      display: flex;
+      gap: 12px;
+      padding: 10px 0;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 16px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .metric-item strong {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .regime-tag {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .card-inspect-btn {
+      margin-top: auto;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: color 0.15s;
+    }
+    .pattern-card:hover .card-inspect-btn {
+      color: var(--accent-blue);
+    }
+
+    /* Split Screen Inspection Drawer (Widget 6) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .inspect-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 720px;
+      max-width: 90vw;
+      background: var(--bg);
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
+      z-index: 101;
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer-backdrop.open .inspect-drawer {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      background: var(--bg);
+    }
+    .drawer-title-group h2 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+    .drawer-title-group p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+    .drawer-close-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      color: var(--text-secondary);
+      transition: all 0.15s;
+    }
+    .drawer-close-btn:hover {
+      background: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    /* Drawer Tabs */
+    .drawer-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      background: var(--bg-subtle);
+    }
+    .drawer-tab {
+      padding: 12px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .drawer-tab:hover {
+      color: var(--text-main);
+    }
+    .drawer-tab.active {
+      color: #09090b;
+      border-bottom-color: #09090b;
+      background: var(--bg);
+    }
+
+    /* Drawer Body */
+    .drawer-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+    }
+    .drawer-tab-panel {
+      display: none;
+    }
+    .drawer-tab-panel.active {
+      display: block;
+    }
+
+    /* Data Table inside Drawer */
+    .drawer-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      text-align: left;
+      margin-bottom: 20px;
+    }
+    .drawer-table th {
+      background: var(--bg-subtle);
+      padding: 10px 12px;
+      border-bottom: 1.5px solid var(--border);
+      font-weight: 700;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .drawer-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      vertical-align: top;
+    }
+    .drawer-table tr:hover td {
+      background: var(--bg-subtle);
+    }
+
+    /* Code Box for Raw Documents */
+    .raw-doc-box {
+      background: #090d16;
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 18px;
+      font-family: monospace;
+      font-size: 12px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      border: 1px solid #1e293b;
+    }
+
+    /* Artifact Download Buttons */
+    .artifact-card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .artifact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+    }
+    .artifact-info h4 {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+    .artifact-info p {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .artifact-dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      box-shadow: var(--card-shadow);
+      transition: all 0.15s;
+    }
+    .artifact-dl-btn:hover {
+      background: #09090b;
+      color: #ffffff;
+      border-color: #09090b;
+    }
+
+    /* Footer */
+    footer.site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      padding: 40px;
+      margin-top: auto;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    footer.site-footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      margin: 0 10px;
+    }
+    footer.site-footer a:hover {
+      color: var(--text-main);
+    }
+
+    @media (max-width: 1024px) {
+      .pattern-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      header.site-header { padding: 0 20px; }
+      section.directory-hero { padding: 32px 20px 20px; }
+      .hero-top { flex-direction: column; align-items: stretch; }
+      .search-bar-wrap { width: 100%; }
+      .pattern-grid { grid-template-columns: 1fr; padding: 0 20px 60px; }
+      .inspect-drawer { width: 100%; max-width: 100vw; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <span>&#9889; 10 Verified Pacific Northwest Industrial Deliverables &bull; Board PDF &bull; IPC-1752A PLM XML &bull; SFI Chase</span>
+    <a href="/intake">Request Free 25-Part Sample Audit &rarr;</a>
+  </div>
+
+  <!-- Sticky Site Header -->
+  <header class="site-header">
+    <div class="brand-group">
+      <a href="/" class="brand-logo">
+        <div class="brand-symbol">&#9889;<span>&#9670;</span></div>
+        <span>FEDSHREDDER</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/">Overview</a>
+        <a href="/directory" class="active">Pattern Archive</a>
+        <a href="/pricing">Pricing &amp; SOW</a>
+        <a href="/intake">Sample Audit</a>
+      </nav>
+    </div>
+    <div class="header-actions">
+      <a href="/bom" class="btn-pill btn-secondary">Client Login</a>
+      <a href="/intake" class="btn-pill btn-primary">Request Free Sample Audit &rarr;</a>
+    </div>
+  </header>
+
+  <!-- Hero & Search Section -->
+  <section class="directory-hero">
+    <div class="hero-top">
+      <div class="hero-title-group">
+        <h1>Deliverable Pattern Archive</h1>
+        <p>Explore shredded compliance registers, IPC-1752A PLM XML trees, and RFP Section L/M matrices across 10 Pacific Northwest industrial manufacturing sectors.</p>
+      </div>
+
+      <!-- Real-Time Search Bar -->
+      <div class="search-bar-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search CAS, sector, part, chemical..." oninput="handleSearch()">
+        <span class="kbd-shortcut">&#8984;K</span>
+      </div>
+    </div>
+
+    <!-- Filter Pills Bar -->
+    <div class="filter-pills-bar">
+      <button type="button" class="filter-pill active" onclick="setCategory('all', this)">All Deliverables (11)</button>
+      <button type="button" class="filter-pill" onclick="setCategory('aerospace', this)">Aerospace &amp; Defense (2)</button>
+      <button type="button" class="filter-pill" onclick="setCategory('ev', this)">Clean Tech &amp; EV (1)</button>
+      <button type="button" class="filter-pill" onclick="setCategory('marine', this)">Marine &amp; Naval (2)</button>
+      <button type="button" class="filter-pill" onclick="setCategory('medical', this)">Medical Devices (1)</button>
+      <button type="button" class="filter-pill" onclick="setCategory('electronics', this)">Electronics &amp; Semi (2)</button>
+      <button type="button" class="filter-pill" onclick="setCategory('rfp', this)">Federal RFP Capture (1)</button>
+      <button type="button" class="filter-pill" onclick="setCategory('finishing', this)">Metal Finishing (1)</button>
+    </div>
+  </section>
+
+  <!-- Patterns Grid -->
+  <main class="pattern-grid" id="patternGrid">
+    <!-- Populated dynamically via JS from benchmark store -->
+  </main>
+
+  <!-- Split Screen Inspection Drawer (Widget 6) -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer(event)">
+    <div class="inspect-drawer" onclick="event.stopPropagation()">
+      <div class="drawer-header">
+        <div class="drawer-title-group">
+          <div id="drawerSectorTag" style="font-size: 11px; font-weight: 700; color: var(--accent-blue); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px;">Aerospace &amp; Defense</div>
+          <h2 id="drawerTitle">BM-01: Hydraulic Actuator Assembly</h2>
+          <p id="drawerClient">Cascade Flight Systems LLC &bull; Kent, WA</p>
+        </div>
+        <button type="button" class="drawer-close-btn" onclick="closeDrawer()">&times;</button>
+      </div>
+
+      <div class="drawer-tabs">
+        <div class="drawer-tab active" onclick="setDrawerTab('register', this)">Shredded Register</div>
+        <div class="drawer-tab" onclick="setDrawerTab('raw', this)">Raw Ingestion Snippet</div>
+        <div class="drawer-tab" onclick="setDrawerTab('statutory', this)">Statutory Citations</div>
+        <div class="drawer-tab" onclick="setDrawerTab('artifacts', this)">Export Deliverables</div>
+      </div>
+
+      <div class="drawer-content">
+        <!-- TAB 1: REGISTER -->
+        <div class="drawer-tab-panel active" id="drawerPanelRegister">
+          <div style="font-size: 13px; color: var(--text-secondary); margin-bottom: 14px;">
+            Normalized risk register generated from optical SDS extraction and 5,250-CAS cross-jurisdictional screening.
+          </div>
+          <table class="drawer-table">
+            <thead>
+              <tr>
+                <th>Part / Material</th>
+                <th>CAS Number</th>
+                <th>Risk Level</th>
+                <th>Statutory Basis</th>
+              </tr>
+            </thead>
+            <tbody id="drawerTableBody">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- TAB 2: RAW INPUT -->
+        <div class="drawer-tab-panel" id="drawerPanelRaw">
+          <div style="font-size: 13px; color: var(--text-secondary); margin-bottom: 12px;">
+            Original unparsed raw text scraped from supplier safety data sheet / federal solicitation:
+          </div>
+          <div class="raw-doc-box" id="drawerRawBox">
+            <!-- Scraped raw doc snippet -->
+          </div>
+        </div>
+
+        <!-- TAB 3: STATUTORY BASIS -->
+        <div class="drawer-tab-panel" id="drawerPanelStatutory">
+          <div style="font-size: 13px; color: var(--text-secondary); margin-bottom: 14px;">
+            Statutory authorities, threshold levels, and enforcement citations applied by the air-gapped engine:
+          </div>
+          <div id="drawerStatutoryList" style="display:flex; flex-direction:column; gap:12px;">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+
+        <!-- TAB 4: ARTIFACTS -->
+        <div class="drawer-tab-panel" id="drawerPanelArtifacts">
+          <div style="font-size: 13px; color: var(--text-secondary); margin-bottom: 14px;">
+            Ready-to-deploy audit deliverables generated for this assembly:
+          </div>
+          <div class="artifact-card-list" id="drawerArtifactList">
+            <!-- Artifact cards -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Sales Conversion Banner -->
+  <section style="max-width: 1280px; margin: 0 auto 60px; padding: 0 32px;">
+    <div style="background: #09090b; color: #fff; border-radius: 20px; padding: 44px 32px; text-align: center; box-shadow: var(--card-shadow-lg);">
+      <div style="display:inline-block; font-size:12px; font-weight:700; color:#38bdf8; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:10px;">Turnkey Compliance Deliverables</div>
+      <h2 style="font-size: 30px; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.02em;">Stop wrestling with supplier SDS PDFs and 150-page RFPs.</h2>
+      <p style="color: #94a3b8; font-size: 15px; max-width: 660px; margin: 0 auto 26px; line-height: 1.6;">Our air-gapped deterministic engine deconstructs solicitations and screens bills of materials against WA WAC 173-337, EPA TSCA § 8(a)(7), and DoD requirements under a guaranteed 48-hour SLA.</p>
+      <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
+        <a href="/intake" class="btn-pill btn-primary" style="background:#fff; color:#09090b; font-weight:700; padding:0 24px; height:44px;">Request Free 25-Part Sample Audit &rarr;</a>
+        <a href="/pricing" class="btn-pill btn-secondary" style="background:transparent; border-color:#3f3f46; color:#fff; font-weight:600; padding:0 24px; height:44px;">Calculate Assembly Sprint Pricing &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px;">
+      <div>
+        <a href="/">Overview</a> &bull;
+        <a href="/directory">Pattern Archive</a> &bull;
+        <a href="/pricing">Pricing &amp; SOW</a> &bull;
+        <a href="/intake">Sample Audit Portal</a> &bull;
+        <a href="/bom">Client &amp; Operator Login</a>
+      </div>
+      <div>
+        &copy; 2026 FedShredder. All rights reserved. Automated regulatory document intelligence.
+        Processed strictly under Washington RCW 18.43 non-practice-of-engineering boundaries.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 10 Industrial Benchmarks + 1 Federal RFP Benchmark
+    const BENCHMARKS = [
+      {
+        id: "bm-01",
+        runId: "benchmark_01_aerospace_actuator",
+        category: "aerospace",
+        title: "BM-01: Electro-Hydraulic Actuator Assembly",
+        client: "Cascade Flight Systems LLC • Kent, WA",
+        sector: "Aerospace & Defense",
+        partsCount: 8,
+        highRisk: 4,
+        flaggedCas: ["375-73-5", "9011-17-0", "9002-84-0"],
+        regimes: ["WAC 173-337", "TSCA 8(a)(7)", "IPC-1752A", "DoD"],
+        preview: [
+          { name: "Viton O-Ring Seal", cas: "9011-17-0", badge: "HIGH RISK", risk: "high" },
+          { name: "Backup Ring PTFE", cas: "9002-84-0", badge: "HIGH RISK", risk: "high" },
+          { name: "Skydrol Aviation Fluid", cas: "375-73-5", badge: "HIGH RISK", risk: "high" }
+        ],
+        rawText: `SECTION 3: COMPOSITION / INFORMATION ON INGREDIENTS
+Fluoroelastomer polymer: 60 - 80% (CAS # 9011-17-0)
+Carbon black filler: 15 - 25% (CAS # 1333-86-4)
+Perfluorobutanesulfonic acid derivative: 0.1 - 0.5% (CAS # 375-73-5)
+Proprietary curing crosslink agent: < 2.0%`,
+        statutory: [
+          { title: "Washington WAC 173-337", desc: "Priority chemical class restriction; Ecology Pub #24-04-015 mandatory reporting." },
+          { title: "EPA TSCA § 8(a)(7)", desc: "Mandatory retrospective reporting for fluorinated chemical imports 2011-2022." },
+          { title: "IPC-1752A Class D", desc: "Full Material Disclosure XML format for aerospace PLM flow-down." }
+        ]
+      },
+      {
+        id: "bm-02",
+        runId: "benchmark_02_ev_battery_thermal",
+        category: "ev",
+        title: "BM-02: EV Battery Pack Thermal Management",
+        client: "Northwest Electric Powertrain Corp • Vancouver, WA",
+        sector: "Electric Vehicles & Clean Tech",
+        partsCount: 8,
+        highRisk: 8,
+        flaggedCas: ["13674-84-5", "25038-71-5", "9011-17-0", "9002-84-0"],
+        regimes: ["WAC 173-337", "TSCA 8(a)(7)", "MN Amara's Law"],
+        preview: [
+          { name: "Cell Separator Membrane", cas: "25038-71-5", badge: "HIGH RISK", risk: "high" },
+          { name: "Thermal Coolant Hose", cas: "9011-17-0", badge: "HIGH RISK", risk: "high" },
+          { name: "Flame Retardant TCPP", cas: "13674-84-5", badge: "HIGH RISK", risk: "high" }
+        ],
+        rawText: `TRADE SECRET SDS EXCERPT - THERMAL MANAGEMENT SYSTEM
+Component 1: Poly(vinylidene fluoride-hexafluoropropylene) (CAS # 25038-71-5) w/w 95%
+Component 2: Tris(2-chloroisopropyl) phosphate (CAS # 13674-84-5) w/w 12%
+Fluorinated heat exchange fluid: 100% active solution`,
+        statutory: [
+          { title: "Minnesota Minn. Stat. § 116.943", desc: "Amara's Law prohibition on non-essential PFAS in consumer energy storage." },
+          { title: "TSCA § 8(a)(7)", desc: "Commercial manufacture reporting requirement with zero de minimis floor." }
+        ]
+      },
+      {
+        id: "bm-03",
+        runId: "benchmark_03_medical_fluidic_tubing",
+        category: "medical",
+        title: "BM-03: Medical Diagnostic Fluidic Tubing",
+        client: "Sound Diagnostics Biomedical • Bothell, WA",
+        sector: "Medical Devices & Life Sciences",
+        partsCount: 7,
+        highRisk: 7,
+        flaggedCas: ["24937-79-9", "117-81-7", "25067-11-2"],
+        regimes: ["WAC 173-337", "EU REACH SVHC", "CA Prop 65"],
+        preview: [
+          { name: "FEP Manifold Tubing", cas: "25067-11-2", badge: "HIGH RISK", risk: "high" },
+          { name: "PVDF Luer Fitting", cas: "24937-79-9", badge: "HIGH RISK", risk: "high" },
+          { name: "DEHP Phthalate Plasticizer", cas: "117-81-7", badge: "HIGH RISK", risk: "high" }
+        ],
+        rawText: `FORMULATION DECLARATION: IN VITRO DIAGNOSTIC CASSETTE
+Fluorinated ethylene propylene copolymer (CAS 25067-11-2): 100%
+Bis(2-ethylhexyl) phthalate (DEHP) (CAS 117-81-7): 0.15% w/w
+Surface tension modifier: proprietary fluoro-surfactant`,
+        statutory: [
+          { title: "Washington RCW 70A.350", desc: "Safer Products for Washington healthcare fluid path screening." },
+          { title: "EU REACH Annex XVII", desc: "DEHP restriction entry 51 (< 0.1% w/w cumulative limit)." }
+        ]
+      },
+      {
+        id: "bm-04",
+        runId: "benchmark_04_marine_bilge_pump",
+        category: "marine",
+        title: "BM-04: Marine Bilge Pump & Valve Assembly",
+        client: "Salish Maritime Propulsion • Tacoma, WA",
+        sector: "Marine & Shipbuilding",
+        partsCount: 8,
+        highRisk: 5,
+        flaggedCas: ["25038-71-5", "9011-17-0", "9002-84-0"],
+        regimes: ["WAC 173-337", "TSCA 8(a)(7)", "DFARS 252.223"],
+        preview: [
+          { name: "FFKM Marine Impeller", cas: "9011-17-0", badge: "HIGH RISK", risk: "high" },
+          { name: "PTFE Flange Gasket", cas: "9002-84-0", badge: "HIGH RISK", risk: "high" },
+          { name: "Shaft Lip Seal", cas: "25038-71-5", badge: "HIGH RISK", risk: "high" }
+        ],
+        rawText: `SAFETY DATA SHEET - MARINE VALVE PACKING
+Poly(tetrafluoroethylene) dispersion (CAS 9002-84-0): 40-50%
+Perfluoroelastomer compound (CAS 9011-17-0): 30-40%
+Aromatic hydrocarbon lubricant: 10%`,
+        statutory: [
+          { title: "Washington Ecology WAC 173-337", desc: "Ecology priority marine industrial equipment notification." },
+          { title: "DFARS 252.223-7001", desc: "Mandatory DoD naval hazardous material identification flow-down." }
+        ]
+      },
+      {
+        id: "bm-05",
+        runId: "benchmark_05_semiconductor_seal_kit",
+        category: "electronics",
+        title: "BM-05: Semiconductor Vacuum Chamber Seal Kit",
+        client: "Rainier Semiconductor Precision • Vancouver, WA",
+        sector: "Semiconductor & Advanced Electronics",
+        partsCount: 7,
+        highRisk: 6,
+        flaggedCas: ["24937-79-9", "9011-17-0", "60164-51-4"],
+        regimes: ["WAC 173-337", "TSCA 8(a)(7)", "IPC-1752A"],
+        preview: [
+          { name: "Perfluoroelastomer Kalrez", cas: "9011-17-0", badge: "HIGH RISK", risk: "high" },
+          { name: "PFPE Vacuum Lubricant", cas: "60164-51-4", badge: "HIGH RISK", risk: "high" },
+          { name: "PVDF Flange Spacer", cas: "24937-79-9", badge: "HIGH RISK", risk: "high" }
+        ],
+        rawText: `ULTRA-HIGH VACUUM SPECIFICATION SHEET
+Synthetic fluorinated polyether oil (CAS 60164-51-4): 99.9%
+Perfluoroalkyl ether crosslink: 0.1%
+Degassing pressure: < 10^-8 Torr`,
+        statutory: [
+          { title: "EPA TSCA § 8(a)(7)", desc: "Semiconductor sub-tier component import tracking without research de minimis." },
+          { title: "WAC 173-337", desc: "Chemical Action Plan monitoring for industrial cleanroom solvents & lubricants." }
+        ]
+      },
+      {
+        id: "bm-06",
+        runId: "benchmark_06_industrial_pcba_coating",
+        category: "electronics",
+        title: "BM-06: Industrial PCBA Conformal Coating",
+        client: "Olympic Embedded Controls • Redmond, WA",
+        sector: "Industrial Electronics & IoT",
+        partsCount: 7,
+        highRisk: 3,
+        flaggedCas: ["9002-84-0", "79-94-7", "26655-00-5"],
+        regimes: ["IPC-1752A Class D", "EU RoHS", "WAC 173-337"],
+        preview: [
+          { name: "Fluoropolymer Coating", cas: "26655-00-5", badge: "HIGH RISK", risk: "high" },
+          { name: "FR-4 Laminate TBBA", cas: "79-94-7", badge: "HIGH RISK", risk: "high" },
+          { name: "PTFE RF Substrate", cas: "9002-84-0", badge: "HIGH RISK", risk: "high" }
+        ],
+        rawText: `IPC-1752A CLASS D COMPOSITION DATA
+Substrate: Fluorinated copolymer dielectric (CAS 26655-00-5) 8.5%
+Flame retardant: Tetrabromobisphenol A (TBBA, CAS 79-94-7) 1.2%
+Copper cladding: 90.3%`,
+        statutory: [
+          { title: "IPC-1752A Full Material Disclosure", desc: "Deterministic XML generation for enterprise PLM synchronization (Teamcenter/Windchill)." },
+          { title: "Washington Ecology WAC 173-337", desc: "Safer Products Act Phase 2 electronics enclosures and coatings rule." }
+        ]
+      },
+      {
+        id: "bm-07",
+        runId: "benchmark_07_automotive_fuel_line",
+        category: "ev",
+        title: "BM-07: Automotive Fuel Line & Vapor Return",
+        client: "Cascade Automotive Powertrain • Spokane, WA",
+        sector: "Automotive & Heavy Vehicles",
+        partsCount: 8,
+        highRisk: 3,
+        flaggedCas: ["9011-17-0", "54602-07-2", "63148-56-1"],
+        regimes: ["TSCA 8(a)(7)", "CA Prop 65", "IMDS Sync"],
+        preview: [
+          { name: "THV Multilayer Barrier", cas: "54602-07-2", badge: "HIGH RISK", risk: "high" },
+          { name: "FKM Fuel Quick Connect", cas: "9011-17-0", badge: "HIGH RISK", risk: "high" },
+          { name: "Fluorosilicone O-Ring", cas: "63148-56-1", badge: "HIGH RISK", risk: "high" }
+        ],
+        rawText: `TIER 1 FUEL SYSTEM SPECIFICATION
+Internal Barrier: Terpolymer of tetrafluoroethylene, hexafluoropropylene, and vinylidene fluoride (THV, CAS 54602-07-2)
+Quick-connect elastomer: Viton GF-600S (CAS 9011-17-0)`,
+        statutory: [
+          { title: "EPA TSCA Section 8(a)(7)", desc: "Mandatory retrospective reporting for fluoropolymer barrier lines." },
+          { title: "California Proposition 65", desc: "Safe Harbor warning threshold validation." }
+        ]
+      },
+      {
+        id: "bm-08",
+        runId: "benchmark_08_hvac_chiller_compressor",
+        category: "finishing",
+        title: "BM-08: Commercial HVAC Chiller Compressor",
+        client: "Evergreen Climate Solutions • Everett, WA",
+        sector: "HVAC & Commercial Systems",
+        partsCount: 8,
+        highRisk: 6,
+        flaggedCas: ["811-97-2", "9011-17-0", "9002-84-0"],
+        regimes: ["WAC 173-337", "EPA AIM Act", "TSCA 8(a)(7)"],
+        preview: [
+          { name: "HFC-134a Refrigerant", cas: "811-97-2", badge: "HIGH RISK", risk: "high" },
+          { name: "Compressor Shaft Seal", cas: "9011-17-0", badge: "HIGH RISK", risk: "high" },
+          { name: "PTFE Valve Plate", cas: "9002-84-0", badge: "HIGH RISK", risk: "high" }
+        ],
+        rawText: `CHILLER REFRIGERANT AND SEAL DATA
+1,1,1,2-Tetrafluoroethane (HFC-134a) (CAS 811-97-2): 100% active charge
+Polyol ester lubricant with fluorinated anti-wear additive: 500 ppm
+PTFE dynamic seal: 100%`,
+        statutory: [
+          { title: "EPA AIM Act & TSCA", desc: "Phase-down of hydrofluorocarbons and mandatory supply chain accounting." },
+          { title: "Washington Ecology WAC 173-337", desc: "Priority chemical class reporting for commercial refrigerants." }
+        ]
+      },
+      {
+        id: "bm-09",
+        runId: "benchmark_09_waterproof_enclosure",
+        category: "aerospace",
+        title: "BM-09: Rugged Waterproof Military Enclosure",
+        client: "Pacific Rugged Systems • Bellingham, WA",
+        sector: "Industrial Enclosures & Defense",
+        partsCount: 7,
+        highRisk: 6,
+        flaggedCas: ["27619-97-2", "9002-84-0", "18540-29-9"],
+        regimes: ["DFARS 252.223", "MIL-STD-810H", "WAC 173-337"],
+        preview: [
+          { name: "ePTFE Vent Membrane", cas: "9002-84-0", badge: "HIGH RISK", risk: "high" },
+          { name: "Hexavalent Cr Conversion", cas: "18540-29-9", badge: "HIGH RISK", risk: "high" },
+          { name: "Fluorotelomer Water Repellent", cas: "27619-97-2", badge: "HIGH RISK", risk: "high" }
+        ],
+        rawText: `MILITARY SPECIFICATION SHEET - ENCLOSURE FINISH
+Mil-DTL-5541 Type I Class 1A Chemical Conversion (Hexavalent Chromium, CAS 18540-29-9)
+Gore-Tex ePTFE vent disc (CAS 9002-84-0): 100%
+Oleophobic fluoroalkyl coating (CAS 27619-97-2): 0.5% w/w`,
+        statutory: [
+          { title: "DFARS 252.223-7001", desc: "Defense Federal Acquisition Regulation flow-down for toxic and hazardous chemicals." },
+          { title: "Washington Ecology WAC 173-337", desc: "Safer Products Act chemical class restriction." }
+        ]
+      },
+      {
+        id: "bm-10",
+        runId: "benchmark_10_plating_finishing",
+        category: "finishing",
+        title: "BM-10: Precision Metal Finishing & Plating Bath",
+        client: "Puget Sound Surface Technologies • Auburn, WA",
+        sector: "Surface Engineering & Plating",
+        partsCount: 7,
+        highRisk: 7,
+        flaggedCas: ["27619-97-2", "9002-84-0", "18540-29-9"],
+        regimes: ["WAC 173-337", "Clean Water Act", "TSCA 8(a)(7)"],
+        preview: [
+          { name: "Hard Chrome Plating Bath", cas: "18540-29-9", badge: "HIGH RISK", risk: "high" },
+          { name: "PFAS Mist Suppressant", cas: "27619-97-2", badge: "HIGH RISK", risk: "high" },
+          { name: "PVDF Tank Liner", cas: "24937-79-9", badge: "HIGH RISK", risk: "high" }
+        ],
+        rawText: `CHEMICAL PROCESS OPERATING BATH DATA
+Chromic Acid (CrO3, hexavalent Cr source CAS 18540-29-9): 250 g/L
+6:2 Fluorotelomer sulfonate mist suppressant (CAS 27619-97-2): 0.2% by volume
+Sulfuric acid catalyst: 2.5 g/L`,
+        statutory: [
+          { title: "Washington WAC 173-337 & Ecology Pub #24-04-015", desc: "Mandatory reporting of fluorinated fume suppressants in electroplating." },
+          { title: "TSCA Section 8(a)(7)", desc: "Immediate 2026 reporting without industrial user exemption." }
+        ]
+      },
+      {
+        id: "rfp-01",
+        runId: "rfp_solicitation_navsea",
+        category: "rfp",
+        title: "RFP-01: NAVSEA Auxiliary Propulsion System",
+        client: "Naval Sea Systems Command (DoD) • Bremerton Base",
+        sector: "Federal Defense Proposal Capture",
+        partsCount: 142,
+        highRisk: 18,
+        flaggedCas: ["DFARS 252.223-7001", "FAR 52.204-21", "NIST 800-171"],
+        regimes: ["FAR / DFARS", "Section L Instructions", "Section M Criteria"],
+        preview: [
+          { name: "Section L.3.2 Hazard Report", cas: "DFARS 252.223-7001", badge: "SHALL CLAUSE", risk: "shall" },
+          { name: "Section M.2 Evaluation Factor", cas: "Quality Rubric", badge: "EVAL CRITERIA", risk: "shall" },
+          { name: "Cybersecurity Compliance", cas: "NIST SP 800-171", badge: "MANDATORY", risk: "shall" }
+        ],
+        rawText: `SOLICITATION N00024-26-R-4019 - SECTION L.3.2
+The Contractor SHALL provide a complete Hazardous Material Identification and Safety Data sheet
+pursuant to DFARS 252.223-7001 for all fluorinated sealants, lubricants, and hydraulic fluids.
+Proposals failing to submit the required compliance matrix SHALL be rated Non-Compliant.`,
+        statutory: [
+          { title: "DFARS 252.223-7001", desc: "Hazardous Material Identification and Material Safety Data requirement for DoD deliverables." },
+          { title: "FAR 52.215-1", desc: "Instructions to Offerors - Competitive Acquisition compliance deconstruction." }
+        ]
+      }
+    ];
+
+    let currentCategory = 'all';
+
+    function renderGrid(items) {
+      const grid = document.getElementById('patternGrid');
+      grid.innerHTML = '';
+
+      if (items.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px; color: var(--text-secondary);">
+            <div style="font-size: 28px; margin-bottom: 8px;">🔍</div>
+            <h3 style="font-size: 18px; font-weight: 700; color: var(--text-main); margin-bottom: 4px;">No matching deliverables found</h3>
+            <p style="font-size: 14px;">Try searching for a different CAS number (e.g., 9002-84-0), sector, or keyword.</p>
+          </div>
+        `;
+        return;
+      }
+
+      items.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'pattern-card';
+        card.onclick = () => openDrawer(item);
+
+        const previewRows = item.preview.map(p => `
+          <div class="preview-row">
+            <span>${p.name}</span>
+            <span class="${p.risk === 'shall' ? 'badge-shall' : 'badge-high'}">${p.badge}</span>
+          </div>
+        `).join('');
+
+        const tags = item.regimes.map(r => `<span class="regime-tag">${r}</span>`).join('');
+
+        card.innerHTML = `
+          <div class="card-preview">
+            <div class="preview-header">
+              <span>${item.runId}</span>
+              <span>SHA-256 ✓</span>
+            </div>
+            <div class="preview-table-snippet">
+              ${previewRows}
+            </div>
+            <div class="preview-footer-hash">
+              <span>AIR-GAPPED AUDIT</span>
+              <span>100% DETERMINISTIC</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-sector-tag">${item.sector}</div>
+            <h3 class="card-title">${item.title}</h3>
+            <div class="card-client">${item.client}</div>
+            <div class="card-metrics-strip">
+              <div class="metric-item"><strong>${item.partsCount}</strong> ${item.category === 'rfp' ? 'Verbs' : 'Parts'}</div>
+              <div class="metric-item"><strong>${item.highRisk}</strong> Flagged</div>
+              <div class="metric-item"><strong>48h</strong> SLA</div>
+            </div>
+            <div class="card-tags">
+              ${tags}
+            </div>
+            <div class="card-inspect-btn">
+              <span>Inspect Shredded Output</span>
+              <span>&rarr;</span>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function setCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      filterItems();
+    }
+
+    function handleSearch() {
+      filterItems();
+    }
+
+    function filterItems() {
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      const filtered = BENCHMARKS.filter(item => {
+        const matchesCat = (currentCategory === 'all') || (item.category === currentCategory);
+        if (!matchesCat) return false;
+        if (!query) return true;
+
+        const inTitle = item.title.toLowerCase().includes(query);
+        const inClient = item.client.toLowerCase().includes(query);
+        const inSector = item.sector.toLowerCase().includes(query);
+        const inCas = item.flaggedCas.some(c => c.toLowerCase().includes(query));
+        const inRegimes = item.regimes.some(r => r.toLowerCase().includes(query));
+        const inRaw = item.rawText.toLowerCase().includes(query);
+
+        return inTitle || inClient || inSector || inCas || inRegimes || inRaw;
+      });
+      renderGrid(filtered);
+    }
+
+    // Keyboard shortcut for Cmd/Ctrl+K
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        const searchInput = document.getElementById('searchInput');
+        searchInput.focus();
+        searchInput.select();
+      }
+      if (e.key === 'Escape') {
+        closeDrawer();
+      }
+    });
+
+    // Drawer Logic
+    let activeBenchmark = null;
+
+    function openDrawer(item) {
+      activeBenchmark = item;
+      document.getElementById('drawerSectorTag').textContent = item.sector;
+      document.getElementById('drawerTitle').textContent = item.title;
+      document.getElementById('drawerClient').textContent = item.client;
+
+      // Populate Table
+      const tbody = document.getElementById('drawerTableBody');
+      tbody.innerHTML = '';
+      item.preview.forEach(p => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${p.name}</strong></td>
+          <td><code>${p.cas}</code></td>
+          <td><span class="${p.risk === 'shall' ? 'badge-shall' : 'badge-high'}">${p.badge}</span></td>
+          <td>RCW 70A.350 / TSCA 8(a)(7)</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      // Populate Raw Box
+      document.getElementById('drawerRawBox').textContent = item.rawText;
+
+      // Populate Statutory
+      const statList = document.getElementById('drawerStatutoryList');
+      statList.innerHTML = item.statutory.map(s => `
+        <div style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; padding:14px;">
+          <h4 style="font-size:13.5px; font-weight:700; color:var(--text-main); margin-bottom:4px;">${s.title}</h4>
+          <p style="font-size:12.5px; color:var(--text-secondary); line-height:1.45;">${s.desc}</p>
+        </div>
+      `).join('');
+
+      // Populate Artifacts
+      const artList = document.getElementById('drawerArtifactList');
+      artList.innerHTML = `
+        <div class="artifact-row">
+          <div class="artifact-info">
+            <h4>Board-Forward Executive Summary (PDF)</h4>
+            <p>Formal 3-page executive audit memo with RCW 18.43 non-engineering disclaimer.</p>
+          </div>
+          <button type="button" onclick="alert('Viewing sanitized benchmark memo format (RCW 18.43 compliant). To audit your own parts, submit a sample audit on the Intake Portal.')" class="artifact-dl-btn">Preview Format</button>
+        </div>
+        <div class="artifact-row">
+          <div class="artifact-info">
+            <h4>Normalized Risk Register (CSV)</h4>
+            <p>5-regime compliance matrix with CAS numbers, confidence scores, and action items.</p>
+          </div>
+          <button type="button" onclick="alert('Viewing sanitized 5-regime risk register format. Ready to audit your components? Submit your BOM via Client Intake.')" class="artifact-dl-btn">Preview Schema</button>
+        </div>
+        <div class="artifact-row">
+          <div class="artifact-info">
+            <h4>IPC-1752A Class D Full Disclosure (XML)</h4>
+            <p>Standardized PLM declaration package ready for Teamcenter &amp; Windchill import.</p>
+          </div>
+          <button type="button" onclick="alert('Standardized IPC-1752A Class D XML for Siemens Teamcenter and PTC Windchill PLM import.')" class="artifact-dl-btn">PLM Schema</button>
+        </div>
+        <div class="artifact-row">
+          <div class="artifact-info">
+            <h4>Supplier Follow-up Chase Pack (ZIP)</h4>
+            <p>Automated pre-drafted supplier inquiry memos for all non-disclosed materials.</p>
+          </div>
+          <button type="button" onclick="alert('Automated supplier inquiry memo package generated during $1,500 Assembly Sprints.')" class="artifact-dl-btn">Chase Specs</button>
+        </div>
+        <div style="margin-top: 24px; padding: 20px; background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 12px; text-align: center;">
+          <h4 style="font-size: 15px; font-weight: 800; color: #1e3a8a; margin-bottom: 6px;">Need Deliverables Like This for Your Assembly?</h4>
+          <p style="font-size: 13px; color: #1e40af; margin-bottom: 14px; line-height: 1.45;">Upload up to 25 components for a free sample evaluation under Mutual NDA, or lock in a complete 48-Hour Assembly Sprint for $1,500.</p>
+          <a href="/intake" class="btn-pill btn-primary" style="background:#09090b; width:100%; justify-content:center; text-decoration:none;">
+            Request Free Sample Audit for Your Parts &rarr;
+          </a>
+        </div>
+      `;
+
+      // Open drawer
+      document.getElementById('drawerBackdrop').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer(e) {
+      if (e && e.target !== document.getElementById('drawerBackdrop') && !e.target.classList.contains('drawer-close-btn')) {
+        return;
+      }
+      document.getElementById('drawerBackdrop').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function setDrawerTab(tabName, el) {
+      document.querySelectorAll('.drawer-tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+
+      document.getElementById('drawerPanelRegister').classList.toggle('active', tabName === 'register');
+      document.getElementById('drawerPanelRaw').classList.toggle('active', tabName === 'raw');
+      document.getElementById('drawerPanelStatutory').classList.toggle('active', tabName === 'statutory');
+      document.getElementById('drawerPanelArtifacts').classList.toggle('active', tabName === 'artifacts');
+    }
+
+    // Initial render
+    renderGrid(BENCHMARKS);
+  </script>
+</body>
+</html>

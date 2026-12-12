@@ -1,0 +1,9 @@
+part_number,component_name,material,supplier,quantity,unit,revision,parent_part
+"ACT-101","Cylinder Body Housing","Aluminum 7075-T6 anodized","Alcoa Fasteners",1,"EA","Rev C","TOP"
+"ACT-102","Actuator Piston Rod","4340 Alloy Steel with Hexavalent Chromium Plate","Hytek Finishes",1,"EA","Rev B","ACT-101"
+"ACT-103","High-Pressure Dynamic Rod Seal","Polytetrafluoroethylene (PTFE, CAS 9002-84-0) backup ring","Greene Tweed Aerospace",2,"EA","Rev A","ACT-102"
+"ACT-104","Hydraulic Piston O-Ring","Fluoroelastomer (Viton / FKM copolymer, CAS 9011-17-0)","Parker Hannifin O-Ring Division",2,"EA","Rev A","ACT-102"
+"ACT-105","Skydrol Hydraulic Fluid Charge","Phosphate ester blend with Potassium Perfluorobutanesulfonate (PFBS, CAS 375-73-5)","Eastman Aviation Fluids",1,"GL","Rev 2","ACT-101"
+"ACT-106","Rod Scraper Wiper Ring","FKM Fluoroelastomer wiper","Freudenberg Sealing Tech",1,"EA","Rev 1","ACT-101"
+"ACT-107","Hydraulic Port Fitting","Titanium Ti-6Al-4V","Titanium Precision Machining",4,"EA","Rev A","ACT-101"
+"ACT-108","Internal Return Spring","17-7PH Stainless Steel Passivated","Associated Spring",1,"EA","Rev 1","ACT-101"

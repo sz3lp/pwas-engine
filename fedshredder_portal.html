@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FedShredder | Total Compliance &amp; Document Intelligence</title>
+  <meta name="description" content="Turn 200-page federal solicitations and complex supplier SDS PDFs into auditable spreadsheets, compliance matrices, and PLM XML in seconds.">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-card: #ffffff;
+      --border: #e2e8f0;
+      --border-subtle: #f1f5f9;
+      --border-hover: #cbd5e1;
+      --text-main: #09090b;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
+      --accent-blue: #2563eb;
+      --accent-emerald: #059669;
+      --accent-purple: #7c3aed;
+      --card-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+      --card-shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
+      --font: -apple-system, BlinkMacSystemFont, "Geist", "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    /* Top Announcement Bar */
+    .announcement-bar {
+      background: #09090b;
+      color: #f4f4f5;
+      font-size: 13px;
+      padding: 9px 16px;
+      text-align: center;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .announcement-bar a {
+      color: #38bdf8;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 600;
+    }
+
+    /* Header Nav */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.03em;
+    }
+    .brand-symbol {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #09090b;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+    .brand-symbol span { color: #38bdf8; }
+
+    nav.nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    nav.nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    nav.nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .btn-text {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 12px;
+    }
+    .btn-text:hover { color: var(--text-main); }
+
+    .btn-pill {
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 9999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: #09090b;
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: #27272a;
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: var(--bg-subtle);
+      border-color: var(--border);
+      color: var(--text-main);
+    }
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    /* Hero Section */
+    section.hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 24px 60px;
+      text-align: center;
+    }
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+    .badge-pill .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+    }
+
+    .hero h1 {
+      font-size: 58px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      color: var(--text-main);
+      max-width: 950px;
+      margin: 0 auto 24px;
+    }
+    .hero h1 span.gradient-text {
+      background: linear-gradient(135deg, #09090b 20%, #2563eb 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p.lead {
+      font-size: 20px;
+      color: var(--text-secondary);
+      max-width: 780px;
+      margin: 0 auto 36px;
+      line-height: 1.6;
+      font-weight: 400;
+    }
+
+    .hero-ctas {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    .hero-ctas .btn-pill {
+      height: 48px;
+      padding: 0 26px;
+      font-size: 15px;
+    }
+
+    .trust-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      flex-wrap: wrap;
+    }
+    .trust-strip span { display: flex; align-items: center; gap: 6px; }
+
+    /* Interactive Product Stage (Mobbin-style High-Fidelity Mockup) */
+    section.product-stage {
+      max-width: 1240px;
+      margin: 0 auto 100px;
+      padding: 0 24px;
+    }
+    .stage-frame {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0,0,0,0.02);
+      overflow: hidden;
+    }
+
+    /* Stage Segmented Tab Switcher */
+    .stage-toolbar {
+      background: #fafafa;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .segmented-control {
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+      display: inline-flex;
+      border: 1px solid var(--border);
+    }
+    .segment-btn {
+      padding: 7px 18px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .segment-btn.active {
+      background: #ffffff;
+      color: var(--text-main);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    .stage-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .stage-status .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+    }
+
+    /* Stage Body: Split Comparison (Before PDF vs After Structured) */
+    .stage-content {
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 32px;
+      background: #fafafa;
+    }
+    @media (max-width: 900px) {
+      .stage-content { grid-template-columns: 1fr; }
+    }
+
+    /* Left Pane: The "Before" Document */
+    .doc-preview-pane {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--card-shadow);
+    }
+    .pane-tag {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #991b1b;
+      background: #fee2e2;
+      padding: 3px 8px;
+      border-radius: 4px;
+      align-self: flex-start;
+      margin-bottom: 12px;
+    }
+    .pane-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .pane-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+    .pdf-mockup-frame {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px;
+      font-family: monospace;
+      font-size: 11px;
+      color: #475569;
+      line-height: 1.6;
+      flex: 1;
+      overflow-y: auto;
+      max-height: 280px;
+    }
+
+    /* Right Pane: The "After" Structured Shred */
+    .shredded-preview-pane {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--card-shadow);
+    }
+    .pane-tag-success {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #065f46;
+      background: #d1fae5;
+      padding: 3px 8px;
+      border-radius: 4px;
+      align-self: flex-start;
+      margin-bottom: 12px;
+    }
+    .table-container {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      text-align: left;
+    }
+    table.data-table th {
+      background: #f8fafc;
+      padding: 10px 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border);
+    }
+    table.data-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .row-alert {
+      background: #fff1f2;
+      color: #9f1239;
+      font-weight: 600;
+    }
+    .row-warn {
+      background: #fffbeb;
+      color: #92400e;
+      font-weight: 600;
+    }
+
+    .output-actions-bar {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .export-badges {
+      display: flex;
+      gap: 6px;
+    }
+    .exp-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: #f1f5f9;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    /* Core Value Pillars Section */
+    section.value-pillars {
+      max-width: 1200px;
+      margin: 0 auto 100px;
+      padding: 0 24px;
+    }
+    .section-header-center {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 50px;
+    }
+    .section-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-blue);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+    .section-subtitle {
+      font-size: 17px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    @media (max-width: 850px) {
+      .pillars-grid { grid-template-columns: 1fr; }
+    }
+    .pillar-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      transition: all 0.2s;
+    }
+    .pillar-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--card-shadow-lg);
+      border-color: var(--border-hover);
+    }
+    .pillar-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+    }
+    .pillar-card h3 {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .pillar-card p {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Product Deep Dives (Dual Suite) */
+    section.product-deep-dives {
+      background: #fafafa;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 100px 24px;
+      margin-bottom: 100px;
+    }
+    .deep-dive-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 80px;
+    }
+    .suite-split-row {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .suite-split-row.reverse {
+      grid-template-columns: 1.2fr 1fr;
+    }
+    @media (max-width: 900px) {
+      .suite-split-row, .suite-split-row.reverse { grid-template-columns: 1fr; }
+    }
+
+    .suite-text-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .suite-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      align-self: flex-start;
+    }
+    .suite-badge-blue { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .suite-badge-emerald { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+
+    .suite-text-col h2 {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+    .suite-text-col p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    .suite-feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 10px 0 16px;
+    }
+    .suite-feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+    }
+    .suite-feature-list li strong { color: var(--text-main); }
+    .check-circle {
+      color: var(--accent-emerald);
+      font-weight: bold;
+    }
+
+    .suite-visual-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--card-shadow-lg);
+    }
+
+    /* Transparent Pricing / Engagement */
+    section.pricing-section {
+      max-width: 1100px;
+      margin: 0 auto 100px;
+      padding: 0 24px;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 48px;
+    }
+    @media (max-width: 850px) {
+      .pricing-grid { grid-template-columns: 1fr; }
+    }
+    .pricing-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--card-shadow);
+      position: relative;
+    }
+    .pricing-card.featured {
+      border-color: #09090b;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+    .popular-tag {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #09090b;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 12px;
+      border-radius: 9999px;
+    }
+    .pricing-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .pricing-card p.tier-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+    .price-box {
+      margin-bottom: 24px;
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+    .price-num {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .price-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .tier-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 32px;
+      flex: 1;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+    .tier-features li { display: flex; align-items: center; gap: 8px; }
+
+    /* Final CTA Banner */
+    section.cta-banner {
+      max-width: 1200px;
+      margin: 0 auto 80px;
+      padding: 0 24px;
+    }
+    .cta-card {
+      background: #09090b;
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 64px 32px;
+      text-align: center;
+    }
+    .cta-card h2 {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+    .cta-card p {
+      font-size: 18px;
+      color: #a1a1aa;
+      max-width: 640px;
+      margin: 0 auto 36px;
+    }
+    .cta-card .btn-pill {
+      background: #ffffff;
+      color: #09090b;
+      height: 48px;
+      padding: 0 28px;
+      font-size: 15px;
+    }
+    .cta-card .btn-pill:hover { background: #f4f4f5; }
+
+    /* Footer */
+    footer.site-footer {
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+      padding: 60px 24px 40px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-brand h4 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+    .footer-disclaimer-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement -->
+  <div class="announcement-bar">
+    <span>Now supporting Washington State Ecology Pub #24-04-015 &amp; EPA TSCA &sect; 8(a)(7) reporting.</span>
+    <a href="/bom">Learn more &rarr;</a>
+  </div>
+
+  <!-- Header Nav -->
+  <header class="site-header">
+    <div class="brand-group">
+      <a href="/" class="brand-logo">
+        <div class="brand-symbol">&#9889;</div>
+        <span>FEDSHREDDER</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#suite">Solutions</a>
+        <a href="http://localhost:3000" target="_blank">RFP Shredder</a>
+        <a href="/bom">BOM &amp; Chemical Engine</a>
+        <a href="#pricing">Pricing</a>
+        <a href="/intake">Client Intake</a>
+      </nav>
+    </div>
+
+    <div class="header-actions">
+      <a href="/bom" class="btn-text">Open Workspace</a>
+      <a href="/intake" class="btn-pill btn-primary">Request Sample Audit &rarr;</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="badge-pill">
+      <span class="pill-dot"></span>
+      Dual-Engine Compliance Intelligence
+    </div>
+    <h1>
+      Stop drowning in compliance paperwork.<br/>
+      <span class="gradient-text">Shred 200-page solicitations &amp; supplier SDSs into clean data.</span>
+    </h1>
+    <p class="lead">
+      FedShredder automatically deconstructs federal RFPs into structured compliance matrices, and extracts messy supplier SDS PDFs into auditable chemical registers. 100% air-gapped. Zero clerical grunt work.
+    </p>
+
+    <div class="hero-ctas">
+      <a href="/intake" class="btn-pill btn-primary">Get a Free 25-Part Sample Audit</a>
+      <a href="/bom" class="btn-pill btn-secondary">Open Live Web Engine &rarr;</a>
+    </div>
+
+    <div class="trust-strip">
+      <span>&#10003; 100% Air-Gapped (Zero Cloud Egress)</span>
+      <span>&#10003; 48-Hour Turnaround SLA</span>
+      <span>&#10003; IPC-1752A PLM Standards</span>
+      <span>&#10003; Mutual NDA Protected</span>
+    </div>
+  </section>
+
+  <!-- Interactive Product Stage (Mobbin-style High-Fidelity Mockup) -->
+  <section class="product-stage">
+    <div class="stage-frame">
+      <div class="stage-toolbar">
+        <div class="segmented-control">
+          <button class="segment-btn active" id="btnTabBom" onclick="switchStage('bom')">
+            FedShredder BOM (Chemical Risk Engine)
+          </button>
+          <button class="segment-btn" id="btnTabRfp" onclick="switchStage('rfp')">
+            FedShredder RFP (Federal Proposal Engine)
+          </button>
+        </div>
+        <div class="stage-status">
+          <span class="pulse-dot"></span>
+          Air-Gapped Offline Execution Verified
+        </div>
+      </div>
+
+      <!-- Stage Body: Split Comparison (Before PDF vs After Structured) -->
+      <div class="stage-content">
+        <!-- Left: The Raw Impenetrable Input -->
+        <div class="doc-preview-pane">
+          <span class="pane-tag" id="inputTag">UNSTRUCTURED INPUT DOCUMENT (BEFORE)</span>
+          <h3 class="pane-title" id="inputTitle">Messy 40-Page Supplier SDS PDF</h3>
+          <p class="pane-desc" id="inputDesc">
+            Unsearchable tables, inconsistent CAS formatting, European decimal commas, and buried Section 3 composition tables.
+          </p>
+          <div class="pdf-mockup-frame" id="inputSnippet">
+PRODUCT: Fluoropolymer Backup Ring (PN: ACT-103)
+SUPPLIER: Aerospace Sealing Division
+SECTION 3: COMPOSITION / INGREDIENT DECLARATION
+- Polytetrafluoroethylene (PTFE)
+  CAS No: 9002-84-0
+  Concentration: > 99,5 % wt/wt (European comma)
+- Residual Impurities: Perfluorooctanoic acid
+  CAS No: 335-67-1  Conc: < 25 ppb
+- Proprietary Additives: Trade Secret (CBI)
+  Concentration: 0.1 - 0.5%
+          </div>
+        </div>
+
+        <!-- Right: The Clean Shredded Deliverable -->
+        <div class="shredded-preview-pane">
+          <span class="pane-tag-success" id="outputTag">STRUCTURED AUDIT OUTPUT (AFTER)</span>
+          <h3 class="pane-title" id="outputTitle">Normalized Risk Register &amp; Statutory Report</h3>
+          <p class="pane-desc" id="outputDesc">
+            Instant CAS extraction, 5-jurisdiction cross-referencing, decimal normalization, and verbatim CBI quote anchors.
+          </p>
+
+          <div class="table-container">
+            <table class="data-table" id="outputTable">
+              <thead>
+                <tr>
+                  <th>Part #</th>
+                  <th>Chemical Constituent</th>
+                  <th>Extracted CAS</th>
+                  <th>Concentration</th>
+                  <th>WAC 173-337</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-alert">
+                  <td>ACT-103</td>
+                  <td>Polytetrafluoroethylene</td>
+                  <td>9002-84-0</td>
+                  <td>995,000 ppm</td>
+                  <td>RESTRICTED (&gt;1,000 ppm)</td>
+                </tr>
+                <tr class="row-alert">
+                  <td>ACT-104</td>
+                  <td>Fluoroelastomer Viton</td>
+                  <td>9011-17-0</td>
+                  <td>750,000 ppm</td>
+                  <td>RESTRICTED (&gt;1,000 ppm)</td>
+                </tr>
+                <tr class="row-warn">
+                  <td>ACT-105</td>
+                  <td>PFBS Potassium Salt</td>
+                  <td>375-73-5</td>
+                  <td>10,000 ppm</td>
+                  <td>REPORTING REQUIRED</td>
+                </tr>
+                <tr>
+                  <td>ACT-107</td>
+                  <td>Titanium Alloy 6Al-4V</td>
+                  <td>7440-32-6</td>
+                  <td>Pure Metal</td>
+                  <td>SAFE HARBOR (< 0.1%)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="output-actions-bar">
+            <div class="export-badges">
+              <span class="exp-badge">Excel (.csv)</span>
+              <span class="exp-badge">Executive PDF Memo</span>
+              <span class="exp-badge">IPC-1752A PLM XML</span>
+            </div>
+            <a href="/bom" class="btn-pill btn-primary" style="height:34px; font-size:12px; padding:0 14px;">
+              Launch Engine &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Value Pillars Section -->
+  <section class="value-pillars">
+    <div class="section-header-center">
+      <div class="section-eyebrow">Engineering Efficiency</div>
+      <h2 class="section-title">Built for technical staff who have better things to do than re-type tables</h2>
+      <p class="section-subtitle">
+        Eliminate the clerical friction between raw vendor documentation and statutory compliance reporting.
+      </p>
+    </div>
+
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <div class="pillar-icon-box">&#9889;</div>
+        <h3>90% Less Manual Copy-Paste</h3>
+        <p>
+          Senior engineers and proposal leads stop burning 20 to 40 billable hours copy-pasting chemical tables out of 40-page supplier PDFs into spreadsheets.
+        </p>
+      </div>
+
+      <div class="pillar-card">
+        <div class="pillar-icon-box">&#128274;</div>
+        <h3>100% Air-Gapped Security</h3>
+        <p>
+          Execute entirely on-premise or offline. Zero external telemetry, zero vendor cloud retention, zero third-party AI training, and strict mutual NDA protection.
+        </p>
+      </div>
+
+      <div class="pillar-card">
+        <div class="pillar-icon-box">&#128196;</div>
+        <h3>Audit-Ready Deliverables</h3>
+        <p>
+          Instant export to executive Board-Forward PDF summaries, standardized filing manifests, automated supplier chase packs, and IPC-1752A Class D XML for PLM.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dual Product Suite Showcase -->
+  <section class="product-deep-dives" id="suite">
+    <div class="deep-dive-container">
+
+      <!-- Product 1: FedShredder RFP -->
+      <div class="suite-split-row">
+        <div class="suite-text-col">
+          <span class="suite-badge suite-badge-blue">FedShredder RFP &bull; Federal Proposal Engine</span>
+          <h2>Deconstruct 150-page DoD Solicitations in Seconds</h2>
+          <p>
+            Built for GovCon capture teams, proposal managers, and defense machine shops. Automatically shred complex federal solicitations into winning cross-reference matrices.
+          </p>
+          <ul class="suite-feature-list">
+            <li><span class="check-circle">&#10003;</span> <strong>Section L &amp; M Shredding:</strong> Extracts explicit instructions, evaluation factors, and deliverables.</li>
+            <li><span class="check-circle">&#10003;</span> <strong>FAR / DFARS Flow-Down Parsing:</strong> Identifies mandatory contract clauses, specialty metal rules, and cyber requirements.</li>
+            <li><span class="check-circle">&#10003;</span> <strong>Volume Outlining:</strong> Pre-populates proposal skeletons directly aligned to federal evaluation criteria.</li>
+          </ul>
+          <div>
+            <a href="http://localhost:3000" target="_blank" class="btn-pill btn-primary">
+              Launch RFP Shredder (Port 3000) &rarr;
+            </a>
+          </div>
+        </div>
+
+        <div class="suite-visual-card">
+          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:18px; font-family:monospace; font-size:12px; line-height:1.6;">
+            <div style="color:#2563eb; font-weight:bold; margin-bottom:10px;">SOLICITATION COMPLIANCE MATRIX EXTRACTOR:</div>
+            <div style="background:#eff6ff; padding:8px 12px; border-radius:6px; margin-bottom:8px; border-left:3px solid #2563eb;">
+              <strong>Sec L.4.2 &bull; Hydraulic Shock (MIL-S-901D)</strong><br/>
+              <span style="color:#475569;">Target Proposal Volume: Vol 1: Technical &sect; 2.1 &bull; Status: Mapped</span>
+            </div>
+            <div style="background:#eff6ff; padding:8px 12px; border-radius:6px; margin-bottom:8px; border-left:3px solid #2563eb;">
+              <strong>DFARS 252.225-7009 &bull; Specialty Metals Restriction</strong><br/>
+              <span style="color:#475569;">Target Proposal Volume: Vol 2: Certifications &bull; Status: Flow-down flagged</span>
+            </div>
+            <div style="background:#eff6ff; padding:8px 12px; border-radius:6px; border-left:3px solid #2563eb;">
+              <strong>DFARS 252.223-7001 &bull; Hazard Warning Labels</strong><br/>
+              <span style="color:#475569;">Target Proposal Volume: Vol 1: Environmental &bull; Linked to Material BOM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2: FedShredder BOM -->
+      <div class="suite-split-row reverse">
+        <div class="suite-visual-card">
+          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:18px; font-family:monospace; font-size:12px; line-height:1.6;">
+            <div style="color:#059669; font-weight:bold; margin-bottom:10px;">PUGET COMPLIANCE CHEMICAL RISK PROFILE:</div>
+            <div style="background:#f0fdf4; padding:8px 12px; border-radius:6px; margin-bottom:8px; border-left:3px solid #059669;">
+              <strong>PTFE Dynamic Seal (ACT-103) &bull; CAS 9002-84-0</strong><br/>
+              <span style="color:#475569;">Concentration: 995,000 ppm &bull; Exceeds WA 1,000 ppm threshold</span>
+            </div>
+            <div style="background:#f0fdf4; padding:8px 12px; border-radius:6px; margin-bottom:8px; border-left:3px solid #059669;">
+              <strong>FKM Viton O-Ring (ACT-104) &bull; CAS 9011-17-0</strong><br/>
+              <span style="color:#475569;">Concentration: 750,000 ppm &bull; WAC 173-337 Exceedance</span>
+            </div>
+            <div style="background:#f0fdf4; padding:8px 12px; border-radius:6px; border-left:3px solid #059669;">
+              <strong>Skydrol Fluid Charge (ACT-105) &bull; CAS 375-73-5 (PFBS)</strong><br/>
+              <span style="color:#475569;">Concentration: 10,000 ppm &bull; EPA TSCA 8(a)(7) Reportable</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="suite-text-col">
+          <span class="suite-badge suite-badge-emerald">FedShredder BOM &bull; Chemical Risk Engine</span>
+          <h2>Scrape 40-Page Supplier SDSs &amp; Hierarchical BOMs</h2>
+          <p>
+            Built for manufacturing quality engineers, EHS directors, and machine shops. Eliminate the friction of sorting through incomplete supplier declarations and chasing missing chemical composition data.
+          </p>
+          <ul class="suite-feature-list">
+            <li><span class="check-circle">&#10003;</span> <strong>Automated Table Scraping:</strong> Extracts substance names, CAS numbers, and weight concentrations from messy PDFs.</li>
+            <li><span class="check-circle">&#10003;</span> <strong>5-Regime Statutory Screening:</strong> Cross-references WAC 173-337, MN Amara's Law, EPA TSCA § 8(a)(7), CA Prop 65, and EU REACH.</li>
+            <li><span class="check-circle">&#10003;</span> <strong>Supplier Chase Packs:</strong> Automatically generates inquiry letters for unconfirmed or missing supplier declarations.</li>
+          </ul>
+          <div>
+            <a href="/bom" class="btn-pill btn-primary">
+              Launch BOM Shredder (Port 8000) &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Simple Pricing / Engagement Model -->
+  <section class="pricing-section" id="pricing">
+    <div class="section-header-center">
+      <div class="section-eyebrow">Predictable Pricing</div>
+      <h2 class="section-title">Transparent, Flat-Fee Turnaround</h2>
+      <p class="section-subtitle">
+        Zero consulting retainer bloat. Fast, predictable data cleanup for your engineering backlog.
+      </p>
+    </div>
+
+    <div class="pricing-grid">
+      <!-- Tier 1 -->
+      <div class="pricing-card">
+        <h3>Sample Audit</h3>
+        <p class="tier-desc">Test our table scraping and CAS accuracy on your files.</p>
+        <div class="price-box">
+          <span class="price-num">$0</span>
+          <span class="price-sub">/ one-time</span>
+        </div>
+        <ul class="tier-features">
+          <li>&#10003; Up to 25 BOM components</li>
+          <li>&#10003; Up to 5 supplier SDS PDFs</li>
+          <li>&#10003; Standardized Excel register</li>
+          <li>&#10003; 24-hour return</li>
+          <li>&#10003; Mutual NDA protection</li>
+        </ul>
+        <a href="/intake" class="btn-pill btn-secondary" style="width:100%;">
+          Request Free Sample
+        </a>
+      </div>
+
+      <!-- Tier 2 (Featured) -->
+      <div class="pricing-card featured">
+        <span class="popular-tag">Most Popular</span>
+        <h3>Assembly Sprint</h3>
+        <p class="tier-desc">Complete first-pass cleanup of an entire client product line.</p>
+        <div class="price-box">
+          <span class="price-num">$1,500</span>
+          <span class="price-sub">/ assembly</span>
+        </div>
+        <ul class="tier-features">
+          <li>&#10003; Up to 200 components ($1.50/part over)</li>
+          <li>&#10003; Multi-level BOM hierarchy flattening</li>
+          <li>&#10003; 5-regime statutory screening</li>
+          <li>&#10003; Executive Board PDF Memo</li>
+          <li>&#10003; Automated Supplier Chase Pack</li>
+          <li>&#10003; 48-Hour delivery SLA</li>
+        </ul>
+        <a href="/bom" class="btn-pill btn-primary" style="width:100%;">
+          Start Assembly Audit &rarr;
+        </a>
+      </div>
+
+      <!-- Tier 3 -->
+      <div class="pricing-card">
+        <h3>Enterprise Retainer</h3>
+        <p class="tier-desc">Dedicated local air-gapped pipeline for continuous operations.</p>
+        <div class="price-box">
+          <span class="price-num">Custom</span>
+          <span class="price-sub">/ annual</span>
+        </div>
+        <ul class="tier-features">
+          <li>&#10003; Unlimited BOM &amp; RFP shredding</li>
+          <li>&#10003; Dedicated offline hardware install</li>
+          <li>&#10003; Custom PLM XML export mappings</li>
+          <li>&#10003; Team training &amp; priority SLA</li>
+          <li>&#10003; Full white-label consulting rights</li>
+        </ul>
+        <a href="/intake" class="btn-pill btn-secondary" style="width:100%;">
+          Contact Enterprise Team
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA Banner -->
+  <section class="cta-banner">
+    <div class="cta-card">
+      <h2>Have a messy supplier folder or 150-page RFP?</h2>
+      <p>
+        Send us your messiest documents this week. We will run a zero-cost sample extraction so you can see how cleanly it parses into structured data.
+      </p>
+      <a href="/intake" class="btn-pill">
+        Schedule Your Free 25-Part Sample Audit &rarr;
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <h4>FEDSHREDDER</h4>
+          <p>Total Compliance Coverage &amp; Document Intelligence</p>
+          <p style="margin-top: 6px;">Seattle, WA &bull; <code>compliance@fedshredder.com</code></p>
+        </div>
+        <div>
+          <strong style="color: var(--text-main); font-size: 14px;">Products</strong>
+          <ul style="list-style: none; margin-top: 8px; display: flex; flex-direction: column; gap: 6px;">
+            <li><a href="http://localhost:3000" target="_blank" style="color: inherit; text-decoration: none;">FedShredder RFP</a></li>
+            <li><a href="/bom" style="color: inherit; text-decoration: none;">FedShredder BOM (Puget Compliance)</a></li>
+            <li><a href="/intake" style="color: inherit; text-decoration: none;">Client Intake Form</a></li>
+            <li><a href="/leads" style="color: inherit; text-decoration: none;">Commercial Lead Directory</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong style="color: var(--text-main); font-size: 14px;">Regulatory Regimes</strong>
+          <ul style="list-style: none; margin-top: 8px; display: flex; flex-direction: column; gap: 6px;">
+            <li>WA Safer Products Act (WAC 173-337)</li>
+            <li>US EPA TSCA Section 8(a)(7)</li>
+            <li>Minnesota Amara's Law (&sect; 116.943)</li>
+            <li>IPC-1752A Class D PLM Standard</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-disclaimer-box">
+        <strong>MANDATORY REGULATORY &amp; DATA PROCESSING NOTICE:</strong> FedShredder and Puget Compliance Data Systems are automated data extraction, table parsing, and clerical cross-referencing utilities. Neither platform constitutes a professional engineering firm under RCW 18.43 or a licensed legal practice. Deliverables do not constitute legal advice or formal engineering certifications. All chemical determinations are derived from algorithmic parsing of customer-provided documentation.
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 FedShredder Data Systems LLC &bull; All Rights Reserved.</div>
+        <div>Master Domain: <a href="https://fedshredder.com" style="color: var(--text-main); font-weight: 600;">fedshredder.com</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function switchStage(type) {
+      const btnBom = document.getElementById('btnTabBom');
+      const btnRfp = document.getElementById('btnTabRfp');
+      const inTag = document.getElementById('inputTag');
+      const inTitle = document.getElementById('inputTitle');
+      const inDesc = document.getElementById('inputDesc');
+      const inSnippet = document.getElementById('inputSnippet');
+
+      const outTag = document.getElementById('outputTag');
+      const outTitle = document.getElementById('outputTitle');
+      const outDesc = document.getElementById('outputDesc');
+      const outTable = document.getElementById('outputTable');
+
+      if (type === 'bom') {
+        btnBom.classList.add('active');
+        btnRfp.classList.remove('active');
+
+        inTag.textContent = 'UNSTRUCTURED INPUT DOCUMENT (BEFORE)';
+        inTag.style.background = '#fee2e2';
+        inTag.style.color = '#991b1b';
+        inTitle.textContent = 'Messy 40-Page Supplier SDS PDF';
+        inDesc.textContent = 'Unsearchable tables, inconsistent CAS formatting, European decimal commas, and buried Section 3 composition tables.';
+        inSnippet.textContent = `PRODUCT: Fluoropolymer Backup Ring (PN: ACT-103)
+SUPPLIER: Aerospace Sealing Division
+SECTION 3: COMPOSITION / INGREDIENT DECLARATION
+- Polytetrafluoroethylene (PTFE)
+  CAS No: 9002-84-0
+  Concentration: > 99,5 % wt/wt (European comma)
+- Residual Impurities: Perfluorooctanoic acid
+  CAS No: 335-67-1  Conc: < 25 ppb
+- Proprietary Additives: Trade Secret (CBI)
+  Concentration: 0.1 - 0.5%`;
+
+        outTag.textContent = 'STRUCTURED AUDIT OUTPUT (AFTER)';
+        outTitle.textContent = 'Normalized Risk Register & Statutory Report';
+        outDesc.textContent = 'Instant CAS extraction, 5-jurisdiction cross-referencing, decimal normalization, and verbatim CBI quote anchors.';
+        outTable.innerHTML = `
+          <thead>
+            <tr>
+              <th>Part #</th>
+              <th>Chemical Constituent</th>
+              <th>Extracted CAS</th>
+              <th>Concentration</th>
+              <th>WAC 173-337</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-alert">
+              <td>ACT-103</td>
+              <td>Polytetrafluoroethylene</td>
+              <td>9002-84-0</td>
+              <td>995,000 ppm</td>
+              <td>RESTRICTED (&gt;1,000 ppm)</td>
+            </tr>
+            <tr class="row-alert">
+              <td>ACT-104</td>
+              <td>Fluoroelastomer Viton</td>
+              <td>9011-17-0</td>
+              <td>750,000 ppm</td>
+              <td>RESTRICTED (&gt;1,000 ppm)</td>
+            </tr>
+            <tr class="row-warn">
+              <td>ACT-105</td>
+              <td>PFBS Potassium Salt</td>
+              <td>375-73-5</td>
+              <td>10,000 ppm</td>
+              <td>REPORTING REQUIRED</td>
+            </tr>
+            <tr>
+              <td>ACT-107</td>
+              <td>Titanium Alloy 6Al-4V</td>
+              <td>7440-32-6</td>
+              <td>Pure Metal</td>
+              <td>SAFE HARBOR (< 0.1%)</td>
+            </tr>
+          </tbody>
+        `;
+      } else {
+        btnRfp.classList.add('active');
+        btnBom.classList.remove('active');
+
+        inTag.textContent = 'UNSTRUCTURED SOLICITATION (BEFORE)';
+        inTag.style.background = '#eff6ff';
+        inTag.style.color = '#1d4ed8';
+        inTitle.textContent = '164-Page Federal RFP Solicitation PDF';
+        inDesc.textContent = 'Buried Section L proposal instructions, Section M evaluation criteria, and complex FAR/DFARS flow-down clauses.';
+        inSnippet.textContent = `SOLICITATION NO. N00024-26-R-4110 &bull; SECTION L.4.2
+INSTRUCTIONS TO OFFERORS:
+The Offeror shall furnish a verified Compliance Cross-Reference Matrix
+mapping each paragraph of the Statement of Work (SOW) to the corresponding
+proposal volume. Offerors must certify compliance with MIL-S-901D shock testing
+and DFARS 252.225-7009 specialty metals restriction.`;
+
+        outTag.textContent = 'DECONSTRUCTED COMPLIANCE MATRIX (AFTER)';
+        outTitle.textContent = 'Proposal Cross-Reference Matrix & SOW Mapping';
+        outDesc.textContent = 'Automated clause extraction, requirement deconstruction, proposal volume outlines, and 100% flow-down coverage.';
+        outTable.innerHTML = `
+          <thead>
+            <tr>
+              <th>Clause / Section</th>
+              <th>Mandatory Requirement</th>
+              <th>Target Proposal Volume</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-alert" style="background:#eff6ff; color:#1e40af;">
+              <td>Sec L.4.2</td>
+              <td>Hydraulic Shock Qualification (MIL-S-901D)</td>
+              <td>Volume 1: Technical &sect; 2.1</td>
+              <td>MAPPED (100%)</td>
+            </tr>
+            <tr class="row-alert" style="background:#eff6ff; color:#1e40af;">
+              <td>DFARS 252.225-7009</td>
+              <td>Restriction on Specialty Metals Melt Location</td>
+              <td>Volume 2: Certifications</td>
+              <td>FLOW-DOWN FLAG</td>
+            </tr>
+            <tr class="row-alert" style="background:#eff6ff; color:#1e40af;">
+              <td>DFARS 252.223-7001</td>
+              <td>Hazard Warning Labels &amp; Safety Data</td>
+              <td>Volume 1: Environmental</td>
+              <td>LINKED TO BOM</td>
+            </tr>
+            <tr>
+              <td>Sec M.2</td>
+              <td>Technical Approach &amp; Past Performance Evaluation</td>
+              <td>Executive Summary</td>
+              <td>RUBRIC ALIGNED</td>
+            </tr>
+          </tbody>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>

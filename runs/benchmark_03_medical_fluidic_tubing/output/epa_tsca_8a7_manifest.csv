@@ -1,0 +1,8 @@
+component_id,part_number,component_name,supplier,tsca_pfas_in_scope,casrn,specific_chemical_name,commercial_use_activity,historical_import_since_2011,tsca_tier,statutory_basis
+e7ed305e57fad6fd,MED-301,Peristaltic Pump Tubing,Saint-Gobain Medical,True,25067-11-2,FEP,Article Component,Applicable,high,TSCA § 8(a)(7); 40 CFR Part 705
+d159403407212b27,MED-302,Reagent Distribution Manifold,Idex Health & Science,True,26655-00-5,PFA,Article Component,Applicable,high,TSCA § 8(a)(7); 40 CFR Part 705
+f2508875eba5ee4b,MED-303,Waste Aspiration Line,Arkema Fluoropolymers,True,24937-79-9,PVDF,Article Component,Applicable,high,TSCA § 8(a)(7); 40 CFR Part 705
+7ca9e8c1c9306203,MED-304,Optical Flow Cell Chamber,Starna Cells,True,,fluoropolymer,Article Component,Applicable,high,TSCA § 8(a)(7); 40 CFR Part 705
+617a371c5ead2622,MED-305,Pinch Valve Elastomer Sleeve,Cole-Parmer,True,26655-00-5,PFA,Article Component,Applicable,high,TSCA § 8(a)(7); 40 CFR Part 705
+d985f99f11d6b856,MED-306,Luer Lock Fluid Connector,Nordson Medical,False,117-81-7,Bis(2-ethylhexyl) phthalate,Article Component,Applicable,unknown,TSCA § 8(a)(7); 40 CFR Part 705
+acf5093c53857135,MED-307,Sample Barbed Fittings,Qosina Corp,True,26655-00-5,PFA,Article Component,Applicable,high,TSCA § 8(a)(7); 40 CFR Part 705

@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  pwas-compliance:
+    build: .
+    container_name: pwas-chemical-compliance
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./runs:/app/runs
+      - ./configs:/app/configs
+      - ./models:/app/models
+    environment:
+      - OFFLINE_MODE=1
+      - PYTHONUNBUFFERED=1

@@ -1,0 +1,8 @@
+SAFETY DATA SHEET
+Product: Novec 7100 Engineered Fluid (PN: EV-203)
+Supplier: 3M Industrial Chemical Solutions
+Ingredients:
+- Methyl nonafluorobutyl ether: CAS 163702-07-6 (50-70%)
+- Methyl nonafluoroisobutyl ether: CAS 163702-05-4 (30-50%)
+Regulatory Scope:
+Subject to TSCA Section 8(a)(7) mandatory reporting and Minnesota Amara's Law (Minn. Stat. § 116.943).

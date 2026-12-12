@@ -1,0 +1,9 @@
+component_id,part_number,component_name,supplier,material_description,priority_chemical_detected,cas_number,chemical_identity,wac_173_337_status,statutory_authority,required_action
+e602fbb2f2476876,ACT-101,Cylinder Body Housing,Alcoa Fasteners,Aluminum 7075-T6 anodized,False,,,unknown,RCW 70A.350 / WAC 173-337,Issue supplier chemical survey
+0bfe6b246c06e9a5,ACT-102,Actuator Piston Rod,Hytek Finishes,4340 Alloy Steel with Hexavalent Chromium Plate,False,,,unknown,RCW 70A.350 / WAC 173-337,Issue supplier chemical survey
+3dc66443d3ad853c,ACT-103,High-Pressure Dynamic Rod Seal,Greene Tweed Aerospace,"Polytetrafluoroethylene (PTFE, CAS 9002-84-0) backup ring",True,9002-84-0,PTFE,high,RCW 70A.350 / WAC 173-337,Report CAS / verify statutory exemption
+7f8dc51f0d511ffa,ACT-104,Hydraulic Piston O-Ring,Parker Hannifin O-Ring Division,"Fluoroelastomer (Viton / FKM copolymer, CAS 9011-17-0)",True,9011-17-0,Viton,high,RCW 70A.350 / WAC 173-337,Report CAS / verify statutory exemption
+08c19b2e1ac8bdc3,ACT-105,Skydrol Hydraulic Fluid Charge,Eastman Aviation Fluids,"Phosphate ester blend with Potassium Perfluorobutanesulfonate (PFBS, CAS 375-73-5)",True,375-73-5,Perfluorobutanesulfonic acid,high,RCW 70A.350 / WAC 173-337,Report CAS / verify statutory exemption
+a7390c1fdb519437,ACT-106,Rod Scraper Wiper Ring,Freudenberg Sealing Tech,FKM Fluoroelastomer wiper,True,9011-17-0,FKM,high,RCW 70A.350 / WAC 173-337,Report CAS / verify statutory exemption
+d7c2276392772d53,ACT-107,Hydraulic Port Fitting,Titanium Precision Machining,Titanium Ti-6Al-4V,False,,,unknown,RCW 70A.350 / WAC 173-337,Issue supplier chemical survey
+e5924e973ab3b11e,ACT-108,Internal Return Spring,Associated Spring,17-7PH Stainless Steel Passivated,False,,,unknown,RCW 70A.350 / WAC 173-337,Issue supplier chemical survey

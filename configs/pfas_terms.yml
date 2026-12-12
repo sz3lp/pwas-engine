@@ -1,0 +1,38 @@
+# PFAS keyword dictionary - deterministic scan layer
+# Version: 1.0
+
+direct:
+  # Explicit PFAS chemical names / CAS-linked terms
+  - PTFE
+  - PFOA
+  - PFOS
+  - fluoropolymer
+  - fluorinated
+  - FKM
+  - Viton
+  - PFA
+  - FEP
+  - GenX
+  - perfluoroalkyl
+  - polyfluoroalkyl
+
+indirect:
+  # Medium-risk functional indicators
+  - non-stick
+  - water-repellent
+  - oil-resistant
+  - stain-resistant
+  - fluoroelastomer
+  - Teflon
+  - ETFE
+  - PVDF
+  - fluoropolymer
+  - fluorinated
+
+negative_claims:
+  # Explicit no-PFAS statements (track separately)
+  - "no intentionally added PFAS"
+  - "PFAS free"
+  - "free of perfluoroalkyl"
+  - "does not contain PFAS"
+  - "PFAS-free"

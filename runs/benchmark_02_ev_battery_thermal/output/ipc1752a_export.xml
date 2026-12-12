@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<IPC-1752A xmlns="http://webstds.ipc.org/1752A" Standard="IPC-1752A" Version="2.0" DeclarationClass="Class D - Full Material Disclosure" DocumentID="IPC1752A-20261023-127082" CreateDate="2026-10-23T20:45:27Z" Compatibility="Teamcenter / Windchill PLM Compliant">
+  <BusinessInfo>
+    <Requester CompanyName="Northwest Electric Powertrain Corp (Vancouver, WA)" ContactName="Corporate Product Compliance &amp; ESG" RequestDate="2026-10-23T20:45:27Z" />
+    <Supplier CompanyName="PWAS Air-Gapped Chemical Compliance Engine" Authorizer="PWAS Compliance Engine / PLM Interface" ResponseDate="2026-10-23T20:45:27Z" VerificationStatus="Deterministic CAS Verification (5,250 Substances)" />
+    <LegalDeclaration>Full Material Disclosure (FMD) generated under IPC-1752A Section 6 Class D requirements. Chemical substances cross-referenced deterministically against WA WAC 173-337, MN Stat 116.943, US EPA TSCA Section 8(a)(7), CA Prop 65, and EU REACH Annex XVII / SVHC.</LegalDeclaration>
+  </BusinessInfo>
+  <ProductDeclaration ProductAssembly="Northwest Electric Powertrain Corp (Vancouver, WA) Assembly" TotalComponents="8" AuditedClient="Northwest Electric Powertrain Corp (Vancouver, WA)">
+    <Item ItemNumber="EV-201" ItemName="Cold Plate Extruded Channelling" Supplier="Brazeway Extrusions" ComplianceRiskLevel="HIGH" Quantity="2" UnitOfMeasure="EA" Revision="Rev 2" ReportingRelevance="in_scope_multi">
+      <Material MaterialName="Aluminum 3003 with fluoropolymer anti-corrosion barrier" MaterialCategory="Polymer/Elastomer/Composite/Coating">
+        <Substance SubstanceName="fluoropolymer" CASRegistrationNumber="UNRESOLVED-PFAS-DECLARATION-REQUIRED" SubstancePercent="100.0" StatutoryBasis="Cross-Jurisdictional Compliance Matrix (Multi-Jurisdictional Chemical Regulatory Framework (WA, MN, TSCA, CA, EU)) – restricted chemical requirement" PFASFlag="TRUE" WAC_173_337="Covered" TSCA_8a7="InScope" MN_Amara="Restricted" />
+      </Material>
+    </Item>
+    <Item ItemNumber="EV-202" ItemName="Thermal Interface Gap Pad" Supplier="Bergquist Henkel" ComplianceRiskLevel="HIGH" Quantity="8" UnitOfMeasure="EA" Revision="Rev C" ReportingRelevance="in_scope_multi">
+      <Material MaterialName="Silicone matrix filled with PTFE micro-powder (CAS 9002-84-0)" MaterialCategory="Polymer/Elastomer/Composite/Coating">
+        <Substance SubstanceName="PTFE" CASRegistrationNumber="9002-84-0" SubstancePercent="100.0" StatutoryBasis="Cross-Jurisdictional Compliance Matrix (Multi-Jurisdictional Chemical Regulatory Framework (WA, MN, TSCA, CA, EU)) – restricted chemical requirement" PFASFlag="TRUE" WAC_173_337="Covered" TSCA_8a7="InScope" MN_Amara="Restricted" />
+      </Material>
+    </Item>
+    <Item ItemNumber="EV-203" ItemName="Dielectric Coolant Fluid" Supplier="3M Engineered Fluids" ComplianceRiskLevel="HIGH" Quantity="15" UnitOfMeasure="L" Revision="Rev A" ReportingRelevance="in_scope_multi">
+      <Material MaterialName="Methyl nonafluorobutyl ether (HFE-7100, CAS 163702-07-6)" MaterialCategory="Polymer/Elastomer/Composite/Coating">
+        <Substance SubstanceName="Methyl nonafluorobutyl ether" CASRegistrationNumber="163702-07-6" SubstancePercent="100.0" StatutoryBasis="Cross-Jurisdictional Compliance Matrix (Multi-Jurisdictional Chemical Regulatory Framework (WA, MN, TSCA, CA, EU)) – restricted chemical requirement" PFASFlag="TRUE" WAC_173_337="Covered" TSCA_8a7="InScope" MN_Amara="Restricted" />
+      </Material>
+    </Item>
+    <Item ItemNumber="EV-204" ItemName="Module Compression Pad" Supplier="Rogers Corporation" ComplianceRiskLevel="HIGH" Quantity="12" UnitOfMeasure="EA" Revision="Rev 1" ReportingRelevance="in_scope_multi">
+      <Material MaterialName="Polyurethane foam with organohalogen flame retardant (TCPP, CAS 13674-84-5)" MaterialCategory="Polymer/Elastomer/Composite/Coating">
+        <Substance SubstanceName="Tris(2-chloro-1-methylethyl) phosphate" CASRegistrationNumber="13674-84-5" SubstancePercent="100.0" StatutoryBasis="Cross-Jurisdictional Compliance Matrix (Multi-Jurisdictional Chemical Regulatory Framework (WA, MN, TSCA, CA, EU)) – restricted chemical requirement" PFASFlag="TRUE" WAC_173_337="Covered" TSCA_8a7="InScope" MN_Amara="Restricted" />
+      </Material>
+    </Item>
+    <Item ItemNumber="EV-205" ItemName="Thermal Runaway Aerogel Barrier" Supplier="Aspen Aerogels" ComplianceRiskLevel="HIGH" Quantity="4" UnitOfMeasure="EA" Revision="Rev B" ReportingRelevance="in_scope_multi">
+      <Material MaterialName="Silica aerogel with PTFE binder (CAS 9002-84-0)" MaterialCategory="Polymer/Elastomer/Composite/Coating">
+        <Substance SubstanceName="PTFE" CASRegistrationNumber="9002-84-0" SubstancePercent="100.0" StatutoryBasis="Cross-Jurisdictional Compliance Matrix (Multi-Jurisdictional Chemical Regulatory Framework (WA, MN, TSCA, CA, EU)) – restricted chemical requirement" PFASFlag="TRUE" WAC_173_337="Covered" TSCA_8a7="InScope" MN_Amara="Restricted" />
+      </Material>
+    </Item>
+    <Item ItemNumber="EV-206" ItemName="High-Voltage Busbar Insulation" Supplier="TE Connectivity" ComplianceRiskLevel="HIGH" Quantity="6" UnitOfMeasure="EA" Revision="Rev A" ReportingRelevance="in_scope_multi">
+      <Material MaterialName="ETFE fluoropolymer heat shrink tubing (CAS 25038-71-5)" MaterialCategory="Polymer/Elastomer/Composite/Coating">
+        <Substance SubstanceName="ETFE" CASRegistrationNumber="25038-71-5" SubstancePercent="100.0" StatutoryBasis="Cross-Jurisdictional Compliance Matrix (Multi-Jurisdictional Chemical Regulatory Framework (WA, MN, TSCA, CA, EU)) – restricted chemical requirement" PFASFlag="TRUE" WAC_173_337="Covered" TSCA_8a7="InScope" MN_Amara="Restricted" />
+      </Material>
+    </Item>
+    <Item ItemNumber="EV-207" ItemName="Coolant Quick-Disconnect Coupling" Supplier="CPC Colder Products" ComplianceRiskLevel="HIGH" Quantity="4" UnitOfMeasure="EA" Revision="Rev 1" ReportingRelevance="in_scope_multi">
+      <Material MaterialName="Glass-filled PA66 with FKM O-rings (CAS 9011-17-0)" MaterialCategory="Polymer/Elastomer/Composite/Coating">
+        <Substance SubstanceName="FKM" CASRegistrationNumber="9011-17-0" SubstancePercent="100.0" StatutoryBasis="Cross-Jurisdictional Compliance Matrix (Multi-Jurisdictional Chemical Regulatory Framework (WA, MN, TSCA, CA, EU)) – restricted chemical requirement" PFASFlag="TRUE" WAC_173_337="Covered" TSCA_8a7="InScope" MN_Amara="Restricted" />
+      </Material>
+    </Item>
+    <Item ItemNumber="EV-208" ItemName="Battery Enclosure Perimeter Seal" Supplier="Parker Chomerics" ComplianceRiskLevel="HIGH" Quantity="1" UnitOfMeasure="EA" Revision="Rev D" ReportingRelevance="in_scope_multi">
+      <Material MaterialName="EPDM Synthetic Rubber (Zero intentionally added PFAS)" MaterialCategory="Polymer/Elastomer/Composite/Coating">
+        <Substance SubstanceName="PFA" CASRegistrationNumber="26655-00-5" SubstancePercent="100.0" StatutoryBasis="Cross-Jurisdictional Compliance Matrix (Multi-Jurisdictional Chemical Regulatory Framework (WA, MN, TSCA, CA, EU)) – restricted chemical requirement" PFASFlag="TRUE" WAC_173_337="Covered" TSCA_8a7="InScope" MN_Amara="Restricted" />
+      </Material>
+    </Item>
+  </ProductDeclaration>
+</IPC-1752A>

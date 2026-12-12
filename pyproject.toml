@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pfas-bom"
+version = "0.1.0"
+description = "Component-Level Minnesota PFAS Audit – 72 Hour Turnaround"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.0.0",
+    "openpyxl>=3.1.0",
+    "pdfplumber>=0.10.0",
+    "PyYAML>=6.0",
+    "reportlab>=4.0.0",
+    "click>=8.1.0",
+]
+
+[project.scripts]
+pfas-bom = "pfas_bom.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["pfas_bom*"]

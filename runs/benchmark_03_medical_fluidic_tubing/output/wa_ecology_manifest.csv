@@ -1,0 +1,8 @@
+component_id,part_number,component_name,supplier,material_description,priority_chemical_detected,cas_number,chemical_identity,wac_173_337_status,statutory_authority,required_action
+e7ed305e57fad6fd,MED-301,Peristaltic Pump Tubing,Saint-Gobain Medical,"Fluorinated Ethylene Propylene (FEP, CAS 25067-11-2)",True,25067-11-2,FEP,high,RCW 70A.350 / WAC 173-337,Report CAS / verify statutory exemption
+d159403407212b27,MED-302,Reagent Distribution Manifold,Idex Health & Science,"Perfluoroalkoxy Alkane (PFA, CAS 26655-00-5)",True,26655-00-5,PFA,high,RCW 70A.350 / WAC 173-337,Report CAS / verify statutory exemption
+f2508875eba5ee4b,MED-303,Waste Aspiration Line,Arkema Fluoropolymers,"Polyvinylidene Fluoride (PVDF, CAS 24937-79-9)",True,24937-79-9,PVDF,high,RCW 70A.350 / WAC 173-337,Report CAS / verify statutory exemption
+7ca9e8c1c9306203,MED-304,Optical Flow Cell Chamber,Starna Cells,Quartz glass with fluoropolymer hydrophobic coating,True,,fluoropolymer,high,RCW 70A.350 / WAC 173-337,Report CAS / verify statutory exemption
+617a371c5ead2622,MED-305,Pinch Valve Elastomer Sleeve,Cole-Parmer,Medical Grade Platinum-Cured Silicone (PFAS-Free),True,26655-00-5,PFA,high,RCW 70A.350 / WAC 173-337,Report CAS / verify statutory exemption
+d985f99f11d6b856,MED-306,Luer Lock Fluid Connector,Nordson Medical,"Polycarbonate with Di(2-ethylhexyl) phthalate (DEHP, CAS 117-81-7)",False,117-81-7,Bis(2-ethylhexyl) phthalate,high,RCW 70A.350 / WAC 173-337,Report CAS / verify statutory exemption
+acf5093c53857135,MED-307,Sample Barbed Fittings,Qosina Corp,Virgin Polypropylene resin (Certified No PFAS),True,26655-00-5,PFA,high,RCW 70A.350 / WAC 173-337,Report CAS / verify statutory exemption

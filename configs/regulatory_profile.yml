@@ -1,0 +1,25 @@
+﻿# Jurisdiction selector and field mappings
+# Swap profile for CA, NY, EU - don't edit logic
+# Version: 1.0
+
+jurisdiction: wa
+
+field_mappings:
+  component_id: component_id
+  part_number: part_number
+  risk_level: risk_level
+  pfas_chemical_name: pfas_chemical_name
+  pfas_cas_number: pfas_cas_number
+  intent_status: intent_status
+
+# PRISM placeholder - update when template downloaded from prism.theic2.org
+prism_fields:
+  - product_sku
+  - bom_id
+  - mn_sold
+  - product_category
+  - component_id
+  - pfas_detected
+  - pfas_cas_number
+  - pfas_chemical_name
+

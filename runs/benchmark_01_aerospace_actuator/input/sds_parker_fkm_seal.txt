@@ -1,0 +1,9 @@
+TECHNICAL SPECIFICATION & SDS
+Product: Aerospace Fluid Seal Compound V0747-75 (PN: ACT-104)
+Supplier: Parker Hannifin Seal Group
+Chemical Composition:
+- Vinylidene fluoride-hexafluoropropylene copolymer (FKM, CAS 9011-17-0): 75-80 wt%
+- Carbon black: 15-20 wt%
+- Calcium hydroxide: 3-5 wt%
+Compliance Notice:
+Contains fluorinated synthetic elastomer polymer. In scope for Minnesota Minn. Stat. § 116.943 (Amara's Law).

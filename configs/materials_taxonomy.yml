@@ -1,0 +1,31 @@
+# Material classes that trigger UNKNOWN when no evidence
+# Configurable - wire & cable focus for first clients
+# Version: 1.0
+
+unknown_trigger_classes:
+  - gasket
+  - coating
+  - sealant
+  - wire insulation
+  - lubricant
+  - insulation
+  - fluoropolymer
+  - elastomer
+  - compound
+
+material_keywords:
+  # Map material descriptions to risk-relevant classes
+  wire_insulation:
+    - insulation
+    - jacketing
+    - sheath
+    - compound
+  gasket:
+    - gasket
+    - seal
+    - o-ring
+  coating:
+    - coating
+    - finish
+    - treatment
+    - DWR

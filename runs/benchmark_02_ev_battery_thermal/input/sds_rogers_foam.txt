@@ -1,0 +1,8 @@
+PRODUCT CHEMICAL DECLARATION
+Product: PORON EV Flame Retardant Compression Pad (PN: EV-204)
+Supplier: Rogers Corporation
+Composition:
+- Polyurethane elastomer: 85-92%
+- Flame retardant: Tris(2-chloro-1-methylethyl) phosphate (TCPP, CAS 13674-84-5): 8-12%
+State Notice:
+Contains TCPP flame retardant restricted under Washington State Safer Products Act (WAC 173-337-110).

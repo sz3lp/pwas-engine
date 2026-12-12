@@ -1,0 +1,9 @@
+SAFETY DATA SHEET
+Product: Skydrol PE-5 Aviation Hydraulic Fluid (PN: ACT-105)
+Supplier: Eastman Chemical Company
+Active Ingredients:
+- Tributyl phosphate: 60-70%
+- Dibutyl phenyl phosphate: 20-30%
+- Anti-erosion fluorinated additive: Potassium perfluorobutanesulfonate (PFBS, CAS 375-73-5): 0.1-0.5 wt%
+Statutory Warnings:
+Contains PFBS (CAS 375-73-5). Regulated under TSCA 8(a)(7), EU REACH SVHC, and WAC 173-337.

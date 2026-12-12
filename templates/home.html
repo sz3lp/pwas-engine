@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PWAS Regulatory Intelligence | Deterministic Chemical Compliance &amp; Priority Substance Audits</title>
+  <meta name="description" content="Air-gapped, on-premise deterministic chemical compliance audits for precision manufacturers and regional EHS engineering consultancies. 72-hour turnaround for WAC 173-337, Minn. Stat. § 116.943, and EPA TSCA § 8(a)(7).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #07090e;
+      --bg-card: #0e131f;
+      --bg-card-hover: #131b2c;
+      --border: #1a2333;
+      --border-focus: #2563eb;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --emerald: #10b981;
+      --emerald-glow: rgba(16, 185, 129, 0.15);
+      --cyan: #06b6d4;
+      --cyan-glow: rgba(6, 182, 212, 0.15);
+      --blue: #3b82f6;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+    body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; line-height: 1.6; }
+
+    /* Announcement Bar */
+    .announcement {
+      background: linear-gradient(90deg, #090d16, #131d33, #090d16);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      font-size: 13px;
+      text-align: center;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .announcement strong { color: var(--text); font-weight: 600; }
+    .announcement a {
+      color: var(--cyan);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 600;
+      margin-left: 8px;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 9, 14, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+    }
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .logo-badge {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid #334155;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--cyan);
+      box-shadow: 0 0 15px var(--cyan-glow);
+    }
+    .logo-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .logo-subtitle {
+      font-size: 11px;
+      color: var(--text-dim);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    nav.links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    nav.links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    nav.links a:hover { color: var(--text); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .btn {
+      height: 42px;
+      padding: 0 20px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 1px solid transparent;
+    }
+    .btn-secondary {
+      background: var(--bg-card);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+      border-color: #334155;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 85px 24px 55px;
+      text-align: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 9999px;
+      background: rgba(6, 182, 212, 0.08);
+      border: 1px solid rgba(6, 182, 212, 0.25);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--cyan);
+      margin-bottom: 28px;
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+    }
+
+    .hero h1 {
+      font-size: 54px;
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      line-height: 1.14;
+      max-width: 1000px;
+      margin: 0 auto 24px;
+    }
+    .hero h1 span.gradient {
+      background: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p.lead {
+      font-size: 19px;
+      color: var(--text-muted);
+      max-width: 820px;
+      margin: 0 auto 38px;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 56px;
+      flex-wrap: wrap;
+    }
+    .hero-actions .btn {
+      height: 48px;
+      padding: 0 28px;
+      font-size: 15px;
+    }
+
+    .trust-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      color: var(--text-dim);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      flex-wrap: wrap;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .trust-strip span { display: flex; align-items: center; gap: 8px; }
+    .trust-strip span strong { color: var(--text-muted); }
+
+    /* Layout Sections */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 24px;
+    }
+    .section-header {
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto 60px;
+    }
+    .section-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+    }
+    .section-subtitle {
+      font-size: 16px;
+      color: var(--text-muted);
+    }
+
+    /* Architecture Grid (Deployment & InfoSec) */
+    .arch-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px;
+      margin-bottom: 40px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .arch-card { grid-template-columns: 1fr; padding: 28px; }
+    }
+    .arch-points {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .arch-point {
+      display: flex;
+      gap: 14px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .arch-point strong { color: var(--text); }
+    .arch-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(37, 99, 235, 0.15);
+      border: 1px solid rgba(37, 99, 235, 0.3);
+      color: #60a5fa;
+      height: fit-content;
+      margin-top: 2px;
+    }
+    .terminal-box {
+      background: #04060a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.7;
+      overflow-x: auto;
+    }
+    .terminal-box .dim { color: var(--text-dim); }
+    .terminal-box .cyan { color: var(--cyan); }
+    .terminal-box .green { color: var(--emerald); }
+
+    /* Statutory Regimes */
+    .regimes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+    }
+    .regime-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      transition: all 0.2s;
+    }
+    .regime-card:hover {
+      border-color: #334155;
+      transform: translateY(-2px);
+    }
+    .regime-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--cyan);
+      background: rgba(6, 182, 212, 0.1);
+      padding: 4px 8px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 16px;
+    }
+    .regime-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .regime-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Deliverables Visualizer */
+    .deliverables-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    @media (max-width: 900px) {
+      .deliverables-grid { grid-template-columns: 1fr; }
+    }
+    .deliv-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .deliv-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+    .deliv-card h3 {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+    .deliv-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+    .deliv-spec {
+      background: #04060a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+    .deliv-spec span.hi { color: var(--emerald); font-weight: 600; }
+
+    /* EHS Partner White-Label Banner */
+    .partner-banner {
+      background: linear-gradient(135deg, #0e131f 0%, #161e31 100%);
+      border: 1px solid #1e293b;
+      border-radius: 20px;
+      padding: 56px 48px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 48px;
+      align-items: center;
+      margin-top: 40px;
+    }
+    @media (max-width: 850px) {
+      .partner-banner { grid-template-columns: 1fr; padding: 36px 24px; }
+    }
+    .partner-banner h3 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .partner-banner p {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+    .partner-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      background: rgba(7, 9, 14, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+    }
+    .stat-val {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--cyan);
+      font-family: var(--font-mono);
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-dim);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 4px;
+    }
+
+    /* FAQ Section */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 40px;
+    }
+    @media (max-width: 850px) {
+      .faq-grid { grid-template-columns: 1fr; }
+    }
+    .faq-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+    }
+    .faq-card h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      display: flex;
+      gap: 10px;
+    }
+    .faq-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Corporate Pricing Section */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 40px;
+    }
+    @media (max-width: 900px) {
+      .pricing-grid { grid-template-columns: 1fr; }
+    }
+    .price-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .price-card.featured {
+      border-color: var(--blue);
+      background: linear-gradient(180deg, #101726 0%, #0e131f 100%);
+      box-shadow: 0 0 30px rgba(37, 99, 235, 0.15);
+    }
+    .featured-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 12px;
+      border-radius: 9999px;
+    }
+    .price-tier-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .price-amount {
+      font-size: 40px;
+      font-weight: 900;
+      font-family: var(--font-mono);
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .price-sub {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 24px;
+    }
+    .price-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      flex: 1;
+    }
+    .price-features li { display: flex; align-items: flex-start; gap: 10px; }
+    .price-features li span.check { color: var(--emerald); font-weight: bold; }
+    .terms-callout {
+      text-align: center;
+      margin-top: 32px;
+      padding: 16px;
+      border-radius: 8px;
+      background: rgba(14, 19, 31, 0.8);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .terms-callout strong { color: var(--text); }
+
+    /* Booking & CTA Banner */
+    .cta-section {
+      background: linear-gradient(180deg, var(--bg) 0%, #0c101a 100%);
+      border-top: 1px solid var(--border);
+      padding: 100px 24px;
+      text-align: center;
+    }
+    .cta-card {
+      max-width: 840px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 56px 40px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+    .cta-card h2 {
+      font-size: 34px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .cta-card p {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Modal for Quick Briefing */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-box {
+      background: #0e131f;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      max-width: 520px;
+      width: 100%;
+      padding: 36px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      font-size: 22px;
+      cursor: pointer;
+    }
+    .modal-box h3 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .modal-box p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+    .form-group {
+      margin-bottom: 16px;
+      text-align: left;
+    }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .form-input, .form-select {
+      width: 100%;
+      height: 44px;
+      background: #04060a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0 14px;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .form-input:focus, .form-select:focus { border-color: var(--blue); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 60px 40px 40px;
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .legal-notice {
+      max-width: 1200px;
+      margin: 24px auto 0;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: var(--text-dim);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement">
+    <strong>Statutory Notice:</strong> Washington Ecology (WAC 173-337) and Minnesota (Minn. Stat. § 116.943) reporting deadlines active.
+    <a href="#booking" onclick="openBriefingModal('sample_audit')">Request Engineering Scope Briefing &rarr;</a>
+  </div>
+
+  <!-- Main Navigation -->
+  <header>
+    <a href="/" class="logo-container">
+      <div class="logo-badge">PW</div>
+      <div>
+        <div class="logo-title">PWAS</div>
+        <div class="logo-subtitle">Regulatory Intelligence</div>
+      </div>
+    </a>
+
+    <nav class="links">
+      <a href="#architecture">Architecture &amp; Security</a>
+      <a href="#regimes">Statutory Regimes</a>
+      <a href="#deliverables">Deliverables</a>
+      <a href="#ehs-partners">EHS Practices</a>
+      <a href="#faq">Engineering FAQ</a>
+      <a href="#pricing">Commercial Terms</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button onclick="openBriefingModal('10min')" class="btn btn-secondary">10-Min Demo</button>
+      <button onclick="openBriefingModal('sow')" class="btn btn-primary">Request SOW Scope &rarr;</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="pill">
+      <span class="pulse-dot"></span>
+      Deployable On-Premise (CLI / Docker) &bull; Zero Network Egress &bull; Deterministic EPA CompTox Screening
+    </div>
+    <h1>
+      Deterministic Chemical Compliance &amp; <br/>
+      <span class="gradient">Priority Substance BOM Audits.</span>
+    </h1>
+    <p class="lead">
+      Empowering precision aerospace, industrial machinery manufacturers, and regional EHS engineering consultancies to eliminate supply chain regulatory exposure. Automated, deterministic cross-referencing across WAC 173-337, Minn. Stat. § 116.943, and EPA TSCA § 8(a)(7).
+    </p>
+
+    <div class="hero-actions">
+      <button onclick="openBriefingModal('hero_briefing')" class="btn btn-primary">Schedule Technical Briefing (Engineering Review) &rarr;</button>
+      <a href="#pricing" class="btn btn-secondary">Standard Corporate MSA &amp; PO Terms</a>
+    </div>
+
+    <div class="trust-strip">
+      <span>&#10003; <strong>Deployment:</strong> Local Docker / Air-Gapped CLI</span>
+      <span>&#10003; <strong>Accuracy:</strong> 100% Deterministic (Zero-Heuristic CAS Matching)</span>
+      <span>&#10003; <strong>Data Governance:</strong> Zero Persistent Storage &bull; ITAR Posture</span>
+      <span>&#10003; <strong>Turnaround:</strong> 72-Hour Contractual SLA</span>
+    </div>
+  </section>
+
+  <!-- Architecture & Security Section (Answering Buyer Concern 1) -->
+  <section id="architecture" class="container" style="padding-top: 20px;">
+    <div class="section-header">
+      <div class="section-eyebrow">Information Security &amp; Deployment Architecture</div>
+      <h2 class="section-title">Zero Network Egress: Protecting Proprietary Engineering BOMs</h2>
+      <p class="section-subtitle">Designed for defense primes, Tier-1 aerospace suppliers, and consultancies bound by strict client confidentiality and CUI/ITAR controls.</p>
+    </div>
+
+    <div class="arch-card">
+      <div>
+        <span class="regime-tag">Security Posture</span>
+        <h3 style="font-size: 24px; font-weight: 800; margin-bottom: 12px;">Two Strict Deployment Models</h3>
+        <p style="font-size: 15px; color: var(--text-muted); line-height: 1.6;">
+          Precision manufacturing prints, part revisions, and indented multi-tier BOMs represent proprietary IP. PWAS operates under zero-trust data handling boundaries:
+        </p>
+
+        <div class="arch-points">
+          <div class="arch-point">
+            <span class="arch-badge">MODEL A</span>
+            <div>
+              <strong>On-Premise Air-Gapped Local Container:</strong> Run PWAS completely inside your internal subnet, private VPC, or offline workstation. Zero telemetry, zero external network sockets, zero cloud egress.
+            </div>
+          </div>
+          <div class="arch-point">
+            <span class="arch-badge">MODEL B</span>
+            <div>
+              <strong>Encrypted Ephemeral Tenant Processing:</strong> For rapid SOW delivery, client files are ingested into isolated, memory-resident processing instances with cryptographic wiping immediately post-audit.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="terminal-box">
+        <div class="dim"># Local Air-Gapped Audit Execution</div>
+        <div>$ <span class="cyan">pfas-bom</span> precheck ./runs/assembly_4021</div>
+        <div class="green">[✓] Validated canonical BOM schema (312 leaf items)</div>
+        <div class="green">[✓] Indexed 58 supplier SDS technical specifications</div>
+        <div>$ <span class="cyan">pfas-bom</span> run ./runs/assembly_4021 --require-review</div>
+        <div class="dim">[-] Running deterministic chemical cross-referencing...</div>
+        <div class="green">[✓] Matched 5,200+ statutory CASRN registries</div>
+        <div class="green">[✓] Output generated: board_summary.pdf (SHA-256 verified)</div>
+        <div class="green">[✓] Output generated: /supplier_chase_pack/</div>
+        <div class="cyan">&gt; Zero network packets transmitted. Execution time: 4m 12s.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statutory Regimes Grid -->
+  <section id="regimes" class="container" style="padding-top: 0;">
+    <div class="section-header">
+      <div class="section-eyebrow">Statutory Coverage</div>
+      <h2 class="section-title">Verified Multi-Jurisdiction Regulatory Enforcement</h2>
+      <p class="section-subtitle">PWAS matches bills of materials directly against active regulatory lists, priority chemical schedules, and structural reporting rules.</p>
+    </div>
+
+    <div class="regimes-grid">
+      <div class="regime-card">
+        <span class="regime-tag">WAC 173-337 / RCW 70A.350</span>
+        <h3>Washington State Safer Products Act</h3>
+        <p>Mandatory notifications and restrictions covering ortho-phthalates, organohalogen flame retardants, PFAS, and bisphenols in commercial and industrial product footprints.</p>
+      </div>
+
+      <div class="regime-card">
+        <span class="regime-tag">Minn. Stat. § 116.943</span>
+        <h3>Minnesota Amara's Law</h3>
+        <p>Comprehensive PFAS disclosure tracking and progressive commercial sales prohibitions across manufactured equipment, consumer articles, and supply chains.</p>
+      </div>
+
+      <div class="regime-card">
+        <span class="regime-tag">40 CFR Part 705</span>
+        <h3>US EPA TSCA Section 8(a)(7)</h3>
+        <p>12-year retrospective reporting rule covering all manufactured or imported articles containing structural PFAS, cross-referenced with EPA CompTox registries.</p>
+      </div>
+
+      <div class="regime-card">
+        <span class="regime-tag">CA Prop 65 &bull; EU REACH</span>
+        <h3>Proposition 65 &amp; SVHC Declarations</h3>
+        <p>Continuous protection against private citizen bounty hunter litigation and EU REACH SVHC Article 33 supply chain declaration requirements.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deliverables Section -->
+  <section id="deliverables" class="container" style="padding-top: 0;">
+    <div class="section-header">
+      <div class="section-eyebrow">Engineering Deliverables</div>
+      <h2 class="section-title">Defensible Technical Artifacts Delivered in 72 Hours</h2>
+      <p class="section-subtitle">Standardized outputs designed for Tier-1 Quality Auditors, Procurement Directors, and General Counsel sign-off.</p>
+    </div>
+
+    <div class="deliverables-grid">
+      <div class="deliv-card">
+        <div>
+          <div class="deliv-num">DELIVERABLE 01</div>
+          <h3>Tier-1 Prime Executive Compliance Summary &amp; Tech Memo</h3>
+          <p>Defensible compliance brief detailing component risk tiers (High, Medium, Low, Unknown, Declaration Required), statutory exposure scores, and audit defensibility records.</p>
+        </div>
+        <div class="deliv-spec">
+          <div>&bull; Output: <span class="hi">executive_compliance_memo.pdf</span></div>
+          <div>&bull; Metric: Risk Breakdown &bull; CAS Registry</div>
+          <div>&bull; Audit Record: SHA-256 Defensibility Log</div>
+        </div>
+      </div>
+
+      <div class="deliv-card">
+        <div>
+          <div class="deliv-num">DELIVERABLE 02</div>
+          <h3>Supplier Chemical Chase Packs &amp; Legal Affidavits</h3>
+          <p>Component-specific outreach packs with pre-drafted legal affidavits and technical disclosure requests tailored to each tier-1 and tier-2 supplier missing verified declarations.</p>
+        </div>
+        <div class="deliv-spec">
+          <div>&bull; Output: <span class="hi">/supplier_chase_pack/</span></div>
+          <div>&bull; Forms: Part-Specific Supplier Affidavits</div>
+          <div>&bull; Protocol: 14-Day Procurement-to-Legal Ladder</div>
+        </div>
+      </div>
+
+      <div class="deliv-card">
+        <div>
+          <div class="deliv-num">DELIVERABLE 03</div>
+          <h3>WA Ecology Notification Manifest &amp; IPC-1752A PLM XML</h3>
+          <p>Canonical CSV register mapping every component ID to certified CASRN matches, alongside IPC-1752A Class C/D XML for PTC Windchill, Teamcenter, and SAP PLM ingestion.</p>
+        </div>
+        <div class="deliv-spec">
+          <div>&bull; Output: <span class="hi">normalized_bom.csv</span></div>
+          <div>&bull; Standard: IPC-1752A Class C/D XML</div>
+          <div>&bull; Filing: WA Ecology &amp; EPA Format Ready</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EHS Partner White-Label Banner -->
+    <div id="ehs-partners" class="partner-banner">
+      <div>
+        <div class="section-eyebrow" style="color: #38bdf8;">For Regional Environmental Consultancies</div>
+        <h3>White-Label the PWAS Engine for Your Industrial Client Engagements</h3>
+        <p>
+          BOM-level chemical audits consume 40 to 60 manual consulting hours per client in spreadsheets. Leading regional engineering practices partner with PWAS to deliver \$6,000 to \$8,000 compliance audits at an 80%+ gross margin while completely eliminating clerical CAS matching.
+        </p>
+        <button onclick="openBriefingModal('ehs_whitelabel')" class="btn btn-secondary">Request EHS Partner Briefing &rarr;</button>
+      </div>
+
+      <div class="partner-stats">
+        <div>
+          <div class="stat-val">&lt; 5m</div>
+          <div class="stat-label">Audit Engine Runtime</div>
+        </div>
+        <div>
+          <div class="stat-val">80%+</div>
+          <div class="stat-label">Consulting Margin</div>
+        </div>
+        <div>
+          <div class="stat-val">On-Prem</div>
+          <div class="stat-label">CLI &bull; Zero Egress</div>
+        </div>
+        <div>
+          <div class="stat-val">Net 30</div>
+          <div class="stat-label">Corporate MSA / PO</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Engineering FAQ (Answering Buyer Questions 2, 3, 4) -->
+  <section id="faq" class="container" style="padding-top: 0;">
+    <div class="section-header">
+      <div class="section-eyebrow">Technical Validation</div>
+      <h2 class="section-title">Frequently Addressed Engineering Questions</h2>
+      <p class="section-subtitle">Direct, technical answers regarding proprietary formulations, scale, and defensibility.</p>
+    </div>
+
+    <div class="faq-grid">
+      <div class="faq-card">
+        <h4><span>1.</span> How are proprietary trade-secret mixtures classified when suppliers withhold CASRNs?</h4>
+        <p>
+          When an SDS masks ingredients under trade-secret protection, the engine deploys functional chemical indicator matching (screening for fluoropolymer trade names, PTFE lubricants, organohalogen flame retardants, or halogenated curing agents). Rather than making assumptions, the component is tagged as <strong>UNKNOWN: TRIGGER MATERIAL CLASS</strong> and automatically assigned a formal supplier affidavit chase pack.
+        </p>
+      </div>
+
+      <div class="faq-card">
+        <h4><span>2.</span> How does the engine scale across indented, multi-level parent-child BOMs?</h4>
+        <p>
+          PWAS recursively normalizes indented BOM hierarchies, systematically traversing subassemblies down to leaf-level purchased components, surface plating specifications, O-rings, adhesives, and sealants. Standard scopes handle assemblies up to 400 components, with enterprise clustering available for multi-thousand part assemblies.
+        </p>
+      </div>
+
+      <div class="faq-card">
+        <h4><span>3.</span> Who stands behind the audit trail if a state regulator conducts an inquiry?</h4>
+        <p>
+          Every audit run produces a cryptographically sealed <code>audit_integrity_log.txt</code> recording the exact statutory basis library version, chemical database snapshot, timestamped input hashes, and matched evidence citations. This provides an immutable audit trail for internal legal defense and state disclosure support.
+        </p>
+      </div>
+
+      <div class="faq-card">
+        <h4><span>4.</span> Can this engine be run fully offline inside a secure defense facility?</h4>
+        <p>
+          Yes. Model A deployment delivers a fully self-contained Docker container or Python CLI binary with pre-indexed offline CAS and regulatory database libraries. It requires zero Internet connection, emits zero telemetry, and can be deployed on air-gapped workstations subject to ITAR/CUI requirements.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Corporate Pricing & Engagement Terms -->
+  <section id="pricing" class="container" style="padding-top: 20px;">
+    <div class="section-header">
+      <div class="section-eyebrow">Commercial Scopes &amp; Billing Terms</div>
+      <h2 class="section-title">Fixed-Fee Statement of Work (SOW) Engagements</h2>
+      <p class="section-subtitle">No speculative hours. Corporate MSA and Purchase Order (PO) billing with Net 30 terms.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <!-- Tier 1 -->
+      <div class="price-card">
+        <div>
+          <div class="price-tier-name">Flagship Assembly Audit</div>
+          <div class="price-amount">$7,500</div>
+          <div class="price-sub">Single designated assembly (up to 400 components)</div>
+          
+          <ul class="price-features">
+            <li><span class="check">&#10003;</span> 72-Hour Contractual SLA Turnaround</li>
+            <li><span class="check">&#10003;</span> Hierarchical Indented BOM Normalization</li>
+            <li><span class="check">&#10003;</span> Statutory CAS &amp; EPA CompTox Screening</li>
+            <li><span class="check">&#10003;</span> Executive Compliance Technical Memorandum</li>
+            <li><span class="check">&#10003;</span> Supplier Chase Packs &amp; Legal Affidavits</li>
+            <li><span class="check">&#10003;</span> Washington WAC 173-337 Notification Manifest</li>
+          </ul>
+        </div>
+        <button onclick="openBriefingModal('sow_tier1')" class="btn btn-secondary" style="width: 100%;">Engage Flagship Audit</button>
+      </div>
+
+      <!-- Tier 2 (Featured) -->
+      <div class="price-card featured">
+        <div class="featured-badge">Standard Enterprise</div>
+        <div>
+          <div class="price-tier-name">Multi-Assembly Industrial Bundle</div>
+          <div class="price-amount">$18,000</div>
+          <div class="price-sub">$6,000 / assembly (Up to 3 flagship products)</div>
+          
+          <ul class="price-features">
+            <li><span class="check">&#10003;</span> Up to 3 Complete Assembly Footprints (1,200 parts total)</li>
+            <li><span class="check">&#10003;</span> Priority Queue SLA Processing</li>
+            <li><span class="check">&#10003;</span> Cross-Assembly Substance Contamination Register</li>
+            <li><span class="check">&#10003;</span> IPC-1752A PLM XML Direct Export</li>
+            <li><span class="check">&#10003;</span> 30-Day Supplier Clarification &amp; Chase Support</li>
+            <li><span class="check">&#10003;</span> Technical Counsel Defensibility Review Session</li>
+          </ul>
+        </div>
+        <button onclick="openBriefingModal('sow_tier2')" class="btn btn-primary" style="width: 100%;">Engage Enterprise Bundle</button>
+      </div>
+
+      <!-- Tier 3 -->
+      <div class="price-card">
+        <div>
+          <div class="price-tier-name">On-Premise / EHS Partner License</div>
+          <div class="price-amount">Annual</div>
+          <div class="price-sub">Volume on-premise licensing for engineering consultancies</div>
+          
+          <ul class="price-features">
+            <li><span class="check">&#10003;</span> Local Air-Gapped CLI / Docker Deployment</li>
+            <li><span class="check">&#10003;</span> White-Label Technical Memoranda with Firm Branding</li>
+            <li><span class="check">&#10003;</span> Unlimited Client Assembly Ingestion</li>
+            <li><span class="check">&#10003;</span> Quarterly Chemical Taxonomy &amp; Rule Updates</li>
+            <li><span class="check">&#10003;</span> Direct Ecology &amp; EPA Reporting Integration</li>
+            <li><span class="check">&#10003;</span> Dedicated Compliance Engineer Support</li>
+          </ul>
+        </div>
+        <button onclick="openBriefingModal('sow_partner')" class="btn btn-secondary" style="width: 100%;">Discuss Partner Licensing</button>
+      </div>
+    </div>
+
+    <div class="terms-callout">
+      <strong>Commercial Billing Standards:</strong> All engagements operate under standard corporate <strong>Master Services Agreements (MSAs)</strong> and <strong>Purchase Orders (Net 30)</strong>. Mutual non-disclosure agreements (NDAs) executed prior to engineering file exchange.
+    </div>
+  </section>
+
+  <!-- Final CTA Section -->
+  <section id="booking" class="cta-section">
+    <div class="cta-card">
+      <h2>Schedule a 10-Minute Technical Demonstration</h2>
+      <p>
+        Review a live, air-gapped run on a sample 250-component industrial equipment assembly. We'll demonstrate deterministic CAS cross-referencing, material class flagging, and technical memorandum generation in real time.
+      </p>
+      
+      <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
+        <button onclick="openBriefingModal('cta_briefing')" class="btn btn-primary" style="height: 48px; padding: 0 32px; font-size: 15px;">Book Technical Briefing &rarr;</button>
+        <button onclick="openBriefingModal('request_sow')" class="btn btn-secondary" style="height: 48px; padding: 0 28px; font-size: 15px;">Request Standard Corporate MSA / SOW</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Briefing Modal -->
+  <div id="briefingModal" class="modal-overlay" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeBriefingModal()">&times;</button>
+      <h3 id="modalTitle">Schedule Technical Briefing</h3>
+      <p id="modalSub">Connect with a PWAS regulatory specialist for an air-gapped engineering demonstration.</p>
+
+      <form onsubmit="handleBriefingSubmit(event)">
+        <input type="hidden" id="modalIntent" value="general">
+        
+        <div class="form-group">
+          <label for="leadName">Your Name</label>
+          <input type="text" id="leadName" class="form-input" placeholder="e.g. David Cooper, PE" required>
+        </div>
+
+        <div class="form-group">
+          <label for="leadEmail">Corporate / Work Email</label>
+          <input type="email" id="leadEmail" class="form-input" placeholder="e.g. dcooper@landauassociates.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="leadCompany">Company or Engineering Practice</label>
+          <input type="text" id="leadCompany" class="form-input" placeholder="e.g. Landau Associates" required>
+        </div>
+
+        <div class="form-group">
+          <label for="leadDeploy">Preferred Deployment Posture</label>
+          <select id="leadDeploy" class="form-select">
+            <option value="on_prem">On-Premise Air-Gapped (CLI / Docker Container)</option>
+            <option value="ephemeral_tenant">Secure Ephemeral Tenant (72-Hour Turnaround)</option>
+            <option value="whitelabel">EHS Consulting Practice White-Label Licensing</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; height: 46px; margin-top: 8px;">
+          Confirm Technical Briefing Request &rarr;
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div style="font-weight: 800; font-size: 15px; color: var(--text); margin-bottom: 4px;">PWAS Regulatory Intelligence</div>
+        <div>Deterministic Multi-State Chemical Compliance &bull; 72-Hour Contractual SLA</div>
+      </div>
+      <div>
+        Direct Contact: <a href="mailto:compliance@pwasregulatory.com" style="color: var(--cyan); text-decoration: none;">compliance@pwasregulatory.com</a>
+      </div>
+    </div>
+
+    <div class="legal-notice">
+      <strong>Data Reliance &amp; Professional Practice Disclaimer:</strong> PWAS identifies priority chemical indicators and regulatory triggers based on deterministic screening of supplied Bills of Materials and supplier Safety Data Sheets (SDSs) against official statutory CAS and EPA CompTox registries. PWAS provides regulatory intelligence and documentation compilation; it does not perform destructive physical laboratory chemical assays. Statutory filing certifications and legal determinations remain the responsibility of the reporting entity or consulting engineer of record under applicable state and federal codes.
+    </div>
+  </footer>
+
+  <script>
+    function openBriefingModal(intent) {
+      document.getElementById('modalIntent').value = intent;
+      const modal = document.getElementById('briefingModal');
+      const title = document.getElementById('modalTitle');
+      const sub = document.getElementById('modalSub');
+
+      if (intent === 'ehs_whitelabel') {
+        title.innerText = 'EHS Engineering Partner Briefing';
+        sub.innerText = 'Explore on-premise white-label licensing and automated CAS matching for client engagements.';
+      } else if (intent.startsWith('sow')) {
+        title.innerText = 'Request Corporate SOW & MSA';
+        sub.innerText = 'Receive our standard Master Services Agreement, mutual NDA, and SOW schedule.';
+      } else {
+        title.innerText = 'Schedule Technical Briefing';
+        sub.innerText = 'Review a live 10-minute air-gapped run on a sample 250-component industrial assembly.';
+      }
+
+      modal.classList.add('active');
+    }
+
+    function closeBriefingModal() {
+      document.getElementById('briefingModal').classList.remove('active');
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'briefingModal') {
+        closeBriefingModal();
+      }
+    }
+
+    function handleBriefingSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('leadName').value;
+      const email = document.getElementById('leadEmail').value;
+      const company = document.getElementById('leadCompany').value;
+      const deploy = document.getElementById('leadDeploy').value;
+      const intent = document.getElementById('modalIntent').value;
+
+      const subject = encodeURIComponent(`[PWAS Engineering Briefing] ${company} - ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nCompany: ${company}\nDeployment Preference: ${deploy}\nIntent: ${intent}\n\nSubmitted via PWAS Regulatory Intelligence Portal.`);
+      
+      alert(`Thank you, ${name}. Your technical briefing request has been logged. Our compliance engineering team will confirm your calendar slot within 2 business hours.`);
+      closeBriefingModal();
+      
+      window.location.href = `mailto:compliance@pwasregulatory.com?subject=${subject}&body=${body}`;
+    }
+  </script>
+</body>
+</html>

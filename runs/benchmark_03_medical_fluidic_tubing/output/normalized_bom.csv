@@ -1,0 +1,8 @@
+component_id,assembly_parent_id,part_number,supplier,component_name,material,quantity,unit,revision,source_file,row_index
+e7ed305e57fad6fd,,MED-301,Saint-Gobain Medical,Peristaltic Pump Tubing,"Fluorinated Ethylene Propylene (FEP, CAS 25067-11-2)",4,FT,Rev A,bom.csv,0
+d159403407212b27,,MED-302,Idex Health & Science,Reagent Distribution Manifold,"Perfluoroalkoxy Alkane (PFA, CAS 26655-00-5)",1,EA,Rev 2,bom.csv,1
+f2508875eba5ee4b,,MED-303,Arkema Fluoropolymers,Waste Aspiration Line,"Polyvinylidene Fluoride (PVDF, CAS 24937-79-9)",6,FT,Rev 1,bom.csv,2
+7ca9e8c1c9306203,,MED-304,Starna Cells,Optical Flow Cell Chamber,Quartz glass with fluoropolymer hydrophobic coating,2,EA,Rev A,bom.csv,3
+617a371c5ead2622,,MED-305,Cole-Parmer,Pinch Valve Elastomer Sleeve,Medical Grade Platinum-Cured Silicone (PFAS-Free),4,EA,Rev 1,bom.csv,4
+d985f99f11d6b856,,MED-306,Nordson Medical,Luer Lock Fluid Connector,"Polycarbonate with Di(2-ethylhexyl) phthalate (DEHP, CAS 117-81-7)",8,EA,Rev B,bom.csv,5
+acf5093c53857135,,MED-307,Qosina Corp,Sample Barbed Fittings,Virgin Polypropylene resin (Certified No PFAS),12,EA,Rev 1,bom.csv,6

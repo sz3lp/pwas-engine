@@ -1,0 +1,155 @@
+# Statutory references, definitions, and enforcement citations
+# Regimes: wa, mn, tsca, ca, eu, and all (multi-jurisdictional)
+# Version: 2.0
+
+mn:
+  statute: "Minn. Stat. § 116.943"
+  short_title: "Amara's Law"
+  title: "Minnesota MPCA Amara's Law Compliance Assessment"
+  enforcement_refs:
+    - "Minn. Stat. § 115.071"
+    - "Minn. Stat. § 116.072"
+  reporting_deadline: "2026-01-01"
+  reporting_deadline_display: "January 1, 2026"
+  reporting_portal: "PRISM (prism.theic2.org)"
+  regulatory_body: "Minnesota Pollution Control Agency (MPCA)"
+  intentionally_added_definition: |
+    "Intentionally added" means PFAS deliberately added during the manufacture
+    of a product where the continued presence of PFAS is desired in the final
+    product or one of the product's components to perform a specific function.
+    (Minn. Stat. § 116.943, subd. 1(l))
+  pfas_definition: |
+    "Perfluoroalkyl and polyfluoroalkyl substances" or "PFAS" means a class of
+    fluorinated organic chemicals containing at least one fully fluorinated
+    carbon atom. (Minn. Stat. § 116.943, subd. 1(q))
+  legal_exposure_note: |
+    Failure to report intentionally added PFAS may result in non-compliance
+    penalties under Minnesota Statute § 116.943 (Amara's Law), effective
+    January 1, 2026. Prohibitions on 11 product categories take effect 2025-2026,
+    with full prohibition by 2032. The commissioner may enforce administrative
+    penalties under Minn. Stat. §§ 115.071 and 116.072.
+
+wa:
+  statute: "RCW 70A.350 / WAC 173-337"
+  short_title: "Safer Products for Washington Act"
+  title: "Washington Department of Ecology Product Compliance Assessment"
+  enforcement_refs:
+    - "RCW 70A.350.070"
+    - "WAC 173-337-110"
+  reporting_deadline: "2027-01-01"
+  reporting_deadline_display: "Rolling Cycle Deadlines (2025-2027)"
+  reporting_portal: "WA Ecology TurboWaste / Chemical Action Portal"
+  regulatory_body: "Washington State Department of Ecology"
+  intentionally_added_definition: |
+    "Intentionally added chemical" means a chemical that serves an intended
+    function in the final product or in the manufacturing of the product or
+    component thereof. (RCW 70A.350.010(6))
+  pfas_definition: |
+    "Perfluoroalkyl and polyfluoroalkyl substances" or "PFAS chemicals" means a
+    class of fluorinated organic chemicals containing at least one fully
+    fluorinated carbon atom. (RCW 70A.350.010(8))
+  legal_exposure_note: |
+    Failure to report or certify compliance for restricted priority chemicals
+    (including PFAS, orthophthalates, organohalogen flame retardants, and bisphenols)
+    may result in formal enforcement notices and civil penalties up to $5,000 for
+    a first offense and up to $10,000 for repeat offenses under RCW 70A.350.070
+    and WAC 173-337-110.
+
+tsca:
+  statute: "TSCA Section 8(a)(7) / 40 CFR Part 705"
+  short_title: "US EPA TSCA PFAS Mandatory Reporting Rule"
+  title: "US EPA TSCA Section 8(a)(7) PFAS Mandatory Reporting Audit"
+  enforcement_refs:
+    - "15 U.S.C. § 2615"
+    - "40 CFR Part 705"
+  reporting_deadline: "2026-05-08"
+  reporting_deadline_display: "May 8, 2026 (Small business relief: November 10, 2026)"
+  reporting_portal: "EPA Central Data Exchange (CDX) / Chemical Data Reporting"
+  regulatory_body: "United States Environmental Protection Agency (US EPA)"
+  intentionally_added_definition: |
+    "Manufacture for commercial purposes" includes the importation of chemical substances,
+    mixtures, or articles containing PFAS, regardless of concentration, since January 1, 2011.
+    (40 CFR § 705.3)
+  pfas_definition: |
+    PFAS is defined structurally as any chemical substance that includes at least one of
+    these structural units: (1) R-(CF2)-CF(R')R''; (2) CF3-CF2-R; or (3) R-CF2-O-CF2-R'.
+    (40 CFR § 705.3)
+  legal_exposure_note: |
+    Failure to submit mandatory 12-year historical reporting for manufactured or imported
+    articles and components containing PFAS constitutes a violation of TSCA Section 15.
+    Civil penalties under TSCA Section 16 (15 U.S.C. § 2615) may exceed $46,989 per day
+    per violation, in addition to potential criminal liability for knowing violations.
+
+ca:
+  statute: "Cal. Health & Safety Code § 25249.6 / 22 CCR § 69501"
+  short_title: "California Proposition 65 & DTSC Priority Products"
+  title: "California Proposition 65 & DTSC Safer Consumer Products Assessment"
+  enforcement_refs:
+    - "Cal. Health & Safety Code § 25249.7"
+    - "22 CCR § 69501.1"
+  reporting_deadline: "Immediate"
+  reporting_deadline_display: "Immediate (Ongoing Enforcement & 60-Day Notices)"
+  reporting_portal: "OEHHA Prop 65 Portal & DTSC CalSAFER"
+  regulatory_body: "California OEHHA & DTSC"
+  intentionally_added_definition: |
+    Any person in the course of doing business who knowingly and intentionally exposes
+    any individual to a listed chemical without first giving clear and reasonable warning.
+    (Cal. Health & Safety Code § 25249.6)
+  pfas_definition: |
+    Specific listed substances (PFOA, PFOS, PFNA, PFDA, PFHxS) as known carcinogens and
+    reproductive toxicants, plus broad PFAS treatment restrictions under DTSC Priority Products.
+  legal_exposure_note: |
+    Failure to provide required warnings or certify compliance exposes companies to private
+    enforcement bounty hunter lawsuits under Prop 65 Section 25249.7, with statutory civil
+    penalties up to $2,500 per day per violation plus mandatory attorney fee awards.
+
+eu:
+  statute: "Regulation (EC) No 1907/2006 (REACH)"
+  short_title: "EU REACH SVHC & Annex XVII"
+  title: "European Chemicals Agency (ECHA) REACH Article 33 & Annex XVII Compliance Audit"
+  enforcement_refs:
+    - "ECHA Guidance on Requirements for Substances in Articles"
+    - "REACH Article 33(1)"
+    - "REACH Annex XVII"
+  reporting_deadline: "Immediate"
+  reporting_deadline_display: "Mandatory SCIP Notification & 45-Day Customer Duty"
+  reporting_portal: "ECHA SCIP Database / IUCLID"
+  regulatory_body: "European Chemicals Agency (ECHA) & Member State Authorities"
+  intentionally_added_definition: |
+    Article 33 of REACH mandates that any supplier of an article containing an SVHC Candidate
+    substance in a concentration above 0.1% (w/w) must provide the recipient with sufficient
+    information to allow safe use of the article within 45 days.
+  pfas_definition: |
+    Substances of Very High Concern (SVHC) on the Candidate list, Annex XVII restrictions
+    (entry 68 PFOA, PFHxA restriction EU 2024/2462), and the upcoming ECHA universal PFAS restriction.
+  legal_exposure_note: |
+    Articles containing SVHCs above 0.1% w/w without SCIP notification or non-compliant with
+    Annex XVII restrictions are subject to customs seizures, mandatory EU market recalls, and
+    national enforcement fines up to €50,000 to €1,000,000 depending on member state jurisdiction.
+
+all:
+  statute: "Multi-Jurisdictional Chemical Regulatory Framework (WA, MN, TSCA, CA, EU)"
+  short_title: "Cross-Jurisdictional Compliance Matrix"
+  title: "Enterprise Multi-Jurisdictional Chemical Compliance Audit (5 Statutory Regimes)"
+  enforcement_refs:
+    - "RCW 70A.350 / WAC 173-337 (Washington)"
+    - "Minn. Stat. § 116.943 (Minnesota)"
+    - "15 U.S.C. § 2607(a)(7) / 40 CFR 705 (US EPA TSCA)"
+    - "Cal. Health & Safety Code § 25249.6 (California Prop 65)"
+    - "Regulation (EC) No 1907/2006 (EU REACH SVHC / Annex XVII)"
+  reporting_deadline: "2026-01-01"
+  reporting_deadline_display: "Immediate to 2027 (Harmonized Priority Deadlines)"
+  reporting_portal: "Unified PWAS Multi-State Compliance Engine"
+  regulatory_body: "WA Ecology, MPCA, US EPA, CA OEHHA, ECHA"
+  intentionally_added_definition: |
+    Harmonized statutory standard encompassing any chemical intentionally added to serve
+    a functional purpose, as well as substances present above statutory thresholds or
+    structural classifications across US and EU jurisdictions.
+  pfas_definition: |
+    Harmonized OECD/EPA definition: substances with at least one fully fluorinated carbon atom
+    (R-CF2-R' or CF3-R), covering all PFAS homologues, polymers, surfactants, and priority chemicals.
+  legal_exposure_note: |
+    Cross-jurisdictional failure to audit supply chains creates cascading liabilities across
+    EPA TSCA ($46,989/day), Minnesota Amara's Law civil penalties, Washington Ecology fines ($10,000),
+    California Prop 65 private bounty lawsuits ($2,500/day + attorneys fees), and EU REACH
+    customs border impoundment.

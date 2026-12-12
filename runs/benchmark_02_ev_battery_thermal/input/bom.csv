@@ -1,0 +1,9 @@
+part_number,component_name,material,supplier,quantity,unit,revision,parent_part
+"EV-201","Cold Plate Extruded Channelling","Aluminum 3003 with fluoropolymer anti-corrosion barrier","Brazeway Extrusions",2,"EA","Rev 2","TOP"
+"EV-202","Thermal Interface Gap Pad","Silicone matrix filled with PTFE micro-powder (CAS 9002-84-0)","Bergquist Henkel",8,"EA","Rev C","EV-201"
+"EV-203","Dielectric Coolant Fluid","Methyl nonafluorobutyl ether (HFE-7100, CAS 163702-07-6)","3M Engineered Fluids",15,"L","Rev A","EV-201"
+"EV-204","Module Compression Pad","Polyurethane foam with organohalogen flame retardant (TCPP, CAS 13674-84-5)","Rogers Corporation",12,"EA","Rev 1","EV-201"
+"EV-205","Thermal Runaway Aerogel Barrier","Silica aerogel with PTFE binder (CAS 9002-84-0)","Aspen Aerogels",4,"EA","Rev B","EV-201"
+"EV-206","High-Voltage Busbar Insulation","ETFE fluoropolymer heat shrink tubing (CAS 25038-71-5)","TE Connectivity",6,"EA","Rev A","EV-201"
+"EV-207","Coolant Quick-Disconnect Coupling","Glass-filled PA66 with FKM O-rings (CAS 9011-17-0)","CPC Colder Products",4,"EA","Rev 1","EV-201"
+"EV-208","Battery Enclosure Perimeter Seal","EPDM Synthetic Rubber (Zero intentionally added PFAS)","Parker Chomerics",1,"EA","Rev D","TOP"

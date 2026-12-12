@@ -1,0 +1,9 @@
+component_id,assembly_parent_id,part_number,supplier,component_name,material,quantity,unit,revision,source_file,row_index
+8d0ad6a21dc5f828,,EV-201,Brazeway Extrusions,Cold Plate Extruded Channelling,Aluminum 3003 with fluoropolymer anti-corrosion barrier,2,EA,Rev 2,bom.csv,0
+855c8a77bad7111b,,EV-202,Bergquist Henkel,Thermal Interface Gap Pad,Silicone matrix filled with PTFE micro-powder (CAS 9002-84-0),8,EA,Rev C,bom.csv,1
+6fd87ef4454b3d5a,,EV-203,3M Engineered Fluids,Dielectric Coolant Fluid,"Methyl nonafluorobutyl ether (HFE-7100, CAS 163702-07-6)",15,L,Rev A,bom.csv,2
+ff5a7e14158c5769,,EV-204,Rogers Corporation,Module Compression Pad,"Polyurethane foam with organohalogen flame retardant (TCPP, CAS 13674-84-5)",12,EA,Rev 1,bom.csv,3
+afd002bef42a24c3,,EV-205,Aspen Aerogels,Thermal Runaway Aerogel Barrier,Silica aerogel with PTFE binder (CAS 9002-84-0),4,EA,Rev B,bom.csv,4
+72c6806cb889e096,,EV-206,TE Connectivity,High-Voltage Busbar Insulation,ETFE fluoropolymer heat shrink tubing (CAS 25038-71-5),6,EA,Rev A,bom.csv,5
+2dccaa97a13c5749,,EV-207,CPC Colder Products,Coolant Quick-Disconnect Coupling,Glass-filled PA66 with FKM O-rings (CAS 9011-17-0),4,EA,Rev 1,bom.csv,6
+3ae443dc78919c01,,EV-208,Parker Chomerics,Battery Enclosure Perimeter Seal,EPDM Synthetic Rubber (Zero intentionally added PFAS),1,EA,Rev D,bom.csv,7

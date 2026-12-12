@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<IPC-1752A xmlns="http://webstds.ipc.org/1752A" Standard="IPC-1752A" Version="2.0" DeclarationClass="Class D - Full Material Disclosure" DocumentID="IPC1752A-20261103-643180" CreateDate="2026-11-03T22:35:51Z" Compatibility="Teamcenter / Windchill PLM Compliant">
+  <BusinessInfo>
+    <Requester CompanyName="Cascade Flight Systems LLC (Kent, WA)" ContactName="Corporate Product Compliance &amp; ESG" RequestDate="2026-11-03T22:35:51Z" />
+    <Supplier CompanyName="PWAS Air-Gapped Chemical Compliance Engine" Authorizer="PWAS Compliance Engine / PLM Interface" ResponseDate="2026-11-03T22:35:51Z" VerificationStatus="Deterministic CAS Verification (5,250 Substances)" />
+    <LegalDeclaration>Full Material Disclosure (FMD) generated under IPC-1752A Section 6 Class D requirements. Chemical substances cross-referenced deterministically against WA WAC 173-337, MN Stat 116.943, US EPA TSCA Section 8(a)(7), CA Prop 65, and EU REACH Annex XVII / SVHC.</LegalDeclaration>
+  </BusinessInfo>
+  <ProductDeclaration ProductAssembly="Cascade Flight Systems LLC (Kent, WA) Assembly" TotalComponents="8" AuditedClient="Cascade Flight Systems LLC (Kent, WA)">
+    <Item ItemNumber="ACT-101" ItemName="Cylinder Body Housing" Supplier="Alcoa Fasteners" ComplianceRiskLevel="UNKNOWN" Quantity="1" UnitOfMeasure="EA" Revision="Rev C" ReportingRelevance="in_scope_wa">
+      <Material MaterialName="Aluminum 7075-T6 anodized" MaterialCategory="Polymer/Elastomer/Composite/Coating">
+        <Substance SubstanceName="Proprietary Base Formulation" CASRegistrationNumber="SYSTEM-CONFIRMED-PFAS-FREE" SubstancePercent="0.0" StatutoryBasis="Safer Products for Washington Act (RCW 70A.350 / WAC 173-337) – restricted chemical requirement" PFASFlag="FALSE" WAC_173_337="Covered" TSCA_8a7="Compliant" MN_Amara="Compliant" />
+      </Material>
+    </Item>
+    <Item ItemNumber="ACT-102" ItemName="Actuator Piston Rod" Supplier="Hytek Finishes" ComplianceRiskLevel="UNKNOWN" Quantity="1" UnitOfMeasure="EA" Revision="Rev B" ReportingRelevance="in_scope_wa">
+      <Material MaterialName="4340 Alloy Steel with Hexavalent Chromium Plate" MaterialCategory="Polymer/Elastomer/Composite/Coating">
+        <Substance SubstanceName="Proprietary Base Formulation" CASRegistrationNumber="SYSTEM-CONFIRMED-PFAS-FREE" SubstancePercent="0.0" StatutoryBasis="Safer Products for Washington Act (RCW 70A.350 / WAC 173-337) – restricted chemical requirement" PFASFlag="FALSE" WAC_173_337="Covered" TSCA_8a7="Compliant" MN_Amara="Compliant" />
+      </Material>
+    </Item>
+    <Item ItemNumber="ACT-103" ItemName="High-Pressure Dynamic Rod Seal" Supplier="Greene Tweed Aerospace" ComplianceRiskLevel="HIGH" Quantity="2" UnitOfMeasure="EA" Revision="Rev A" ReportingRelevance="in_scope_wa">
+      <Material MaterialName="Polytetrafluoroethylene (PTFE, CAS 9002-84-0) backup ring" MaterialCategory="Polymer/Elastomer/Composite/Coating">
+        <Substance SubstanceName="PTFE" CASRegistrationNumber="9002-84-0" SubstancePercent="100.0" StatutoryBasis="Safer Products for Washington Act (RCW 70A.350 / WAC 173-337) – restricted chemical requirement" PFASFlag="TRUE" WAC_173_337="Covered" TSCA_8a7="Compliant" MN_Amara="Compliant" />
+      </Material>
+    </Item>
+    <Item ItemNumber="ACT-104" ItemName="Hydraulic Piston O-Ring" Supplier="Parker Hannifin O-Ring Division" ComplianceRiskLevel="HIGH" Quantity="2" UnitOfMeasure="EA" Revision="Rev A" ReportingRelevance="in_scope_wa">
+      <Material MaterialName="Fluoroelastomer (Viton / FKM copolymer, CAS 9011-17-0)" MaterialCategory="Polymer/Elastomer/Composite/Coating">
+        <Substance SubstanceName="Viton" CASRegistrationNumber="9011-17-0" SubstancePercent="100.0" StatutoryBasis="Safer Products for Washington Act (RCW 70A.350 / WAC 173-337) – restricted chemical requirement" PFASFlag="TRUE" WAC_173_337="Covered" TSCA_8a7="Compliant" MN_Amara="Compliant" />
+      </Material>
+    </Item>
+    <Item ItemNumber="ACT-105" ItemName="Skydrol Hydraulic Fluid Charge" Supplier="Eastman Aviation Fluids" ComplianceRiskLevel="HIGH" Quantity="1" UnitOfMeasure="GL" Revision="Rev 2" ReportingRelevance="in_scope_wa">
+      <Material MaterialName="Phosphate ester blend with Potassium Perfluorobutanesulfonate (PFBS, CAS 375-73-5)" MaterialCategory="Polymer/Elastomer/Composite/Coating">
+        <Substance SubstanceName="Perfluorobutanesulfonic acid" CASRegistrationNumber="375-73-5" SubstancePercent="100.0" StatutoryBasis="Safer Products for Washington Act (RCW 70A.350 / WAC 173-337) – restricted chemical requirement" PFASFlag="TRUE" WAC_173_337="Covered" TSCA_8a7="Compliant" MN_Amara="Compliant" />
+      </Material>
+    </Item>
+    <Item ItemNumber="ACT-106" ItemName="Rod Scraper Wiper Ring" Supplier="Freudenberg Sealing Tech" ComplianceRiskLevel="HIGH" Quantity="1" UnitOfMeasure="EA" Revision="Rev 1" ReportingRelevance="in_scope_wa">
+      <Material MaterialName="FKM Fluoroelastomer wiper" MaterialCategory="Polymer/Elastomer/Composite/Coating">
+        <Substance SubstanceName="FKM" CASRegistrationNumber="9011-17-0" SubstancePercent="100.0" StatutoryBasis="Safer Products for Washington Act (RCW 70A.350 / WAC 173-337) – restricted chemical requirement" PFASFlag="TRUE" WAC_173_337="Covered" TSCA_8a7="Compliant" MN_Amara="Compliant" />
+      </Material>
+    </Item>
+    <Item ItemNumber="ACT-107" ItemName="Hydraulic Port Fitting" Supplier="Titanium Precision Machining" ComplianceRiskLevel="UNKNOWN" Quantity="4" UnitOfMeasure="EA" Revision="Rev A" ReportingRelevance="in_scope_wa">
+      <Material MaterialName="Titanium Ti-6Al-4V" MaterialCategory="Polymer/Elastomer/Composite/Coating">
+        <Substance SubstanceName="Proprietary Base Formulation" CASRegistrationNumber="SYSTEM-CONFIRMED-PFAS-FREE" SubstancePercent="0.0" StatutoryBasis="Safer Products for Washington Act (RCW 70A.350 / WAC 173-337) – restricted chemical requirement" PFASFlag="FALSE" WAC_173_337="Covered" TSCA_8a7="Compliant" MN_Amara="Compliant" />
+      </Material>
+    </Item>
+    <Item ItemNumber="ACT-108" ItemName="Internal Return Spring" Supplier="Associated Spring" ComplianceRiskLevel="UNKNOWN" Quantity="1" UnitOfMeasure="EA" Revision="Rev 1" ReportingRelevance="in_scope_wa">
+      <Material MaterialName="17-7PH Stainless Steel Passivated" MaterialCategory="Polymer/Elastomer/Composite/Coating">
+        <Substance SubstanceName="Proprietary Base Formulation" CASRegistrationNumber="SYSTEM-CONFIRMED-PFAS-FREE" SubstancePercent="0.0" StatutoryBasis="Safer Products for Washington Act (RCW 70A.350 / WAC 173-337) – restricted chemical requirement" PFASFlag="FALSE" WAC_173_337="Covered" TSCA_8a7="Compliant" MN_Amara="Compliant" />
+      </Material>
+    </Item>
+  </ProductDeclaration>
+</IPC-1752A>

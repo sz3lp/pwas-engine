@@ -1,0 +1,8 @@
+component_id,part_number,component_name,supplier,pfas_detected,pfas_cas_number,pfas_chemical_name,intent_status,risk_tier,reporting_portal,statutory_citation
+e7ed305e57fad6fd,MED-301,Peristaltic Pump Tubing,Saint-Gobain Medical,True,25067-11-2,FEP,not_provided,high,PRISM,Minn. Stat. § 116.943
+d159403407212b27,MED-302,Reagent Distribution Manifold,Idex Health & Science,True,26655-00-5,PFA,not_provided,high,PRISM,Minn. Stat. § 116.943
+f2508875eba5ee4b,MED-303,Waste Aspiration Line,Arkema Fluoropolymers,True,24937-79-9,PVDF,not_provided,high,PRISM,Minn. Stat. § 116.943
+7ca9e8c1c9306203,MED-304,Optical Flow Cell Chamber,Starna Cells,True,,fluoropolymer,not_provided,high,PRISM,Minn. Stat. § 116.943
+617a371c5ead2622,MED-305,Pinch Valve Elastomer Sleeve,Cole-Parmer,True,26655-00-5,PFA,declared_no,high,PRISM,Minn. Stat. § 116.943
+d985f99f11d6b856,MED-306,Luer Lock Fluid Connector,Nordson Medical,False,117-81-7,Bis(2-ethylhexyl) phthalate,not_provided,unknown,PRISM,Minn. Stat. § 116.943
+acf5093c53857135,MED-307,Sample Barbed Fittings,Qosina Corp,True,26655-00-5,PFA,not_provided,high,PRISM,Minn. Stat. § 116.943

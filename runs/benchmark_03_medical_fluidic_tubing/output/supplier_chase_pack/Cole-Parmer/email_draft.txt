@@ -1,0 +1,24 @@
+Subject: URGENT: Comprehensive Multi-State Chemical Compliance Disclosure Request
+Response Requested Within 10 Business Days
+
+Dear Valued Supplier Partner,
+
+Our organization is conducting a mandatory cross-jurisdictional chemical compliance audit across
+five primary regulatory regimes:
+- Washington Safer Products Act (RCW 70A.350 / WAC 173-337)
+- Minnesota Amara's Law (Minn. Stat. § 116.943)
+- US EPA TSCA Section 8(a)(7) PFAS Mandatory Reporting (40 CFR Part 705)
+- California Proposition 65 & DTSC Priority Products (Cal H&SC § 25249.6)
+- EU REACH Article 33 SVHC Disclosure & Annex XVII (Reg EC 1907/2006)
+
+Compliance Schedule: Immediate / Rolling Deadlines (Immediate to 2027 (Harmonized Priority Deadlines))
+
+For the attached part numbers, please execute formal verification covering:
+1. Presence of any PFAS, ortho-phthalate, organohalogen flame retardant, bisphenol, or EU SVHC.
+2. Chemical CASRN, specific trade name, and concentration (wt% / ppm).
+3. Technical function served by chemical in component assembly.
+
+Please return signed verification on corporate letterhead within ten (10) business days.
+
+Part numbers requiring formal confirmation:
+  - MED-305

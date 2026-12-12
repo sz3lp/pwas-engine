@@ -1,0 +1,9 @@
+component_id,assembly_parent_id,part_number,supplier,component_name,material,quantity,unit,revision,source_file,row_index
+e602fbb2f2476876,,ACT-101,Alcoa Fasteners,Cylinder Body Housing,Aluminum 7075-T6 anodized,1,EA,Rev C,bom.csv,0
+0bfe6b246c06e9a5,,ACT-102,Hytek Finishes,Actuator Piston Rod,4340 Alloy Steel with Hexavalent Chromium Plate,1,EA,Rev B,bom.csv,1
+3dc66443d3ad853c,,ACT-103,Greene Tweed Aerospace,High-Pressure Dynamic Rod Seal,"Polytetrafluoroethylene (PTFE, CAS 9002-84-0) backup ring",2,EA,Rev A,bom.csv,2
+7f8dc51f0d511ffa,,ACT-104,Parker Hannifin O-Ring Division,Hydraulic Piston O-Ring,"Fluoroelastomer (Viton / FKM copolymer, CAS 9011-17-0)",2,EA,Rev A,bom.csv,3
+08c19b2e1ac8bdc3,,ACT-105,Eastman Aviation Fluids,Skydrol Hydraulic Fluid Charge,"Phosphate ester blend with Potassium Perfluorobutanesulfonate (PFBS, CAS 375-73-5)",1,GL,Rev 2,bom.csv,4
+a7390c1fdb519437,,ACT-106,Freudenberg Sealing Tech,Rod Scraper Wiper Ring,FKM Fluoroelastomer wiper,1,EA,Rev 1,bom.csv,5
+d7c2276392772d53,,ACT-107,Titanium Precision Machining,Hydraulic Port Fitting,Titanium Ti-6Al-4V,4,EA,Rev A,bom.csv,6
+e5924e973ab3b11e,,ACT-108,Associated Spring,Internal Return Spring,17-7PH Stainless Steel Passivated,1,EA,Rev 1,bom.csv,7

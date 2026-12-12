@@ -1,0 +1,10 @@
+SAFETY DATA SHEET / SUPPLIER DECLARATION
+Product: High-Performance PTFE Backup Ring (PN: ACT-103)
+Supplier: Greene Tweed Aerospace, Kent Valley Facility
+Substance Identification:
+- Chemical Name: Polytetrafluoroethylene (PTFE)
+- CAS Number: 9002-84-0
+- Weight Concentration: > 99.5%
+- Precursor Residuals: Trace Perfluorooctanoic acid (PFOA, CAS 335-67-1) < 25 ppb.
+Regulatory Classification:
+Subject to US EPA TSCA Section 8(a)(7) reporting rules and Washington State Safer Products Act (WAC 173-337).

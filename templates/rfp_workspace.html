@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FedShredder RFP | Federal Solicitation &amp; Proposal Shredder</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --card: #111827;
+      --card-border: #1f293d;
+      --accent-blue: #2563eb;
+      --accent-glow: rgba(37, 99, 235, 0.25);
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --font: -apple-system, BlinkMacSystemFont, "Geist", "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      min-height: 100vh;
+      padding: 24px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--card-border);
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-badge {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: white;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+    .title h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .title p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .header-links {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn-link {
+      background: #1e293b;
+      border: 1px solid var(--card-border);
+      color: #cbd5e1;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-link:hover {
+      background: #334155;
+      color: #fff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 1000px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .panel h2 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    input[type="text"], select {
+      width: 100%;
+      background: #0d121f;
+      border: 1px solid var(--card-border);
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      outline: none;
+    }
+    input[type="text"]:focus, select:focus {
+      border-color: var(--accent-blue);
+    }
+    .drop-zone {
+      border: 2px dashed #2d3748;
+      border-radius: 8px;
+      padding: 24px 16px;
+      text-align: center;
+      cursor: pointer;
+      background: #0c101a;
+      transition: all 0.2s;
+    }
+    .drop-zone:hover {
+      border-color: var(--accent-blue);
+      background: #101626;
+    }
+    .drop-zone-icon {
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+    .drop-zone-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+    .drop-zone-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--accent-blue);
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+      transition: background 0.2s;
+    }
+    .btn-submit:hover {
+      background: #1d4ed8;
+    }
+
+    /* Right Panel Elements */
+    .tabs-bar {
+      display: flex;
+      border-bottom: 1px solid var(--card-border);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+    }
+    .tab-btn.active {
+      color: #38bdf8;
+      border-bottom-color: #38bdf8;
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      text-align: left;
+    }
+    .matrix-table th {
+      background: #0d121f;
+      padding: 10px 12px;
+      color: #cbd5e1;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .matrix-table td {
+      padding: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: #cbd5e1;
+    }
+    .matrix-table tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .tag-clause {
+      background: rgba(37, 99, 235, 0.2);
+      color: #60a5fa;
+      border: 1px solid rgba(37, 99, 235, 0.4);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-family: monospace;
+      font-size: 11px;
+    }
+
+    .export-dock {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--card-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .export-btns {
+      display: flex;
+      gap: 10px;
+    }
+    .btn-exp {
+      background: #1e293b;
+      border: 1px solid var(--card-border);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-exp:hover { background: #334155; }
+    .btn-exp.highlight {
+      background: #2563eb;
+      border-color: #2563eb;
+    }
+    .btn-exp.highlight:hover { background: #1d4ed8; }
+  </style>
+</head>
+<body>
+
+  <!-- Suite Bar -->
+  <div style="background:#021124; padding:10px 32px; border-bottom:1px solid #1e293b; display:flex; justify-content:space-between; align-items:center; font-size:13px; margin:-24px -24px 24px -24px;">
+    <div style="display:flex; align-items:center; gap:18px;">
+      <a href="/" style="color:#38bdf8; text-decoration:none; font-weight:800; font-size:14px; display:flex; align-items:center; gap:6px;">
+        <span style="background:#09090b; padding:2px 6px; border-radius:4px; border:1px solid #38bdf8;">&#9889;</span> FEDSHREDDER
+      </a>
+      <span style="color:#475569;">|</span>
+      <a href="/" style="color:#cbd5e1; text-decoration:none;">Homepage</a>
+      <a href="/bom" style="color:#94a3b8; text-decoration:none;">BOM Engine</a>
+      <a href="/rfp" style="color:#38bdf8; font-weight:700; padding:4px 10px; border-radius:6px; background:rgba(37,99,235,0.2); border:1px solid #2563eb;">RFP Shredder (Active)</a>
+      <a href="/pricing" style="color:#94a3b8; text-decoration:none;">Pricing</a>
+      <a href="/directory" style="color:#94a3b8; text-decoration:none;">Pattern Archive</a>
+      <a href="/intake" style="color:#94a3b8; text-decoration:none;">Client Intake</a>
+    </div>
+    <div style="display:flex; align-items:center; gap:14px; font-size:12px; color:#94a3b8;">
+      <a href="http://localhost:3000" target="_blank" style="color:#38bdf8; text-decoration:none; font-weight:600;">
+        Open GovProposal AI Workspace (Port 3000) &rarr;
+      </a>
+    </div>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo-badge">RFP</div>
+        <div class="title">
+          <h1>FedShredder RFP &bull; Federal Proposal &amp; Solicitation Shredder</h1>
+          <p>Automated Section L/M Cross-Referencing &bull; FAR &amp; DFARS Flow-Down Decomposition &bull; Compliance Matrix Generator</p>
+        </div>
+      </div>
+      <div class="header-links">
+        <a href="http://localhost:3000" target="_blank" class="btn-link" style="background:#2563eb; color:#fff; border-color:#2563eb;">
+          Launch Full Proposal AI Suite (Port 3000) &rarr;
+        </a>
+        <a href="/intake" class="btn-link">Request Pilot Audit</a>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- Left Panel: Ingestion -->
+      <div class="panel">
+        <h2>Solicitation Intake &amp; Parsing Rules</h2>
+        <form id="rfpForm" onsubmit="event.preventDefault(); simulateRfpShred();">
+          <div class="form-group">
+            <label>Solicitation / RFP Title &amp; Number</label>
+            <input type="text" id="rfpNumber" value="N00024-26-R-4110 &bull; NAVSEA High-Pressure Ball Valve" required>
+          </div>
+
+          <div class="form-group">
+            <label>Contracting Command / Agency</label>
+            <select id="rfpAgency">
+              <option value="navsea" selected>DoD NAVSEA (Naval Sea Systems Command)</option>
+              <option value="dla">DoD DLA (Defense Logistics Agency)</option>
+              <option value="usaf">DoD USAF (Air Force Materiel Command)</option>
+              <option value="army">DoD Army Contracting Command</option>
+              <option value="gsa">GSA / Federal Civilian Agency</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Federal Solicitation Document (.pdf, .docx, .txt)</label>
+            <div class="drop-zone" onclick="document.getElementById('solicitationFile').click()">
+              <div class="drop-zone-icon">&#128196;</div>
+              <div class="drop-zone-text" id="dropLabel">Click or Drop 150+ Page Solicitation PDF</div>
+              <div class="drop-zone-sub">Section L Instructions, Section M Criteria, SOW, PWS</div>
+              <input type="file" id="solicitationFile" style="display:none;" onchange="handleFileSelected(event)">
+            </div>
+          </div>
+
+          <div class="form-group" style="background:#0c101a; border:1px solid var(--card-border); border-radius:8px; padding:12px; margin-top:14px;">
+            <label style="color:#cbd5e1; margin-bottom:8px;">Automated Deconstruction Rules:</label>
+            <div style="display:flex; flex-direction:column; gap:8px; font-size:12px; color:#9ca3af;">
+              <label style="display:flex; align-items:center; gap:8px; margin:0; cursor:pointer;">
+                <input type="checkbox" checked style="accent-color:#2563eb;"> Extract mandatory compliance verbs (SHALL, MUST, WILL)
+              </label>
+              <label style="display:flex; align-items:center; gap:8px; margin:0; cursor:pointer;">
+                <input type="checkbox" checked style="accent-color:#2563eb;"> Map Section L instructions to Section M evaluation rubrics
+              </label>
+              <label style="display:flex; align-items:center; gap:8px; margin:0; cursor:pointer;">
+                <input type="checkbox" checked style="accent-color:#2563eb;"> Flag DFARS 252.223-7001 (Hazard Warning &amp; Safety Data)
+              </label>
+              <label style="display:flex; align-items:center; gap:8px; margin:0; cursor:pointer;">
+                <input type="checkbox" checked style="accent-color:#2563eb;"> Flag DFARS 252.225-7009 (Restriction on Specialty Metals)
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit" id="btnShred">
+            <span>Execute Solicitation Shredding &rarr;</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Right Panel: Compliance Matrix -->
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+          <h2>Deconstructed Compliance Matrix &bull; Section L/M Mapping</h2>
+          <span style="font-size:12px; color:#34d399; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.3); padding:4px 10px; border-radius:9999px;">
+            100% Clause Coverage
+          </span>
+        </div>
+
+        <div class="tabs-bar">
+          <button class="tab-btn active" onclick="switchTab(this, 'all')">All Requirements (24)</button>
+          <button class="tab-btn" onclick="switchTab(this, 'secL')">Section L Instructions (14)</button>
+          <button class="tab-btn" onclick="switchTab(this, 'secM')">Section M Evaluation (6)</button>
+          <button class="tab-btn" onclick="switchTab(this, 'clauses')">FAR / DFARS Flow-Downs (4)</button>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="matrix-table" id="matrixTable">
+            <thead>
+              <tr>
+                <th style="width:130px;">Clause / Ref</th>
+                <th>Mandatory Requirement Statement</th>
+                <th style="width:180px;">Target Volume</th>
+                <th style="width:110px;">Verification</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="tag-clause">Sec L.4.2</span></td>
+                <td>Offeror shall submit complete environmental qualification data in accordance with MIL-S-901D shock testing and MIL-STD-167 vibration profiles.</td>
+                <td>Vol 1: Technical &sect; 2.1</td>
+                <td><span style="color:#34d399; font-weight:700;">&#10003; Mapped</span></td>
+              </tr>
+              <tr>
+                <td><span class="tag-clause">Sec L.5.1</span></td>
+                <td>Past performance references must detail delivery of high-pressure marine propulsion components within the preceding 36 months.</td>
+                <td>Vol 2: Past Perf &sect; 1.0</td>
+                <td><span style="color:#34d399; font-weight:700;">&#10003; Mapped</span></td>
+              </tr>
+              <tr>
+                <td><span class="tag-clause">DFARS 252.223-7001</span></td>
+                <td>Hazard Warning Labels: Contractor must identify all constituent priority toxic substances and furnish verified material safety sheets.</td>
+                <td>Vol 1: Technical &sect; 4.2<br/><span style="color:#38bdf8; font-size:11px;">&bull; Cross-ref BOM Engine</span></td>
+                <td><span style="color:#fbbf24; font-weight:700;">Flow-Down</span></td>
+              </tr>
+              <tr>
+                <td><span class="tag-clause">DFARS 252.225-7009</span></td>
+                <td>Restriction on Acquisition of Certain Articles Containing Specialty Metals. Contractor certifies all alloy melts comply with domestic origin rules.</td>
+                <td>Vol 3: Certs &amp; Reps</td>
+                <td><span style="color:#34d399; font-weight:700;">&#10003; Certified</span></td>
+              </tr>
+              <tr>
+                <td><span class="tag-clause">Sec M.2.3</span></td>
+                <td>Technical approach evaluation will prioritize demonstrated zero-leakage sealing integrity under operating pressures exceeding 3,000 PSI.</td>
+                <td>Executive Summary &sect; 1.2</td>
+                <td><span style="color:#34d399; font-weight:700;">&#10003; Scored</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="export-dock">
+          <div style="font-size:12px; color:#94a3b8;">
+            Ready for export into proposal response template:
+          </div>
+          <div class="export-btns">
+            <button class="btn-exp" onclick="alert('Exporting Compliance Cross-Reference Matrix to Excel...')">
+              &#128196; Export Excel Matrix (.xlsx)
+            </button>
+            <button class="btn-exp" onclick="alert('Generating Proposal Volume Outline in Word...')">
+              &#128221; Export Word Outline (.docx)
+            </button>
+            <a href="http://localhost:3000" target="_blank" class="btn-exp highlight">
+              Launch GovProposal AI Draft Workbench &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function handleFileSelected(e) {
+      if (e.target.files && e.target.files[0]) {
+        document.getElementById('dropLabel').textContent = `Loaded: ${e.target.files[0].name}`;
+      }
+    }
+
+    function simulateRfpShred() {
+      const btn = document.getElementById('btnShred');
+      btn.innerHTML = '<span>Shredding Solicitation Requirements...</span>';
+      setTimeout(() => {
+        btn.innerHTML = '<span>&#10003; Solicitation Shredding Complete!</span>';
+        btn.style.background = '#059669';
+        alert('Solicitation successfully deconstructed! Extracted 24 mandatory requirements, 4 DFARS flow-downs, and Section L/M cross-reference matrix.');
+      }, 1200);
+    }
+
+    function switchTab(btn, cat) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  </script>
+
+  <!-- Modal: Client & Operator Access Gate for RFP Workspace -->
+  <div id="demoPinGateModal" style="display:none; position:fixed; inset:0; background:rgba(9,13,22,0.92); backdrop-filter:blur(10px); z-index:10000; align-items:center; justify-content:center;">
+    <div style="background:#111827; border:1.5px solid #2563eb; border-radius:16px; max-width:480px; width:100%; margin:auto; padding:36px; box-shadow:0 0 50px rgba(37,99,235,0.35); text-align:center;">
+      <div style="width:54px; height:54px; border-radius:12px; background:rgba(37,99,235,0.15); border:1px solid #2563eb; display:flex; align-items:center; justify-content:center; margin:0 auto 16px; font-size:24px;">&#128274;</div>
+      <h2 style="font-size:20px; color:#fff; font-weight:800; margin-bottom:8px; letter-spacing:-0.02em;">Client &amp; Operator Access Gate</h2>
+      <p style="font-size:13px; color:#9ca3af; margin-bottom:22px; line-height:1.5;">
+        This federal proposal shredder is restricted to authenticated capture leads and active clients. Public unauthenticated processing is disabled.
+      </p>
+      
+      <div style="margin-bottom:14px;">
+        <input type="password" id="demoPinInput" placeholder="Enter Client Access Key or PIN..." style="width:100%; background:#090d16; border:1px solid #1f293d; color:#fff; padding:12px 14px; border-radius:8px; font-size:14px; text-align:center; outline:none;" onkeydown="if(event.key==='Enter') submitDemoPin()">
+        <div id="demoPinError" style="display:none; color:#ef4444; font-size:12.5px; margin-top:8px;">Invalid access key. Please check your credentials.</div>
+      </div>
+      
+      <button onclick="submitDemoPin()" style="width:100%; background:#2563eb; color:#fff; border:none; padding:12px; border-radius:8px; font-weight:700; font-size:14px; cursor:pointer; margin-bottom:20px;">
+        Unlock RFP Workspace &rarr;
+      </button>
+
+      <!-- Sales Conversion Callout for Non-Clients -->
+      <div style="border-top:1px solid #1f293d; padding-top:20px; text-align:left;">
+        <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:#38bdf8; font-weight:700; margin-bottom:6px;">Need a Proposal Compliance Matrix?</div>
+        <p style="font-size:12.5px; color:#cbd5e1; margin-bottom:12px; line-height:1.45;">
+          Submit your solicitation package via our Client Intake portal for automated Section L/M shredding under Mutual NDA:
+        </p>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <a href="/intake" style="display:block; text-align:center; background:#1e293b; color:#fff; text-decoration:none; padding:9px; border-radius:6px; font-size:12.5px; font-weight:600; border:1px solid #334155;">
+            Submit Solicitation for Sample Deconstruction &rarr;
+          </a>
+          <a href="/pricing" style="display:block; text-align:center; background:transparent; color:#94a3b8; text-decoration:none; padding:7px; font-size:12px;">
+            Calculate 48-Hour Assembly &amp; Proposal Sprint Pricing &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function checkDemoGate() {
+      const params = new URLSearchParams(window.location.search);
+      const urlPin = params.get('pin');
+      if (urlPin) {
+        try {
+          const resp = await fetch('/api/demo/verify', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({pin: urlPin})
+          });
+          if (resp.ok) return;
+        } catch(e) {}
+      }
+
+      try {
+        const resp = await fetch('/api/demo/gate-status');
+        const data = await resp.json();
+        if (data.enabled && !data.authenticated) {
+          document.getElementById('demoPinGateModal').style.display = 'flex';
+        }
+      } catch(e) {}
+    }
+
+    async function submitDemoPin() {
+      const pin = document.getElementById('demoPinInput').value.trim();
+      const errBox = document.getElementById('demoPinError');
+      errBox.style.display = 'none';
+
+      try {
+        const resp = await fetch('/api/demo/verify', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({pin: pin})
+        });
+        if (resp.ok) {
+          document.getElementById('demoPinGateModal').style.display = 'none';
+        } else {
+          errBox.style.display = 'block';
+        }
+      } catch (e) {
+        errBox.style.display = 'block';
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', checkDemoGate);
+  </script>
+</body>
+</html>
